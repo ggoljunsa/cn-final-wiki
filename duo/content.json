@@ -13421,7 +13421,7 @@
       {
        "id": "u10g-02",
        "type": "num",
-       "q": "같은 header 의 data 길이는? (bytes)",
+       "q": "UDP header 0050 C8A4 0040 0000 의 data(payload) 길이는? (bytes)",
        "answer": 56,
        "unit": "B",
        "tol": 0,
@@ -13439,7 +13439,7 @@
       {
        "id": "u10g-03",
        "type": "mc",
-       "q": "같은 header 의 방향은?",
+       "q": "UDP header 0050 C8A4 0040 0000 (src 0x0050 = 80, dst 0xC8A4 = 51,364) 의 방향은?",
        "choices": [
         "client → server",
         "server → client",
@@ -13476,7 +13476,7 @@
       {
        "id": "u10g-05",
        "type": "num",
-       "q": "이어서 client 가 1,200 · 800 · 2,000 bytes segment 를 보낸다. 셋째 segment 의 sequence number 는?",
+       "q": "client ISN 3,500 으로 three-way handshake 를 마친 뒤 client 가 1,200 · 800 · 2,000 bytes segment 를 차례로 보낸다. 셋째 segment 의 sequence number 는?",
        "answer": 5501,
        "tol": 0,
        "explain": "첫 data byte = 3,501 (③ ACK 는 번호를 안 씀). 3,501 → 4,701 → **5,501**. 마지막 byte 는 7,500.",
@@ -13491,7 +13491,7 @@
       {
        "id": "u10g-06",
        "type": "num",
-       "q": "위에서 둘째 segment(800 B)만 사라졌다. 셋째를 받은 server 의 ACK number 는?",
+       "q": "client 가 seq 3,501 (1,200 B) · 4,701 (800 B) · 5,501 (2,000 B) 세 segment 를 보냈는데 둘째(4,701, 800 B)만 사라졌다. 셋째를 받은 server 가 보내는 ACK number 는?",
        "answer": 4701,
        "tol": 0,
        "explain": "cumulative ACK: 연속으로 받은 마지막 byte 4,700 → **4,701** (셋째는 out of order 로 저장).",
