@@ -1,0 +1,51 @@
+key: nonpersistent와 persistent connection
+title: nonpersistent 와 persistent connection — object 마다 TCP 연결을 새로 여나
+category: 12강 응용 계층, 용어
+---
+HTTP 는 TCP 위에서 돈다. page 하나가 object 여러 개(본문 + 그림 N 개)로 되어 있을 때, object 마다 TCP 연결을 새로 열면 '''nonpersistent''', 연결 하나로 여러 object 를 받으면 '''persistent''' 다. L17 p.14–16.
+
+{def}"Nonpersistent: one TCP connection per object (request/response, then close); default in HTTP/1.0; page with N images → N + 1 connections; N + 1 handshakes; server sets up buffers for every connection." / "Persistent: one TCP connection for many objects; default in HTTP/1.1; server keeps the connection open … closes it when the client asks, or after a time-out; saves time and resources." (p.14–16)
+nonpersistent 는 object 마다 연결 하나(응답 뒤 닫음), persistent 는 연결 하나로 여러 object 를 받는다.{/def}
+
+== 이름에서 ==
+persistent 는 "계속 유지되는" 이다. 교수는 "persistent, or 유지하는" 이라고 옮겼다(12/1 녹음 31:58). non- 은 유지하지 않는다, 즉 응답 하나 끝나면 닫는다.
+
+== 비교 ==
+[[img:L17-14.png|p.14 — Nonpersistent vs Persistent 비교표|medium]]
+{|
+! || Nonpersistent || Persistent
+|-
+| 연결 수 (그림 N 개 page) || N + 1 || 1
+|-
+| handshake 수 || N + 1 || 1
+|-
+| 기본인 version || HTTP/1.0 || HTTP/1.1
+|-
+| 닫는 시점 || 응답마다 server 가 || client 가 요청하거나 time-out
+|-
+| 비용 || server 가 연결마다 buffer 를 잡음 || 시간·자원 절약
+|}
+
+== 그림으로 ==
+[[img:L17-15.png|p.15 — nonpersistent: File 을 받고 close, Image 를 받으려고 SYN 부터 다시|medium]]
+p.15 에서 셋째 화살표 "ACK + request" 는 handshake 의 마지막 ACK 에 HTTP request 를 실어 보낸다는 뜻이다. 응답 후 server 가 close 하고, 그림을 받으려면 SYN 부터 다시 한다. "Every object pays for a new three-way handshake." p.16 의 persistent 는 handshake 한 번 뒤 같은 연결로 file 과 image 를 받고 마지막에 한 번 닫는다. "One handshake, many objects."
+
+[[sim:http_connections]]
+
+{info}슬라이드 밖 보충: 왕복 시간(RTT)으로 세면, request 를 하나씩 보낼 때 nonpersistent 는 object 마다 2 RTT(handshake 1 + 요청·응답 1)라서 $2(N+1)$ RTT, persistent 는 $1 + (N+1) = N + 2$ RTT 다. 파일 전송 시간은 뺀 근사다.{/info}
+
+{analogy}🎭 nonpersistent 는 반찬 하나 받을 때마다 식당 문을 열고 들어가 인사하고 나오는 것이다. persistent 는 한 번 자리에 앉아서 반찬을 여러 번 시키고, 다 먹으면(또는 너무 오래 가만히 있으면) 나온다.{/analogy}
+
+{mini}
+# 그림 7 개 page: nonpersistent 의 TCP 연결 수와 persistent 의 연결 수는?
+# HTTP/1.1 server 가 persistent connection 을 닫는 두 경우는?
+# nonpersistent 가 server 에 부담이 되는 이유를 슬라이드 표현으로.
+{/mini}
+{answer}
+# 8 개 vs 1 개.
+# client 가 닫자고 요청할 때, 또는 time-out 이 될 때.
+# 연결마다 handshake 를 하고 server 가 연결마다 buffer 를 잡아야 한다(N + 1 handshakes; server sets up buffers for every connection).
+{/answer}
+
+== 관련 문서 ==
+* [[CH10 응용 계층 (1)]] · [[HTTP]] · [[three-way handshake]] · [[connection termination과 half close]] · [[TCP]]

@@ -108,6 +108,13 @@ TCP 의 모든 기능은 byte 번호 위에 서 있다. 번호 → header → �
 # error control: [[cumulative ACK와 SACK]] → '''[[RTO와 fast retransmission]]''' ⭐⭐⭐
 # congestion: [[cwnd]] → [[slow start]] → [[congestion avoidance]] → [[fast recovery]] → '''[[Tahoe와 Reno]]''' ⭐⭐⭐ (sim cwnd_tahoe_reno)
 
-== 12. 정리 ==
+== 12. '''[[CH10 응용 계층 (1)]]''' (L17 p.1–35, 12/1) ==
+Web 과 HTTP 를 먼저, FTP 를 나중에 읽는다. 교수가 짚은 것은 stateless → cookie, status line, 프로그램이 도는 곳, FTP 분리의 이유다.
+# Web: [[World Wide Web과 hypertext]] → [[URL]] → '''[[static·dynamic·active document]]''' ⭐⭐
+# HTTP: '''[[HTTP]]''' ⭐⭐⭐ (stateless) → [[nonpersistent와 persistent connection]] (sim http_connections) → [[HTTP request와 response message]] → '''[[status code]]''' ⭐⭐ → [[conditional request]]
+# 기억과 사본: '''[[cookie]]''' ⭐⭐⭐ → [[proxy server]]
+# FTP: [[FTP]] → [[FTP control connection과 data connection]] ⭐⭐ → '''[[FTP data connection 열기와 PORT command]]''' ⭐⭐
+
+== 13. 정리 ==
 * [[셀룰러 세대 비교표]] → [[공식 모음]] → [[자주 틀리는 함정 모음]]
 * 과제: [[PS1 풀이 가이드|PS1 풀이·해설]] (마감 11/15). 소문항별로 읽을 강의 문서 절과 먼저 풀 새끼문제가 표로 있고, 소문항마다 풀이·해설이 있다

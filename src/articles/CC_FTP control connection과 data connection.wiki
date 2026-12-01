@@ -1,0 +1,46 @@
+key: FTP control connection과 data connection
+title: FTP control connection 과 data connection — 명령은 21, 파일은 20
+category: 12강 응용 계층, 용어
+---
+FTP 는 TCP 연결 두 개를 따로 쓴다. 명령과 응답은 '''control connection'''(server port 21)으로, 파일은 '''data connection'''(server port 20)으로 간다. L17 p.30.
+
+{def}"Two separate TCP connections: control and data. Control connection — server port 21, carries commands and responses (NVT ASCII), lifetime: the whole FTP session, rules: very simple. Data connection — server port 20, carries files, opened and closed per file, more complex (many data types). Separating commands from data makes FTP more efficient." (p.30){/def}
+
+[[img:L17-30.png|p.30 — Control connection vs Data connection 표|medium]]
+{|
+! || Control connection || Data connection
+|-
+| server port || 21 || 20
+|-
+| 싣는 것 || 명령과 응답 (NVT ASCII) || 파일
+|-
+| 수명 || FTP 세션 전체 || 파일마다 열고 닫음
+|-
+| 규칙 || 아주 단순 || 더 복잡 (data type 이 많음)
+|-
+| 먼저 여는 쪽 || client (→ 21) || server (20 →)
+|}
+마지막 줄은 p.31 의 내용이다. → [[FTP data connection 열기와 PORT command]]
+
+== 왜 나누나 ==
+슬라이드는 "Separating commands from data makes FTP more efficient." 라고만 적었다. 교수의 설명은 이렇다. data connection 은 파일을 옮길 때만 있으면 되니 오래 잡아 둘 필요가 없다. 세션 내내 유지하는 것은 대역폭이 작은 control connection 뿐이다. 그래서 자원을 덜 쓴다.
+
+{exam}"Separation between control and data connection is for efficiency … We don't have to assign data connection for a long time. We just assign our resources to control connection which has relatively low bandwidth." (12/1 녹음 56:21–57:11){/exam}
+
+NVT ASCII 는 network virtual terminal 의 문자 형식이다. 기기마다 다른 문자 표현을 하나로 맞춘 공통 형식이라고 보면 된다(원래 TELNET 에서 쓰던 형식, Forouzan 보충). 명령은 짧은 글자라 규칙이 단순하다. 파일은 text, binary 등 형식이 여러 가지라 규칙이 더 복잡하다.
+
+{analogy}🎭 회의 중의 무전기(control)와 화물 엘리베이터(data)다. 무전기는 회의 내내 켜 두지만 전력을 거의 안 먹는다. 엘리베이터는 짐이 있을 때만 움직인다.{/analogy}
+
+{mini}
+# 파일 네 개를 옮기는 FTP 세션에서 data connection 은 몇 번 열리고 닫히는가?
+# "control connection 은 파일마다 열고 닫는다." O/X.
+# 명령을 data 와 분리하면 좋은 점을 한 줄로.
+{/mini}
+{answer}
+# 네 번(파일마다).
+# X. control connection 은 세션 내내 유지한다. 파일마다 여닫는 것은 data connection 이다.
+# data connection 을 오래 잡아 두지 않아도 되고, 세션 내내 유지하는 것은 대역폭이 작은 control connection 뿐이라 자원을 아낀다.
+{/answer}
+
+== 관련 문서 ==
+* [[FTP]] · [[FTP data connection 열기와 PORT command]] · [[CH10 응용 계층 (1)]] · [[mid:TCP/IP 프로토콜 스위트]]

@@ -1,0 +1,36 @@
+key: proxy server
+title: proxy server (web caching) — 가까운 곳에 사본을
+category: 12강 응용 계층, 용어
+---
+'''proxy server''' 는 최근 response 의 사본을 가지고 있다가 원래 server 대신 답하는 server 다. web caching 이라고도 한다. L17 p.27.
+
+{def}"Proxy server: keeps copies of recent responses. Client sends its request to the proxy. Hit: proxy replies from its cache. Miss: proxy asks the original server, stores, and replies. Less load on the server, less traffic, lower latency. Client must be configured to use the proxy." (p.27)
+최근 응답의 사본을 보관한다. hit 이면 cache 에서 바로 답하고, miss 면 원래 server 에 물어 저장한 뒤 답한다.{/def}
+
+[[img:L17-27.png|p.27 — Client → Proxy (cache): hit 이면 바로 응답, miss 일 때만 Server 로|medium]]
+<pre class="txt">
+client ── request ──▶ proxy
+                       ├ hit  : cache 에 있음 → proxy 가 바로 response
+                       └ miss : 없음 → proxy 가 server 에 request
+                                     → response 를 cache 에 저장
+                                     → client 에 response
+</pre>
+* 좋은 점: server 부담 감소, 트래픽 감소, 지연(latency) 감소
+* 조건: client 가 그 proxy 를 쓰도록 설정돼 있어야 한다
+
+== 이름에서 ==
+proxy 는 "대리인" 이다. 교수도 한국어로 "대리" 라고 했다(12/1 녹음 52:37). 원래 server 를 대신해서 답한다. 교수는 computer architecture 의 cache 에 빗대어, 자주 찾는 정보를 가까이 두고 바쁜 server 대신 답해 준다고 설명했다(50:39–52:31).
+
+{analogy}🎭 회사 1 층 편의점이다. 자주 사는 물건은 편의점에 있으니(hit) 바로 산다. 없는 물건은 편의점이 본사 창고에 주문해서(miss) 받아 오고, 다음 사람을 위해 몇 개 더 진열해 둔다.{/analogy}
+
+{mini}
+# client 가 같은 page 를 두 번 요청했다. 처음과 두 번째는 각각 hit 인가 miss 인가? (proxy cache 는 처음에 비어 있다)
+# miss 때 proxy 가 하는 세 가지를 순서대로.
+{/mini}
+{answer}
+# 처음은 miss(server 에서 받아 저장), 두 번째는 hit(cache 에서 바로).
+# 원래 server 에 요청 → 받은 response 저장 → client 에 응답.
+{/answer}
+
+== 관련 문서 ==
+* [[CH10 응용 계층 (1)]] · [[HTTP]] · [[conditional request]] · [[cookie]]

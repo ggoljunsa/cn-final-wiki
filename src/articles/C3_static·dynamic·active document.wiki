@@ -1,0 +1,40 @@
+key: static·dynamic·active document
+title: static · dynamic · active document — 프로그램이 어디서 도는가
+category: 12강 응용 계층, 용어
+---
+web document 는 세 종류다. 구분 기준은 '''프로그램이 어디서 도는가''' 하나다. L17 p.11.
+
+{def}"Static: Fixed content stored on the server; client gets a copy — program runs at: None. Dynamic: Created by the server when requested — Server (CGI, JSP, ASP). Active: A program sent to and run at the client — Client (JavaScript)." (p.11)
+static 은 server 에 저장된 고정 내용의 사본, dynamic 은 요청 때 server 가 만든 것, active 는 client 로 보내져 client 에서 도는 프로그램이다.{/def}
+
+[[img:L17-11.png|p.11 — Type · What it is · Program runs at · Examples 표|medium]]
+{|
+! 종류 || 프로그램이 도는 곳 || 예
+|-
+| static || 없음 || 저장된 .html, 그림
+|-
+| dynamic || server || CGI, JSP, ASP (검색 결과, 게시판 목록)
+|-
+| active || client || JavaScript (page 안 상호작용)
+|}
+
+== 이름에서 ==
+* '''static''': 정적. 누가 언제 요청해도 같은 내용이다.
+* '''dynamic''': 동적. 요청할 때마다 server 가 새로 만든다. 내용이 바뀔 수 있다.
+* '''active''': 능동. document 자체가 프로그램이라 client 에서 스스로 움직인다.
+
+{exam}교수가 "key difference" 라고 두 번 짚었다(12/1 녹음 22:33, 23:08). static vs dynamic 은 프로그램이 도느냐(없음 vs server), dynamic vs active 는 어디서 도느냐(server vs client)다.{/exam}
+
+{analogy}🎭 식당에 빗대면 static 은 진열장의 포장 반찬(만들어진 것을 그대로 가져감), dynamic 은 주문받고 주방에서 만든 요리(주방 = server), active 는 밀키트(조리법과 재료를 받아서 내가 집에서 만듦, 집 = client)다.{/analogy}
+
+{mini}
+# 다음을 static / dynamic / active 로 분류하라. (a) 회사 로고 그림 (b) 로그인한 사용자 이름이 박힌 메인 page (c) 입력하는 즉시 비밀번호 강도를 보여 주는 칸
+# dynamic 과 active 의 차이를 한 문장으로.
+{/mini}
+{answer}
+# (a) static (b) dynamic (server 가 요청 때 만든다) (c) active (JavaScript 가 browser 에서 돈다)
+# dynamic 은 server 에서 프로그램이 돌아 document 를 만들고, active 는 프로그램이 client 로 보내져 client 에서 돈다.
+{/answer}
+
+== 관련 문서 ==
+* [[CH10 응용 계층 (1)]] · [[World Wide Web과 hypertext]] · [[HTTP]]

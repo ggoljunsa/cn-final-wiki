@@ -1,0 +1,32 @@
+key: FTP
+title: FTP (File Transfer Protocol) — 파일 복사, 연결 두 개
+category: 12강 응용 계층, 용어
+---
+'''FTP'''(File Transfer Protocol)는 한 host 에서 다른 host 로 파일을 복사하는 protocol 이다. TCP 연결을 두 개(control, data) 쓴다. L17 p.28–35.
+
+{def}"FTP: copies a file from one host to another. Client: user interface + control process + data transfer process. Server: control process + data transfer process." (p.29) / "Discusses FTP, which copies files using two TCP connections: control and data." (p.28)
+파일을 host 사이에 복사한다. client 는 user interface·control process·data transfer process, server 는 control process·data transfer process 로 되어 있다.{/def}
+
+== 이름에서 ==
+File 을 Transfer 하는 Protocol. 교수는 hypertext 를 옮기는 HTTP 와 달리 이것은 파일을 옮긴다고 대비했다(12/1 녹음 53:41). 교수 연구실은 GPU server 에 접속할 때 지금도 쓴다고 했다(53:20).
+
+== 구성 ==
+[[img:L17-29.png|p.29 — Client(User interface · Control process · Data transfer process) ↔ Server(Control process · Data transfer process). Control connection(빨강)과 Data connection(검정)|medium]]
+* control process 끼리 '''control connection''' 으로 잇는다. 명령과 응답이 간다.
+* data transfer process 끼리 '''data connection''' 으로 잇는다. 파일이 간다.
+* user interface 는 client 에만 있다. 사람이 명령을 입력하는 곳이다.
+두 연결의 차이는 [[FTP control connection과 data connection]], data connection 을 여는 순서는 [[FTP data connection 열기와 PORT command]] 에 있다.
+
+{analogy}🎭 이삿짐 센터다. 전화(control connection)로 "이 상자 옮겨 주세요" 같은 지시를 주고받고, 실제 짐은 트럭(data connection)으로 옮긴다. 전화는 이사 내내 연결해 두고, 트럭은 짐 한 번 옮길 때마다 왔다 간다.{/analogy}
+
+{mini}
+# FTP 가 쓰는 TCP 연결 두 개의 이름과 server port 를 쓰라.
+# FTP 와 HTTP 가 옮기는 대상의 차이를 교수의 표현대로 한 줄로.
+{/mini}
+{answer}
+# control connection(21), data connection(20).
+# HTTP 는 hypertext 를, FTP 는 file 을 옮긴다.
+{/answer}
+
+== 관련 문서 ==
+* [[CH10 응용 계층 (1)]] · [[FTP control connection과 data connection]] · [[FTP data connection 열기와 PORT command]] · [[TCP]] · [[ephemeral port와 well-known port]]

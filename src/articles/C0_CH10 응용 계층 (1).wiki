@@ -1,0 +1,519 @@
+key: CH10 응용 계층 (1)
+title: CH10 Application Layer (1) — Web·HTTP·FTP (12강 — URL, document 세 종류, stateless HTTP, persistent connection, status code, cookie, proxy, FTP 두 연결)
+category: 12강 응용 계층, 메인
+---
+== 개요 ==
+'''CH10 응용 계층 (1)'''은 L17 덱 `CH10_Application Layer (1).pdf`(35쪽)를 다룬다. 12/1(화) 수업에서 덱 전체를 나갔다. 앞 강의 [[CH09 TCP]] 까지가 TCP/IP 다섯 층 중 아래 네 층이었고, 이 덱부터 맨 위 '''application layer''' 로 올라간다. 교수는 이것이 학기의 마지막 부분이라고 했다.[* 11/24 녹음 57:13 "next week we can move on to the application layer, which is the last part, and then we will see our final exam." 11/26 에도 한국어로 "다음 주 이틀 동안 application layer" 라고 했다. 12/1 녹음 첫머리(00:00)에 "on the next Tuesday … we will have final exam" 이 나왔으니 12/3(목) 수업이 정말 마지막이다.]
+
+덱의 흐름은 이렇다. 먼저 application layer 가 아래층 서비스를 어떻게 쓰는지 보고(p.2–3), 1절에서 Web 과 HTTP 를 본다(p.4–27). Web 이 무엇인지, page 주소를 어떻게 쓰는지(URL), document 가 어떤 종류가 있는지 본 다음, HTTP 의 연결 방식·메시지·조건부 요청·cookie·proxy 를 차례로 본다. 2절은 FTP 다(p.28–35). 파일 하나를 옮기는 데 TCP 연결을 두 개 쓰는 이유와, 두 번째 연결을 '''server 가''' 연다는 점이 이 절의 중심이다. e-mail 과 DNS 는 다음 덱(12/3)에서 한다.
+
+페이지 번호는 슬라이드 인쇄 번호다. p.5–6, p.8–9, p.23–26, p.31–35 는 같은 슬라이드에 한 줄씩 더해지는 build-up 이라서 캡처는 가장 완성된 장을 쓴다.
+
+== 지금까지와 이번 장 (p.2–3) ==
+p.2 는 복습이다. transport layer 는 port number 로 '''process 에서 process 로''' 메시지를 전달했다. UDP 는 connectionless 하고 단순했다. TCP 는 flow·error·congestion control 을 하는 reliable byte stream 이었다. 이번 장은 그 서비스를 '''쓰는 쪽''' 프로그램, 즉 web, file transfer, e-mail, name lookup 을 본다. 교수는 첫머리에서 "our focus was process to process in transport layer" 를 다시 기억하라고 했다.[* 12/1 녹음 00:39–02:35. "Please remember that our focus was process to process in transport layer." UDP 는 "famous for its simpleness", TCP 는 "relatively complicated" 라고 비교했다.]
+
+[[img:L17-03.png|p.3 — HTTP(80) · FTP(20, 21) · SMTP(25) · POP3(110) 는 TCP 위에, DNS(53) 는 대부분 UDP 위에 있다|medium]]
+p.3 은 '''[[mid:application layer|application layer]]''' 를 이렇게 정의한다. 사용자에게 network program 으로 서비스를 주는 층이다. 아래층의 process-to-process 서비스를 그대로 쓰고, 대부분 client-server paradigm 을 따른다. client 가 묻고 server 가 답한다.
+
+위 그림에서 상자 다섯 개가 이번 장과 다음 장에서 볼 프로토콜이다. 상자 아래 숫자가 각 server 의 port 다.
+* HTTP 80, FTP 20·21, SMTP 25, POP3 110 은 TCP 를 쓴다.
+* DNS 53 은 오른쪽 UDP 칸 위에 있다. 슬라이드 메모도 "DNS: mostly over UDP" 다.
+
+server 는 1024 아래의 '''well-known port''' 를 쓰고 client 는 그보다 큰 임시 번호를 쓴다. 교수는 이 점을 10강에서 배운 그대로 다시 짚었다. → [[ephemeral port와 well-known port]][* 12/1 녹음 06:44–07:11. "the servers of each application's protocols are specified by some special port numbers under 1024 … some clients … are defined by some arbitrary or temporary port numbers over 1000." 교수는 이번에도 "over 1000" 이라고 말했다. 정확한 경계는 1,023 이다(well-known 0–1,023). [[port number 범위]] 참고.]
+
+교수는 덱에 없는 이야기를 하나 했다. 요즘 주소창에서 더 자주 보는 '''HTTPS''' 는 HTTP 에 security 를 더한 것이고, 기본 동작은 HTTP 와 같다고 했다. 이름 끝의 S 가 security 다.[* 12/1 녹음 05:02–05:55. "HTTPS is an improved version of HTTP, which includes some security service … the alphabet S. But the fundamental is the same." 실제로는 HTTP 메시지를 TLS 로 암호화해서 보내는 것이고 기본 port 는 443 이다(슬라이드 밖 보충).]
+
+{mini}
+# p.3 그림에서 TCP 가 아니라 UDP 를 주로 쓰는 응용 프로토콜은?
+# FTP server 의 port 두 개를 쓰라.
+# "server 는 임시 port, client 는 well-known port 를 쓴다." O/X.
+{/mini}
+{answer}
+# DNS(port 53).
+# 20(data)과 21(control). 어느 쪽이 무엇인지는 p.30 에서 다시 나온다.
+# X. 반대다. server 는 고정된 well-known port 를, client 는 임시(ephemeral) port 를 쓴다.
+{/answer}
+
+== Web 이란 무엇인가 (p.4–9) ==
+p.4 는 1절 표지다. Web 과 URL·document 를 먼저 보고, HTTP 의 연결·메시지·cookie·proxy caching 을 본다고 예고한다.
+
+=== 서로 링크된 page 들의 창고 (p.5–6) ===
+p.5–6 은 '''[[World Wide Web과 hypertext|World Wide Web]]''' 을 정의한다. 전 세계에 흩어진 web page 의 저장소(repository)인데, 관련 page 끼리 link 로 이어져 있다. 1989 년 CERN 에서 연구자들이 서로의 문서를 볼 수 있게 하려고 제안했고, 1990 년대 초부터 상업용 Web 이 나왔다.[* CERN 은 스위스 제네바 근처의 유럽 입자물리 연구소다. 교수도 "a famous research institute located in Switzerland" 라고 소개했다(10:12–10:40). 제안자는 Tim Berners-Lee 다. 슬라이드에는 이름이 없다.]
+
+'''hypertext''' 는 다른 문서로 가는 link 가 들어 있는 text 다. link 를 누르면 그 문서를 가져온다. 교수는 hyperlink 는 다른 page 로 가는 link 이고 hypertext 는 그런 hyperlink 를 품은 page 라고 구분했다.[* 12/1 녹음 09:12–10:12. "Hyperlink means a link to another page and hypertext is defined as a page that includes this hyperlink."]
+
+p.6 은 구조를 덧붙인다. Web 은 '''distributed client-server service''' 다.
+* client 는 browser 다. Edge, Chrome, Firefox 같은 것이다.
+* server site 마다 web page 를 하나 이상 가지고 있다.
+* server(예: Apache, IIS)는 page 를 저장하고 요청받은 것을 보낸다. 자주 찾는 page 는 빠르게 주려고 memory cache 에 둘 수 있다.
+
+=== page 하나가 여러 server 에서 온다 (p.7) ===
+[[img:L17-07.png|p.7 — Client 가 Site I 에 Request 1·2 를 보내 문서 A 와 그림 B 를 받고, Site II 에 Request 3 을 보내 참조 파일 C 를 받는다|medium]]
+"distributed" 가 무슨 뜻인지 p.7 이 예로 보여 준다. 화면에 보이는 page 하나가 여러 object 로 되어 있고, object 마다 다른 server 에 있을 수 있다. 위 그림에서 client 는 ①–② 로 Site I 에서 원래 문서 A 를 받고, ③–④ 로 같은 Site I 에서 그림 B 를 받는다. ⑤–⑥ 은 Site II 로 가서 참조 파일 C 를 받는다. 요청 하나에 응답 하나가 짝을 이루고, object 수만큼 짝이 생긴다는 점을 기억해 두자. p.14 의 "N + 1 connections" 가 여기서 나온다.
+
+=== browser 의 속 (p.8–9) ===
+[[img:L17-09.png|p.9 — Browser 안에 Controller(노랑), 그 아래 client protocol(HTTP·FTP·SSH·SMTP …), 오른쪽에 interpreter(HTML·JavaScript·Java)|medium]]
+p.8–9 는 browser 를 세 부분으로 나눈다. 위 그림에서 키보드 입력이 노란 '''controller''' 로 들어간다. controller 는 아래 줄의 '''client protocol'''(HTTP, FTP, SSH, SMTP …) 중 하나로 문서를 가져오고, 오른쪽 '''interpreter'''(HTML, JavaScript, Java) 중 맞는 것으로 해석해서 화면에 띄운다.
+
+'''HTML'''(HyperText Markup Language)은 tag 로 표시한 text 다. heading, paragraph, link 같은 tag 를 browser 가 읽어서 page 를 그린다. 교수는 "computer science students 니까 HTML 을 만져 봤을 것" 이라며 넘어갔다.[* 12/1 녹음 14:48–15:37. 교수가 이때 "controller and client protocols, which can be HTTP, HTML" 이라고 했는데, 슬라이드 기준으로 HTML 은 protocol 이 아니라 interpreter 쪽이다. 그림의 오른쪽 칸을 보자.]
+
+{analogy}🎭 Web 은 거대한 도서관 체인이다. 책(page)은 여러 분관(server)에 흩어져 있고, 책 속 각주(hyperlink)를 따라가면 다른 분관의 책이 배달된다. browser 는 도서관 이용자의 비서다. 대출 창구 규칙(protocol)대로 책을 받아 오고, 책이 어떤 언어로 쓰였는지(HTML, JavaScript) 보고 읽어 준다.{/analogy}
+
+{mini}
+# p.7 에서 page 하나를 보려고 client 가 보낸 request 는 몇 개이고, 접속한 server 는 몇 곳인가?
+# browser 의 세 부분을 쓰라.
+# "HTML 은 browser 가 server 에서 문서를 가져올 때 쓰는 protocol 이다." O/X.
+{/mini}
+{answer}
+# request 3 개(A, B, C), server 2 곳(Site I, Site II).
+# controller, client protocols, interpreters.
+# X. 문서를 가져오는 protocol 은 HTTP 다. HTML 은 가져온 문서를 표시하는 markup language 이고 browser 의 interpreter 가 읽는다.
+{/answer}
+
+== page 의 주소: URL (p.10) ==
+[[img:L17-10.png|p.10 — http :// 117.16.22.50 : 80 /public/index.html 을 protocol · host · port · path 네 칸으로 나눈 그림|medium]]
+page 를 가져오려면 page 의 주소가 있어야 한다. '''[[URL]]'''(Uniform Resource Locator)이 그 주소다. 위 그림처럼 네 칸으로 읽는다.
+{|
+! 칸 || 예 || 뜻
+|-
+| protocol || `http` || page 에 어떻게 접근하나 (http, ftp …)
+|-
+| host || `117.16.22.50` || server 의 IP address 또는 이름
+|-
+| port || `80` || 생략 가능. 생략하면 기본값(HTTP 는 80)
+|-
+| path || `/public/index.html` || server 안에서 파일의 위치와 이름
+|}
+
+교수는 이름의 세 단어를 하나씩 풀었다. "the name itself is very important" 라는 입버릇 그대로다.
+* '''Uniform''': 모든 protocol 에 같은 규칙을 쓴다. HTTP 든 FTP 든 맨 앞의 protocol 칸만 바꾸면 된다.
+* '''Resource''': 우리가 원하는 것은 server 에 있는 자원(text, image …)이다.
+* '''Locator''': 그 자원을 찾는(locate) 주소다.[* 12/1 녹음 17:00–18:58. "it is uniformly used for every protocol … the same rule applies to HTTP and FTP. This is why we call it uniform." Resource 는 "a web page consists of some text and images … they are all kinds of resource", Locator 는 "for finding or to locate web page".]
+
+그림의 host 칸은 숫자 IP address 다. 우리가 평소 주소창에 치는 것은 `www.…` 같은 이름인데, 이름을 IP address 로 바꿔 주는 것이 '''DNS'''(Domain Name System)다. 교수는 "fundamentally, we handle IP address" 라고 하면서, 이름은 편하라고 붙인 것이라고 했다. DNS 는 다음 덱에서 한다.[* 12/1 녹음 19:58–21:05. 전사에는 "Domain Name Service" 로 나온다. 표준 명칭은 Domain Name System 이고, p.3 에는 그냥 "DNS" 라고만 적혀 있다.]
+
+{mini}
+# `ftp://10.0.0.7/pub/a.txt` 에서 port 는 몇 번이 쓰이는가? (FTP control 기본값으로 답하라)
+# URL 의 U 가 Uniform 인 이유를 한 문장으로.
+# `http://117.16.22.50/public/index.html` 과 p.10 예는 같은 page 를 가리키는가?
+{/mini}
+{answer}
+# 21. port 칸을 생략하면 protocol 의 기본값을 쓴다. FTP 의 control connection 은 21 번이다(p.30).
+# 어떤 protocol(HTTP, FTP …)에든 같은 형식 규칙을 쓰기 때문이다.
+# 같다. HTTP 의 기본 port 가 80 이라 `:80` 을 생략해도 된다.
+{/answer}
+
+== document 세 종류: 프로그램이 어디서 도나 (p.11) ==
+[[img:L17-11.png|p.11 — Static / Dynamic / Active 를 What it is · Program runs at · Examples 로 비교한 표|medium]]
+p.11 은 web document 를 세 종류로 나눈다. 위 표의 셋째 열 "Program runs at" 을 먼저 보자. 이 열 하나로 셋이 갈린다.
+{|
+! 종류 || 무엇인가 || 프로그램이 도는 곳 || 예
+|-
+| '''Static''' || server 에 저장된 고정 내용. client 는 사본을 받는다 || 없음 || 저장된 .html page, 그림
+|-
+| '''Dynamic''' || 요청이 올 때 server 가 만든다 || '''Server''' || CGI, JSP, ASP
+|-
+| '''Active''' || client 로 보내져서 client 에서 도는 프로그램 || '''Client''' || JavaScript (page 안의 상호작용)
+|}
+교수는 두 번 "key difference" 라고 했다. static 과 dynamic 의 차이는 프로그램이 도느냐(없음 vs server)이고, dynamic 과 active 의 차이는 '''어디서''' 도느냐(server vs client)다. → [[static·dynamic·active document]]
+
+{exam}'''document 세 종류는 "프로그램이 어디서 도는가" 로 구분한다''' (12/1 녹음 21:24–23:23). "This is a key difference of static and dynamic documents" · "This is a key difference between dynamic and active where dynamic refers to one that operated in the server while active documents are the ones that operate in the client." static = 없음, dynamic = server, active = client.{/exam}
+
+{mini}
+# 검색 결과 page 는 검색어마다 server 가 새로 만든다. 어느 종류인가?
+# 버튼을 누르면 page 를 새로 받지 않고 그 자리에서 메뉴가 펼쳐진다. 어느 종류이고, 그 코드는 어디서 도는가?
+# "dynamic document 와 active document 는 둘 다 server 가 만든다." 이 문장에서 틀린 부분을 고치라.
+{/mini}
+{answer}
+# dynamic document. 요청이 올 때 server 에서 프로그램(CGI, JSP, ASP 같은 것)이 돌아서 만든다.
+# active document. JavaScript 같은 프로그램이 client(browser)로 보내져서 client 에서 돈다.
+# active document 는 server 가 만들어 실행하는 것이 아니라 프로그램을 client 로 보내고 client 가 실행한다. 차이는 프로그램이 도는 곳(server vs client)이다.
+{/answer}
+
+== HTTP: 기억하지 않는 protocol (p.12–13) ==
+[[img:L17-12.png|p.12 — Browser 가 ① request (GET /index.html) 를 보내고 Server 가 ② response (200 OK + the page) 로 답한다|medium]]
+'''[[HTTP]]'''(HyperText Transfer Protocol)는 web client 와 server 프로그램이 page 를 주고받는 규칙이다. 위 그림처럼 browser 가 request 를 보내고, server 가 response 를 돌려준다. 정상이면 response 에 200 OK 와 page 내용이 담긴다. 교수는 이름대로 hypertext 를 옮기는 protocol 이라서 이 이름이라고 했다.[* 12/1 녹음 25:36–26:06. "it is about communicating hypertext … So we call it hypertext transfer protocol." 실제 HTTP 로는 그림·동영상도 오가고, p.12 셋째 줄도 "the body may be any data (e.g., an image)" 라고 적었다.]
+
+p.12 의 둘째 줄이 이 절에서 가장 중요하다. HTTP 는 '''stateless''' 다. server 는 앞선 요청을 기억하지 않는다. 요청 하나하나를 따로 다룬다. 교수의 설명으로는, server 입장에서 같은 client 의 첫 번째 요청과 두 번째 요청이 아무 차이가 없다. 그런데 쇼핑몰은 장바구니를 기억해야 한다. 그래서 나중에 '''cookie''' 가 state 를 더한다.
+
+{exam}'''HTTP 는 stateless 다 → 그래서 cookie 가 필요하다''' (12/1 녹음 26:11–28:03). "one key important thing in this HTTP is that it does not have memory, it is stateless … in the perspective of server, there is no difference in the first request and second request of client." 이어서 "'''This one is very important''' … Because it tells us the motivation of using cookies … '''Please remember that.''' Remember this feature." 시험에서 "cookie 가 왜 필요한가" 를 물으면 stateless 부터 쓴다.{/exam}
+
+p.12 마지막 줄: request line·status line 과 header 는 '''plain text''' 다. body 는 그림 같은 어떤 data 도 될 수 있다.
+
+[[img:L17-13.png|p.13 — HTTP (port 80) 가 TCP 위에, TCP 가 IP 위에 쌓인 그림|small]]
+p.13 은 HTTP 가 어느 transport 위에 있는지 말한다.
+* server 는 port 80, client 는 임시 port 를 쓴다.
+* TCP(reliable, connection-oriented) 위에서 돈다. 그래서 HTTP request 를 보내기 '''전에''' TCP 연결부터 만든다. 즉 [[three-way handshake]] 가 먼저다.
+* 새로 나온 '''HTTP/3''' 는 TCP 가 아니라 UDP 위의 '''QUIC''' 을 쓴다.
+교수는 `HTTP/` 뒤의 숫자가 version 이라고 짚고, HTTP/1.1 은 TCP 위에서 port 80 을 쓴다고 했다. port 80 을 보면 HTTP 를 떠올리라고 했다.[* 12/1 녹음 28:23–29:20. "when you see slash after HTTP, then you can think of it as version." HTTP/3 가 무엇 위에서 도는지 말하는 부분은 녹음이 끊겼다. 슬라이드에 "QUIC over UDP" 라고 적혀 있다. QUIC 은 TCP 가 하던 신뢰성·혼잡 제어를 UDP 위에서 다시 구현한 transport protocol 이다(슬라이드 밖 보충).]
+
+{mini}
+# HTTP 가 stateless 라는 말을 server 입장에서 한 문장으로 쓰라.
+# HTTP/1.1 client 가 page 를 처음 요청할 때, HTTP request 보다 먼저 일어나는 일은?
+# "HTTP 의 모든 version 은 TCP 위에서 돈다." O/X.
+{/mini}
+{answer}
+# server 는 앞선 요청을 기억하지 않아서, 같은 client 의 첫 번째 요청과 두 번째 요청을 구별하지 못한다(요청 하나하나를 따로 다룬다).
+# TCP 연결 설정(three-way handshake). 슬라이드 표현은 "A TCP connection is set up before any HTTP request" 다.
+# X. HTTP/3 는 UDP 위의 QUIC 을 쓴다(p.13).
+{/answer}
+
+== 연결을 object 마다 새로 여나: nonpersistent 와 persistent (p.14–16) ==
+p.7 에서 page 하나가 object 여러 개로 되어 있다고 했다. HTTP 는 TCP 위에서 도니까, object 마다 TCP 연결을 새로 여느냐 하나로 여러 object 를 받느냐로 두 방식이 갈린다. → [[nonpersistent와 persistent connection]]
+
+[[img:L17-14.png|p.14 — Nonpersistent 와 Persistent 를 TCP connections · Version · Page with N images · Cost · When closed 다섯 줄로 비교한 표|medium]]
+{|
+! || Nonpersistent || Persistent
+|-
+| TCP 연결 || object 마다 하나 (request/response 후 닫음) || 하나로 여러 object
+|-
+| Version || HTTP/1.0 의 기본 || '''HTTP/1.1''' 의 기본
+|-
+| 그림 N 개짜리 page || '''N + 1''' 연결 || '''1''' 연결
+|-
+| 비용 || N + 1 handshake, server 가 연결마다 buffer 를 잡음 || 시간과 자원을 아낌
+|-
+| 언제 닫나 || 응답마다 (server 가) || client 가 요청하거나 time-out
+|}
+"N + 1" 의 1 은 page 의 본문 파일(HTML)이다. 그 안에 그림 N 개가 들어 있으니 object 는 모두 N + 1 개다.
+
+[[img:L17-15.png|p.15 — Nonpersistent: SYN, SYN+ACK, ACK + request, response: File, close 가 한 번 끝나고, 그림을 받으려고 SYN 부터 다시 시작한다|medium]]
+p.15 는 nonpersistent 를 그림으로 보여 준다. 위 그림에서 client 가 SYN 을 보내고 server 가 SYN+ACK 로 답한다. 셋째 화살표는 '''ACK + request''' 다. handshake 의 마지막 ACK 에 HTTP request 를 실어 보낸다. server 가 File 을 보내고 바로 close 한다. 그림(Image)을 받으려면 SYN 부터 다시 해야 한다. 슬라이드 아래 메모가 "Every object pays for a new three-way handshake." 다.
+
+[[img:L17-16.png|p.16 — Persistent: handshake 한 번 뒤 request(file) → File, request(image) → Image 를 같은 연결로 받고 마지막에 close|medium]]
+p.16 의 persistent 는 handshake 를 한 번만 한다. 위 그림에서 File 을 받은 뒤 같은 연결로 request(image) 를 보내고 Image 를 받는다. close 는 맨 끝에 한 번이다. server 는 연결을 열어 두었다가, client 가 닫자고 하거나 time-out 이 되면 닫는다. 메모는 "One handshake, many objects." 다.
+
+교수는 nonpersistent 를 "볼 때마다 매번 물어봐야 하는" 방식이라고 설명하고, persistent 를 한국어로 "유지하는" 연결이라고 옮겼다.[* 12/1 녹음 29:40–31:58. "So, we call it persistent, or 유지하는." 비용 줄에서는 "non-persistent costs a lot, n plus 1 [handshakes]" 라고 읽었다(33:13).]
+
+손으로 세어 보자. 그림 3 개가 든 page 다.
+<pre class="txt">
+object 수        = 본문 1 + 그림 3 = 4
+nonpersistent    : TCP 연결 4 개, handshake 4 번, close 4 번
+persistent       : TCP 연결 1 개, handshake 1 번, close 1 번
+(보충) 왕복 시간 RTT 로 세면 — request 를 한 번에 하나씩 보낸다고 가정
+nonpersistent    : object 마다 handshake 1 RTT + request/response 1 RTT = 2 × 4 = 8 RTT
+persistent       : handshake 1 RTT + object 4 개 × 1 RTT = 5 RTT
+</pre>
+RTT 로 센 줄은 슬라이드에 없는 보충이다.[* 슬라이드는 연결 수와 handshake 수만 센다. 응답 시간을 RTT 로 세는 방식은 Kurose 교재가 자주 쓰는 계산이다. handshake 의 셋째 ACK 에 request 가 실려 가므로 연결 하나에 2 RTT 가 든다. 파일 전송 시간은 0 으로 둔 근사다.] 아래 시뮬레이터에서 N 을 바꿔 가며 세어 볼 수 있다.
+
+[[sim:http_connections]]
+
+{mini}
+# 그림 5 개가 든 page 를 nonpersistent 로 받으면 TCP 연결은 몇 개인가? persistent 면?
+# HTTP/1.1 의 기본 연결 방식은?
+# nonpersistent 에서 연결을 닫는 쪽은 누구이고 언제 닫는가?
+# p.15 의 셋째 화살표 "ACK + request" 가 뜻하는 것은?
+{/mini}
+{answer}
+# nonpersistent 6 개(본문 1 + 그림 5). persistent 1 개.
+# persistent connection.
+# server 가 response 를 보낸 직후 닫는다(After each response, by the server).
+# handshake 의 마지막 ACK 에 첫 HTTP request 를 함께 실어 보낸다는 뜻이다. 그래서 handshake 를 기다리는 시간이 조금 줄어든다.
+{/answer}
+
+== HTTP 메시지는 어떻게 생겼나 (p.17–20) ==
+[[img:L17-17.png|p.17 — 왼쪽 Request message(Request line: Method sp URL sp Version cr lf), 오른쪽 Response message(Status line: Version sp Status code sp Phrase cr lf). 아래는 둘 다 Header lines, Blank line, Body|medium]]
+p.17 은 두 메시지의 모양을 나란히 놓는다. 위 그림에서 첫 줄만 다르고 나머지는 같다.
+* request message 는 '''request line''' 으로 시작한다. client 가 만든다.
+* response message 는 '''status line''' 으로 시작한다. server 가 만든다.
+* 그 뒤는 둘 다 header line 여러 줄(`이름: 값`), 빈 줄(blank line), 그리고 있을 수도 없을 수도 있는 body 다.
+* 줄 끝마다 cr lf(carriage return, line feed)가 붙고, 칸 사이는 sp(space)다.
+→ [[HTTP request와 response message]]
+
+교수는 이 형식을 TCP header 처럼 칸칸이 보지는 않겠다고 했다. 대신 두 메시지의 '''첫 줄이 다르다'''는 것만 기억하라고 했다.
+
+{exam}'''request message 는 request line, response message 는 status line 으로 시작한다''' (12/1 녹음 34:03–36:04). "We are not going to see these message formats as we conducted on [TCP] … Just remember that request and response messages comprise different fields." 그 뒤 header lines · blank line · body 는 둘이 같다. response 의 body 에 page 내용이 들어간다.{/exam}
+
+=== request line: method, URL, version (p.18) ===
+[[img:L17-18.png|p.18 — GET /usr/bin/image1 HTTP/1.1 을 method · URL · version 으로 나누고, 아래 표에 GET · HEAD · PUT · POST · TRACE · DELETE · CONNECT · OPTIONS 의 Action|medium]]
+request line 은 세 칸이다. 위 그림의 `GET /usr/bin/image1 HTTP/1.1` 에서
+* '''method''' `GET`: client 가 무엇을 원하는지
+* '''URL''' `/usr/bin/image1`: server 안의 어느 자원인지
+* '''version''' `HTTP/1.1`: client 가 쓰는 HTTP version
+아래 표는 method 목록이다. 자주 쓰는 것만 옮기면 이렇다.
+* GET: server 에서 문서를 달라
+* HEAD: 문서 자체는 말고 문서에 대한 정보만 달라
+* PUT: client 의 문서를 server 로 보낸다
+* POST: client 의 정보를 server 로 보낸다
+* DELETE: web page 를 지운다
+
+=== status line 과 status code (p.19) ===
+[[img:L17-19.png|p.19 — status code 표: 1xx Informational(100 Continue), 2xx Success(200 OK), 3xx Redirect(301 Moved Permanently), 4xx Error at the client(404 Not Found), 5xx Error at the server(500 Internal Server Error)|medium]]
+status line 도 세 칸이다. '''version''', '''status code''', '''phrase''' 순이다. 예: `HTTP/1.1 200 OK`. 위 표처럼 status code 는 첫 자리로 다섯 부류를 나눈다. → [[status code]]
+{|
+! 코드 || 뜻 || 예
+|-
+| 1xx || Informational || 100 Continue
+|-
+| 2xx || Success || 200 OK
+|-
+| 3xx || 다른 URL 로 redirect || 301 Moved Permanently
+|-
+| 4xx || client 쪽 오류 || 404 Not Found
+|-
+| 5xx || server 쪽 오류 || 500 Internal Server Error
+|}
+교수는 404 를 보면 "거의 미칠 것 같다" 고 농담하면서, 200 OK 는 성공하면 화면에 안 뜨니 오히려 볼 일이 드물다고 했다.[* 12/1 녹음 39:37–40:29. "Every time I see this one, I … almost go crazy. But 200 … means the OK sign, which is rarely seen by us because whenever successful, we do not have to see the error code." 전사에는 "the evil 400 and 0" 처럼 깨져 있지만 404 를 가리킨다.] 404 는 client 가 없는 주소를 달라고 한 것이니 '''client''' 쪽 오류(4xx)다. server 가 고장 나면 5xx 다.
+
+{exam}'''response message 의 핵심 줄은 status line 이고, 거기에 status code 가 있다''' (12/1 녹음 38:24–40:41). "An important part is [status] code, where it indicates the status of current received services asked by clients … '''Please remember that the key line is the status line in response message and it contains status code.''' This is why I specifically show you." 첫 자리로 부류를 읽는다: 2xx 성공, 3xx redirect, 4xx client 오류, 5xx server 오류.{/exam}
+
+=== 손으로 따라가기: 그림 하나 GET 하기 (p.20) ===
+[[img:L17-20.png|p.20 — ① Request: GET /usr/bin/image1 HTTP/1.1, Accept: image/gif, Accept: image/jpeg / ② Response: HTTP/1.1 200 OK, Date, Server: Challenger, Content-encoding, Content-length: 2048, (Body of the document)|medium]]
+p.20 은 p.18 의 request 가 실제로 어떻게 오가는지 보여 준다. 위 그림을 위에서부터 읽자.
+<pre class="txt">
+① Request (client → server)
+   GET /usr/bin/image1 HTTP/1.1      ← request line (method URL version)
+   Accept: image/gif                 ← header line: 나는 gif 를 받을 수 있다
+   Accept: image/jpeg                ← header line: jpeg 도 된다
+   (빈 줄)                           ← blank line. GET 이라 body 없음
+② Response (server → client)
+   HTTP/1.1 200 OK                   ← status line (version code phrase)
+   Date: Mon, 10-Jan-2011 13:15:14 GMT
+   Server: Challenger
+   Content-encoding: MIME-version 1.0
+   Content-length: 2048              ← body 길이 2,048 bytes
+   (빈 줄)
+   (Body of the document)            ← 그림 data
+</pre>
+교수는 Accept 줄을 "client 가 이 형식만 받을 수 있다고 말하는 것" 이라고 설명했다. request 에는 body 가 없고, response 의 status line 은 client 와 같은 version 에 200 OK 다. response header 는 보낸 시각, server 이름, 내용에 대한 정보를 적는다.[* 12/1 녹음 40:44–43:20. 이 그림은 Forouzan 교재 그림을 그대로 썼다. 그래서 날짜가 2011 년이고, "Content-encoding: MIME-version 1.0" 은 원래 따로 있어야 할 MIME-version header 가 한 줄로 합쳐진 모양이다. 시험에서는 "header line 은 이름: 값 꼴" 이라는 것만 보면 된다.]
+
+{mini}
+# `HTTP/1.1 404 Not Found` 는 request line 인가 status line 인가? 세 칸으로 나눠 이름을 붙이라.
+# 503 이 돌아왔다. 문제는 client 쪽인가 server 쪽인가?
+# p.20 의 request 에 body 가 없는 이유는?
+# request line 과 status line 에 공통으로 들어가는 칸은?
+{/mini}
+{answer}
+# status line. version `HTTP/1.1`, status code `404`, phrase `Not Found`.
+# server 쪽. 5xx 는 Error at the server 다.
+# GET 은 server 의 문서를 달라는 요청이라 client 가 보낼 내용이 없다. 필요한 정보(URL, 받을 수 있는 형식)는 request line 과 header 에 다 있다.
+# HTTP version. request line 은 끝 칸, status line 은 첫 칸에 있다.
+{/answer}
+
+== 바뀌었을 때만 보내 달라: conditional request (p.21) ==
+[[img:L17-21.png|p.21 — Client 가 GET … If-Modified-Since: Fri, 04 Sep 2026 00:00:00 GMT 를 보내고, Server 가 304 Not Modified (empty body) 로 답한다 → client uses its cached copy|medium]]
+'''[[conditional request]]''' 는 client 가 요청에 조건을 붙이는 것이다. server 는 조건이 맞을 때만 page 를 보낸다. 가장 흔한 조건은 "이 날짜·시각 이후에 바뀌었으면" 이다. 위 그림에서 client 가 `If-Modified-Since: Fri, 04 Sep 2026 00:00:00 GMT` header 를 붙였다.
+* 그 뒤로 page 가 안 바뀌었으면 server 는 '''304 Not Modified''' 와 빈 body 를 보낸다. client 는 자기가 가진 cached copy 를 쓴다.
+* 바뀌었으면 200 OK 와 새 내용을 보낸다.[* 이 둘째 경우는 슬라이드 그림에 없고 교수가 말로 보탰다(12/1 녹음 44:59–45:17). "if those contents have been updated since [the] specified date time, then it responds with 200 with the updated content."]
+안 바뀐 것을 다시 받지 않으니 자원을 아낀다.
+
+교수는 자기 경험을 예로 들었다. 교수는 자기 홈페이지에 CV 를 올려 두는데, 파일 이름을 늘 같게 둔다. 그러면 browser 가 새로 받지 않고 예전 CV 를 계속 보여 줄 때가 있다. 이때 '''Ctrl-F5''' 를 누르면 조건 없이 최신판을 새로 받아 온다. 교수 표현으로는 conditional request 를 "override" 하는 방법이다.[* 12/1 녹음 45:24–47:01. "I manage my web page with my CV … the file name is the same … my browser would show the same CV file unless it is updated, and overriding those kinds of mechanisms is to press ctrl-f5." 전사의 "a strong serogochim" 은 한국어 "강력 새로고침" 이다.]
+
+{mini}
+# p.21 에서 server 가 304 를 보냈다. client 화면에는 무엇이 뜨는가?
+# 304 는 status code 의 다섯 부류 중 어디에 속하는가? (첫 자리로)
+# Ctrl-F5 를 누르면 conditional request 와 무엇이 달라지는가?
+{/mini}
+{answer}
+# client 가 cache 에 가지고 있던 사본(cached copy)이 그대로 뜬다. 304 의 body 는 비어 있다.
+# 3xx. p.19 표는 3xx 를 "Redirect to another URL" 로 적었지만, 304 처럼 "다른 데(내 cache)에 있는 것을 쓰라" 는 응답도 3xx 에 든다.
+# 조건(If-Modified-Since)을 붙이지 않은 보통 요청을 보낸다. 그래서 바뀌지 않았어도 server 가 최신판 전체를 보낸다.
+{/answer}
+
+== 기억 못 하는 server 에게 기억을: cookie (p.22–26) ==
+p.22 는 동기부터 다시 말한다. Web 은 stateless 로 설계됐다. 요청 하나하나가 독립이다. 그런데 client 를 기억해야 하는 사이트가 많다.
+* 온라인 쇼핑몰: 장바구니
+* 등록한 client 만 들어오는 사이트
+* portal 과 광고
+이것을 '''cookie''' 로 해결한다. → [[cookie]]
+
+[[anim:cookie_flow|첫 요청에 server 가 Set-Cookie 를 보내고, 다음 요청에 browser 가 Cookie 를 돌려주는 흐름. 맨 아래 browser 가 내용을 읽지 않는다는 점을 보고 나서 p.26 그림과 맞춰 보자]]
+
+[[img:L17-26.png|p.26 — ① first request → ② response + Set-Cookie: id=12343 → ③ next request + Cookie: id=12343, server: "I know this client"|medium]]
+p.23–26 은 한 줄씩 쌓이는 build-up 이고, 위 그림은 마지막 장이다. 두 단계로 읽는다.
+* '''만들기(creating)''': ① 첫 요청이 오면 server 가 client 정보를 저장한다. ② response 에 `Set-Cookie: id=12343` 처럼 cookie 를 실어 보낸다. browser 는 그것을 자기 cookie directory 에 '''server domain 별로''' 정리해 둔다.
+* '''쓰기(using)''': ③ 다음에 같은 server 에 요청할 때 browser 가 `Cookie: id=12343` 을 붙인다. server 는 "이 client 를 안다", 즉 예전 client 라는 것을 알아챈다.
+
+p.26 에 마지막으로 더해진 줄이 교수가 강조한 점이다. "Made by the server, eaten by the server." cookie 는 server 가 만들고 server 가 먹는다. browser 는 cookie 를 저장했다가 돌려줄 뿐 '''내용을 해석하지 않는다'''.
+
+{exam}'''cookie 는 server 가 만들고 server 가 쓴다. browser 는 저장하고 돌려줄 뿐 해석하지 않는다''' (12/1 녹음 49:51–50:25). "please note that the cookie is produced and consumed … in the server. Actually, the browser just stores and returns each message without interpreting the contents of the cookie … '''This is one key important thing about cookies.''' It is not consumed or interpreted in the client."{/exam}
+
+교수는 cookie 를 지우면 사이트가 느려지는 경험을 예로 들었다. cookie 가 HTTP 위에 기억을 흉내 내 주고 있었기 때문이다.[* 12/1 녹음 27:12–27:37. "you may have experience of having slow speed for internet access whenever you erase your cookies." 수업 앞부분(08:02)에서도 보안 때문에 cookie 를 지워 본 적이 있을 것이라고 했다.]
+
+{mini}
+# HTTP 에 cookie 가 필요한 이유를 HTTP 의 성질 하나로 설명하라.
+# cookie 를 처음 만드는 쪽은 browser 인가 server 인가? 어느 header 로 전달되는가?
+# "browser 는 cookie 의 id 값을 읽어서 로그인 상태를 판단한다." O/X 와 이유.
+# browser 는 cookie 를 무엇을 기준으로 정리해 두는가?
+{/mini}
+{answer}
+# HTTP 는 stateless 라서 server 가 이전 요청을 기억하지 못한다. 장바구니·로그인처럼 client 를 기억해야 하는 일을 하려면 state 를 따로 붙여야 하고, 그것이 cookie 다.
+# server. response 의 `Set-Cookie` header 로 보낸다. browser 는 다음 요청부터 `Cookie` header 로 돌려준다.
+# X. browser 는 cookie 를 저장했다가 그대로 돌려줄 뿐 해석하지 않는다. 판단은 cookie 를 만든 server 가 한다("made by the server, eaten by the server").
+# server domain 별로 cookie directory 에 저장한다.
+{/answer}
+
+== 가까운 곳에 사본을: proxy server (p.27) ==
+[[img:L17-27.png|p.27 — Client → Proxy (cache) 로 요청, hit 이면 Proxy 가 바로 답하고, miss 일 때만(점선) Server 로 간다|medium]]
+'''[[proxy server]]''' 는 최근 response 의 사본을 가지고 있는 server 다. web caching 이라고도 한다. 위 그림을 따라가자.
+* client 는 요청을 원래 server 가 아니라 proxy 로 보낸다.
+* '''hit''': proxy 의 cache 에 있으면 proxy 가 바로 답한다(파란 화살표).
+* '''miss''': 없으면 proxy 가 원래 server 에 물어보고, 받은 것을 저장한 다음 client 에게 답한다. 그림의 점선 "miss only" 가 이것이다.
+좋은 점은 세 가지다. server 부담이 줄고, 트래픽이 줄고, 응답이 빨라진다(lower latency). 대신 client 가 proxy 를 쓰도록 '''설정(configure)'''돼 있어야 한다.
+
+교수는 proxy 를 computer architecture 의 cache 에 빗댔다. 자주 쓰는 정보를 가까이 두고 바쁜 server 대신 답해 준다. 한국어로는 "대리" 라고 했다.[* 12/1 녹음 50:39–52:46. "This is why we call it proxy. It is kind of cache … there are a concept of [cache] where some critical and frequently used information are stored for efficiency … Proxy in Korean means … 대리(전사 'debi')." 교수는 cookie 와 proxy 를 둘 다 "for efficiency" 로 묶었다.]
+
+{analogy}🎭 proxy 는 학과 사무실에 비치된 복사본 묶음이다. 교수 연구실(server)까지 가지 않아도 사무실에 사본이 있으면(hit) 바로 받는다. 없으면(miss) 조교가 연구실에 가서 받아 와 한 부 더 복사해 둔다. 다음 학생은 사무실에서 바로 받는다.{/analogy}
+
+{mini}
+# miss 일 때 proxy 가 하는 일 세 가지를 순서대로 쓰라.
+# proxy 를 쓰면 좋아지는 점을 두 개 쓰라.
+# proxy 를 쓰려면 client 쪽에 무엇이 필요한가?
+{/mini}
+{answer}
+# 원래 server 에 요청한다 → 받은 response 를 cache 에 저장한다 → client 에게 답한다.
+# server 부담 감소, 트래픽 감소, 지연(latency) 감소 중 둘.
+# client 가 그 proxy 로 요청을 보내도록 설정(configure)돼 있어야 한다.
+{/answer}
+
+== FTP: 파일 하나에 TCP 연결 두 개 (p.28–30) ==
+p.28 은 2절 표지다. '''[[FTP]]'''(File Transfer Protocol)는 control 과 data 두 TCP 연결로 파일을 복사한다고 예고한다. 교수는 연구실 GPU server 에 접속할 때 지금도 FTP 를 쓴다고 했다. 이름대로 hypertext 가 아니라 '''file''' 을 옮기는 protocol 이다.[* 12/1 녹음 53:04–53:53. "today we have to use this FTP protocol to be connected with our server, GPU server or some research devices … it is about transferring file, not hypertext." 실제로 연구실에서는 암호화된 SFTP·SCP 를 많이 쓴다. 이 둘은 이름은 비슷해도 SSH 위에서 도는 다른 protocol 이다(슬라이드 밖 보충).]
+
+[[img:L17-29.png|p.29 — Client(User interface · Control process · Data transfer process)와 Server(Control process · Data transfer process). 위의 빨간 선이 Control connection, 아래 검은 선이 Data connection|medium]]
+p.29 는 양쪽의 구성 요소를 보여 준다.
+* client: '''user interface''' + control process + data transfer process
+* server: control process + data transfer process
+위 그림에서 두 control process 를 잇는 빨간 선이 control connection 이고, 두 data transfer process 를 잇는 검은 선이 data connection 이다. 양 끝의 원통은 각자의 file system 이다. 교수는 둘이 거의 같은 구조이고 user interface 만 client 에 있다고 했다. control process 는 연결을 관리하고 data process 는 data 를 옮긴다.
+
+[[img:L17-30.png|p.30 — Control connection(port 21, commands and responses in NVT ASCII, 세션 전체, very simple) vs Data connection(port 20, files, 파일마다 열고 닫음, more complex). 아래 "Separating commands from data makes FTP more efficient."|medium]]
+p.30 이 두 연결을 비교한다. → [[FTP control connection과 data connection]]
+{|
+! || Control connection || Data connection
+|-
+| server port || '''21''' || '''20'''
+|-
+| 싣는 것 || 명령과 응답 (NVT ASCII) || 파일
+|-
+| 수명 || FTP 세션 전체 || 파일마다 열고 닫음
+|-
+| 규칙 || 아주 단순 || 더 복잡 (data type 이 많음)
+|}
+왜 굳이 둘로 나눌까. 슬라이드 아래 상자는 "Separating commands from data makes FTP more efficient." 라고만 적었고, 교수가 이유를 풀었다. data connection 은 파일을 옮길 때만 열면 되니 오래 붙잡고 있을 필요가 없다. 세션 내내 유지하는 것은 대역폭이 작은 control connection 하나뿐이다. 그래서 자원을 아낀다.
+
+{exam}'''FTP 가 control 과 data 를 나누는 이유는 효율이다''' (12/1 녹음 56:21–57:11). "Separation between control and data connection is for efficiency. Because … we don't have to maintain the connection of data … We don't have to assign data connection for a long time. We just assign our resources to control connection which has relatively low bandwidth." control = 21·세션 내내·명령, data = 20·파일마다·파일.{/exam}
+
+{mini}
+# FTP server 의 control port 와 data port 를 쓰라.
+# 파일 세 개를 받는 FTP 세션에서 control connection 과 data connection 은 각각 몇 번 열리는가? (한 파일에 data connection 하나라고 보자)
+# client 에만 있고 server 에는 없는 구성 요소는?
+{/mini}
+{answer}
+# control 21, data 20.
+# control connection 1 번(세션 내내 유지), data connection 3 번(파일마다 열고 닫음).
+# user interface.
+{/answer}
+
+== data connection 은 server 가 연다 (p.31–35) ==
+p.31 첫 줄이 이 절의 결론이다. "The client opens the control connection, but the '''server opens the data connection'''." control 은 client 가, data 는 server 가 먼저 연다. p.31–35 는 그 순서를 네 단계로 쌓는다. 그림의 예 port 는 client 쪽 control 51000, data 52000, server 쪽 control 21, data 20 이다. → [[FTP data connection 열기와 PORT command]]
+
+[[img:L17-35.png|p.35 — 1. client connects: 51000 → 21 (active open), 2. waits here (passive open) at 52000, 3. PORT command (port 52000) sent here, 4. server connects: 20 → 52000 (active open) = the data connection|large]]
+위 그림은 네 단계가 다 그려진 마지막 장이다. 번호를 따라가자.
+# '''control connection''': 세션이 시작되면 client 가 자기 51000 에서 server 21 로 연결한다. client 가 먼저 SYN 을 보내니 client 쪽이 '''active open''' 이다(주황 화살표).
+# client 가 임시(ephemeral) port 52000 을 열고 server 가 오기를 기다린다. 기다리니까 '''passive open''' 이다(빨간 글씨).
+# client 가 '''PORT command''' 로 그 번호 52000 을 server 에 알린다. 이 명령은 이미 열려 있는 control connection 으로 간다.
+# server 가 자기 port 20 에서 client 52000 으로 연결한다. 이번에는 server 가 '''active open''' 이다(파란 화살표). 이것이 data connection 이고 파일이 여기로 간다.
+맨 아래 상자는 active·passive 의 뜻을 못 박는다. "Active / passive = who sends the first SYN of that connection, not who sends data." 누가 data 를 보내느냐가 아니라 그 연결의 첫 SYN 을 누가 보내느냐다. [[CH09 TCP]] 에서 본 [[three-way handshake]] 의 active open·passive open 과 같은 말이다.
+
+[[anim:ftp_data_open|p.32–35 의 네 단계를 차례로 그린다. ③ 에서 PORT 52000 이 control 선을 타고 가는 것을 보고 나서, ④ 의 화살표 방향(server → client)을 확인하자]]
+
+교수는 ② 에서 client 가 "passively waits for the contact of the server" 하기 때문에 passive open 이라고 했고, ③ 은 server 가 연락할 수 있도록 52000 을 control connection 으로 보내는 단계라고 했다.[* 12/1 녹음 57:11–60:07. 전사 끝부분 "server connects to the advertised port number, 52000, with actual firewalls here" 의 마지막 말은 알아듣기 어렵다. 슬라이드 문장에 맞춰 "with active open" 으로 읽었다.]
+
+{warn}헷갈리기 쉬운 곳: data connection 에서 파일을 '''받는''' 쪽이 client 라도, 그 연결을 '''먼저 여는''' 쪽은 server 다. "data 를 보내는 쪽 = active" 로 외우면 틀린다. active 는 첫 SYN 을 보내는 쪽이다.{/warn}
+
+이 방식이 실제 FTP 의 기본인 active mode 다. 현실에서는 client 앞의 firewall 이나 NAT 가 바깥에서 들어오는 연결(④)을 막는 일이 많다. 그래서 반대로 server 가 port 를 열고 client 가 연결하는 passive mode(PASV 명령)도 있다.[* 슬라이드 밖 보충이다. passive mode 에서는 client 가 PASV 를 보내고, server 가 임시 port 를 열어 그 번호를 알려 주면 client 가 그쪽으로 연결한다. 이름의 passive 는 server 가 data connection 에서 passive open 을 한다는 뜻이다. 시험은 슬라이드의 PORT 방식을 따른다.]
+
+{mini}
+# p.35 의 네 단계에서 active open 은 몇 번 나오고, 각각 누가 하는가?
+# PORT command 는 어느 연결로 가고, 무엇을 알려 주는가?
+# data connection 의 양 끝 port 를 (server, client) 순으로 쓰라.
+# "data connection 에서 파일을 받는 쪽은 client 이므로 client 가 active open 을 한다." 틀린 곳을 고치라.
+{/mini}
+{answer}
+# 두 번. ① control connection 에서 client(51000 → 21), ④ data connection 에서 server(20 → 52000).
+# control connection(51000 ↔ 21)으로 간다. client 가 data 를 받으려고 열어 둔 임시 port 번호(52000)를 알려 준다.
+# (20, 52000).
+# active open 은 그 연결의 첫 SYN 을 보내는 쪽이다. data connection 은 server 가 port 20 에서 client 52000 으로 연결하므로 server 가 active open, client 는 passive open 이다.
+{/answer}
+
+== 🎙 실제 수업 기록 ==
+=== 12/1 (화) — p.1–35 전부, 녹음 60분 ===
+영어 수업이다. 전사(`1201_컴네.txt`, faster-whisper)는 용어가 깨진 곳이 많아서 슬라이드에 맞춰 읽었다.[* 깨진 예: "port number 18" = 80, "SETLIT service" = stateless, "POMC" = proxy, "debi" = 대리, "serogochim" = 새로고침, "Y20" = 21/20, "vision layer" = application layer. 교수가 "two different protocols, HTTP and HTTP" 라고 한 것(07:17)은 HTTP 와 FTP 다.]
+{|
+! 시각 || 쪽 || 내용
+|-
+| 00:00–00:26 || — || 공지(아래 상자). 다음 주 화요일 기말, 장소·시간은 중간고사와 같다.
+|-
+| 00:39–02:35 || p.2 || 복습: transport layer 는 process to process, port number. UDP 는 단순, TCP 는 flow·error·congestion control.
+|-
+| 02:38–04:43 || p.3 || application layer 정의. 이번 장 HTTP·FTP·e-mail·DNS. server 는 정해진 port(80, 20·21).
+|-
+| 05:02–05:55 || p.3 || HTTPS = HTTP + security. 기본 동작은 같다.
+|-
+| 06:06–07:11 || p.3 || 넷은 TCP 위, DNS 는 대개 UDP. server port 는 1024 아래, client 는 임시 번호.
+|-
+| 07:17–08:17 || p.4 || 1절 예고: URL, document, HTTP connection, message, cookie, proxy cache.
+|-
+| 08:20–12:17 || p.5–6 || WWW = repository of web pages, hyperlink 와 hypertext, CERN, 1990 년대 초 상업화. distributed client-server, browser 예(Edge, Chrome, Firefox).
+|-
+| 12:17–13:55 || p.7 || distributed 의 뜻: page 하나의 text 와 image 가 여러 server 에 있다(A 는 Site 1, C 는 Site 2).
+|-
+| 13:55–16:47 || p.8–9 || browser = controller + client protocols + interpreters. HTML 은 tag.
+|-
+| 16:47–19:58 || p.10 || '''URL 이름 풀이''': Uniform = 모든 protocol 에 같은 규칙, Resource, Locator. port 는 생략 가능(80).
+|-
+| 19:58–21:05 || p.10 || IP address 대신 쓰는 이름은 DNS 가 바꿔 준다.
+|-
+| 21:24–23:45 || p.11 || static·dynamic·active. '''"key difference"''' 두 번: 프로그램이 도는 곳.
+|-
+| 23:45–26:06 || p.12 || HTTP 정의, request → response(OK code + page). hypertext 를 옮겨서 이 이름.
+|-
+| 26:11–28:03 || p.12 || '''stateless, "This one is very important … Please remember"''' → cookie 의 동기. cookie 를 지우면 느려진다.
+|-
+| 28:09–29:20 || p.13 || HTTP 는 TCP 위. `/` 뒤는 version. HTTP/3 은 다른 것 위, HTTP/1.1 은 TCP port 80.
+|-
+| 29:40–33:43 || p.14–16 || nonpersistent(object 마다 handshake) vs persistent("유지하는", HTTP/1.1 기본). N + 1, 닫는 시점.
+|-
+| 33:50–37:59 || p.17–18 || '''message format 은 자세히 안 본다, request line 과 status line 이 다르다는 것만 기억'''. method·URL·version.
+|-
+| 38:10–40:41 || p.19 || '''status line 이 key line, status code — "please remember"'''. 200 OK, 404 농담.
+|-
+| 40:44–43:20 || p.20 || GET 으로 그림 받기. Accept = 받을 수 있는 형식. response 200 OK, header, body.
+|-
+| 43:34–47:01 || p.21 || conditional request. 안 바뀌면 304 + empty body, 바뀌면 200. 교수 CV 예와 Ctrl-F5.
+|-
+| 47:12–50:25 || p.22–26 || cookie 동기(쇼핑몰), 만들기·쓰기, server domain 별 저장. '''"made by the server … one key important thing"'''.
+|-
+| 50:39–52:46 || p.27 || proxy = cache(computer architecture 의 cache 처럼), "대리". 바쁜 server 대신 답한다.
+|-
+| 53:04–55:16 || p.28–29 || FTP: GPU server 접속에 지금도 쓴다. client = user interface + control + data process.
+|-
+| 55:17–57:11 || p.30 || control 21 / data 20, 세션 내내 vs 파일마다. '''분리 = 효율''': data connection 을 오래 안 잡고 대역폭 작은 control 에만 자원.
+|-
+| 57:11–60:07 || p.31–35 || data connection 여는 네 단계(51000 → 21 active, 52000 passive, PORT 52000, 20 → 52000).
+|-
+| 60:32 || — || "On Thursday, we will see the last part of the application layer."
+|}
+
+{warn}'''12/1 공지 (00:00–00:26)''': "we're going to go through this week and then on the next Tuesday, as you know, we will have final exam. So please prepare and please check the exam location and date, '''which is the same as our midterm'''. I think you don't have any misunderstandings on that point."
+* 기말고사는 '''12/8(화)''' 다. 장소와 시간은 중간고사(10/13 화)와 같다. → [[시험 정보]]
+* 이번 주 목요일(12/3)에 application layer 의 마지막 부분(e-mail, DNS)을 한다(60:32).{/warn}
+
+== 시험 직전 체크 ==
+* application layer 서버 port: HTTP 80 · FTP 20(data)·21(control) · SMTP 25 · POP3 110 · DNS 53(대개 UDP). server 는 well-known, client 는 임시 port.
+* URL = protocol :// host : port / path. port 생략 시 기본값. Uniform = 모든 protocol 에 같은 규칙.
+* static(프로그램 없음) · dynamic(server 에서 돔) · active(client 에서 돔).
+* HTTP 는 '''stateless''' → cookie 가 필요한 이유. HTTP/1.1 은 TCP port 80, HTTP/3 는 QUIC over UDP.
+* nonpersistent: object 마다 연결, N + 1 handshake, HTTP/1.0 기본 / persistent: 연결 1 개, HTTP/1.1 기본.
+* request 는 request line(method URL version), response 는 status line(version code phrase). 1xx 정보 · 2xx 성공 · 3xx redirect · 4xx client 오류 · 5xx server 오류.
+* conditional request: If-Modified-Since → 안 바뀌면 304 Not Modified + 빈 body.
+* cookie: server 가 Set-Cookie 로 만들고 browser 는 Cookie 로 돌려줄 뿐 해석 안 함.
+* proxy: hit 면 proxy 가 답, miss 면 server 에서 받아 저장 후 답. client 설정 필요.
+* FTP: control(21, 세션 내내) · data(20, 파일마다). data connection 은 server 가 20 → client 임시 port 로 active open. 그 번호는 PORT command 로 control 을 타고 간다.
+
+== 관련 문서 ==
+* 앞: [[CH09 TCP]] · [[CH09 전송 계층과 UDP]] · [[ephemeral port와 well-known port]] · [[port number 범위]] · [[three-way handshake]] · [[TCP]] · [[UDP]]
+* Web: [[World Wide Web과 hypertext]] · [[URL]] · [[static·dynamic·active document]]
+* HTTP: [[HTTP]] · [[nonpersistent와 persistent connection]] · [[HTTP request와 response message]] · [[status code]] · [[conditional request]] · [[cookie]] · [[proxy server]]
+* FTP: [[FTP]] · [[FTP control connection과 data connection]] · [[FTP data connection 열기와 PORT command]]
+* 중간 위키: [[mid:application layer]] · [[mid:TCP/IP 프로토콜 스위트]]
+* 시험: [[시험 정보]]

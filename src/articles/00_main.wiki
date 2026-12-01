@@ -22,7 +22,8 @@ category: 안내
 # [[CH08 라우팅]] (11/12): distance vector, link state, path vector, RIP·OSPF·BGP
 # [[CH09 전송 계층과 UDP]] (11/17·11/19): port, multiplexing, flow·error control, sliding window, UDP
 # [[CH09 TCP]] (11/19·11/24·11/26, CH09 끝): byte 번호, header, handshake, window·flow control, 재전송, cwnd·Tahoe·Reno
-# 다음 주 화(12/1)·목(12/3): application layer. 교수는 이것이 마지막 부분이고 그 뒤가 기말고사라고 했다(11/24·11/26). 슬라이드는 아직 없다. 기말은 homework 1·2 와 비슷한 문제가 나온다(11/26)
+# [[CH10 응용 계층 (1)]] (12/1): Web·URL·document 세 종류, HTTP(stateless, persistent, message·status code, conditional request), cookie, proxy, FTP(control·data, PORT)
+# 12/3(목): application layer 마지막 부분(e-mail, DNS). 그다음 '''기말고사 12/8(화)''', 장소·시간은 중간고사와 같다(12/1 공지). 기말은 homework 1·2 와 비슷한 문제가 나온다(11/26)
 처음부터 읽으려면 [[읽는 순서]] 를 따라가면 된다.
 
 === 강의별 메인 문서 ===
@@ -50,10 +51,12 @@ category: 안내
 | 10강 || CH09 p.1–40 || [[CH09 전송 계층과 UDP]] || [[port number]](ephemeral/well-known), [[multiplexing과 demultiplexing]], [[전송 계층 flow control|flow control]](push/pull), [[전송 계층 error control|error control]], [[sliding window]], [[UDP]]([[Example UDP header 읽기]]) || `sliding_window` · `udp_header_read` · `anim:mux_demux_anim`
 |-
 | 11강 || CH09 p.41–85 || [[CH09 TCP]] || [[TCP sequence number와 ISN|byte 번호]], [[TCP segment format]], [[three-way handshake]], [[send window]]·[[receive window와 rwnd|rwnd]], [[RTO와 fast retransmission]], [[cwnd]]·[[Tahoe와 Reno]] || `tcp_seq_ack` · `cwnd_tahoe_reno` · `anim:three_way_handshake_anim` · `anim:fast_retransmit_anim`
+|-
+| 12강 || CH10 (1) p.1–35 || [[CH10 응용 계층 (1)]] || [[URL]], [[static·dynamic·active document]], [[HTTP]](stateless), [[nonpersistent와 persistent connection]], [[status code]], [[conditional request]], [[cookie]], [[proxy server]], [[FTP control connection과 data connection|FTP 두 연결]]·[[FTP data connection 열기와 PORT command|PORT]] || `http_connections` · `anim:cookie_flow` · `anim:ftp_data_open`
 |}
 
 == 시험 대비 ==
-* 시험 날짜·장소·범위 끝은 아직 공지되지 않았다. 지금까지 알려진 것은 [[시험 정보]] 에 있다(기말 비중 40%).
+* '''기말고사는 12/8(화)''', 장소·시간은 중간고사와 같다(12/1 수업 첫머리 공지). 범위는 application layer(12/3)까지. 자세한 것은 [[시험 정보]] 에 있다(기말 비중 40%).
 * 교수가 "시험에 나올 수 있다" 고 직접 말한 것은 IPv4 와 IPv6 의 fragmentation 차이다(11/10). 그 밖에 "key distinction", "please remember" 라고 짚은 곳은 각 메인 문서의 🎯 출제 포인트 박스에 모았다.
 * 교수 학습 지침(10/20): 세대별 구체적 숫자는 외우지 말고 trend 를 이해하라. uplink/downlink 는 외워라.
 * 마지막 정리용: [[공식 모음]] → [[자주 틀리는 함정 모음]] → 각 메인 문서 끝의 "시험 직전 체크".

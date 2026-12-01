@@ -1,0 +1,43 @@
+key: HTTP
+title: HTTP (HyperText Transfer Protocol) — stateless, TCP port 80
+category: 12강 응용 계층, 용어
+---
+'''HTTP'''(HyperText Transfer Protocol)는 web client(browser)와 server 프로그램이 web page 를 주고받는 규칙이다. L17 p.12–13.
+
+{def}"HTTP: defines how web client and server programs talk to retrieve web pages. Client (browser) sends a request; server returns a response. Stateless: the server keeps no memory of earlier requests. Each request is handled on its own; cookies (later) add state." (p.12)
+web client 와 server 가 page 를 가져오려고 대화하는 방식을 정한다. client 가 request 를 보내고 server 가 response 를 돌려준다. server 는 앞선 요청을 기억하지 않는다(stateless).{/def}
+
+== 이름에서 ==
+HyperText 를 Transfer 하는 Protocol 이다. 교수는 "it is about communicating hypertext … So we call it hypertext transfer protocol" 이라고 했다(12/1 녹음 25:36). 실제로는 그림 같은 어떤 data 도 body 에 실을 수 있다(p.12).
+
+== 동작 ==
+[[img:L17-12.png|p.12 — ① request (GET /index.html) → ② response (200 OK + the page)|medium]]
+* browser 가 request 를 보낸다. 예: `GET /index.html`
+* server 가 response 를 보낸다. 예: `200 OK` + page 내용
+* request line·status line·header 는 plain text 다. → [[HTTP request와 response message]]
+
+== stateless ==
+server 는 이전 요청을 기억하지 않는다. 같은 client 의 첫 요청과 둘째 요청이 server 에게는 똑같아 보인다. 요청마다 따로 처리하니 server 가 단순해진다. 대신 장바구니처럼 기억이 필요한 일은 [[cookie]] 로 state 를 덧붙인다.
+
+{exam}"One key important thing in this HTTP is that it does not have memory, it is stateless … This one is very important … Because it tells us the motivation of using cookies … Please remember that." (12/1 녹음 26:11–28:03) stateless → cookie 의 동기.{/exam}
+
+== 어느 transport 위에서 도나 ==
+* server port 80, client 는 임시 port ([[ephemeral port와 well-known port]])
+* TCP 위에서 돈다. HTTP request 전에 TCP 연결(three-way handshake)부터 만든다.
+* HTTP/1.1 은 TCP, port 80. 새 version HTTP/3 는 QUIC over UDP 다(p.13).
+* 연결을 object 마다 여는지에 따라 [[nonpersistent와 persistent connection]] 으로 나뉜다.
+* HTTPS 는 HTTP 에 security 를 더한 것이다(교수 보충, 05:24).
+
+{analogy}🎭 stateless server 는 매번 처음 보는 손님처럼 대하는 무인 판매기다. 어제 뭘 샀는지 모른다. 단골 대접을 받으려면 손님이 회원카드(cookie)를 내밀어야 한다. 그 카드는 가게가 발급했다.{/analogy}
+
+{mini}
+# HTTP 가 stateless 라서 생기는 문제 하나와 해결책을 쓰라.
+# HTTP/1.1 은 어느 transport protocol 의 몇 번 port 를 쓰는가?
+{/mini}
+{answer}
+# server 가 이전 요청을 기억하지 못해서 장바구니·로그인 같은 상태를 유지할 수 없다. cookie 로 해결한다.
+# TCP, port 80.
+{/answer}
+
+== 관련 문서 ==
+* [[CH10 응용 계층 (1)]] · [[cookie]] · [[nonpersistent와 persistent connection]] · [[HTTP request와 response message]] · [[status code]] · [[conditional request]] · [[proxy server]] · [[URL]] · [[TCP]] · [[UDP]]

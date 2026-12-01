@@ -1,0 +1,37 @@
+key: conditional request
+title: conditional request — 바뀌었을 때만 보내 달라 (If-Modified-Since, 304)
+category: 12강 응용 계층, 용어
+---
+'''conditional request''' 는 client 가 HTTP 요청에 조건을 붙이는 것이다. server 는 조건이 맞을 때만 page 를 보낸다. L17 p.21.
+
+{def}"Conditional request: the client adds a condition. Server sends the page only if the condition holds. Most common: 'modified since a given date/time'." (p.21)
+client 가 조건을 붙이고, server 는 조건이 성립할 때만 page 를 보낸다. 가장 흔한 조건은 "주어진 날짜·시각 이후에 바뀌었으면" 이다.{/def}
+
+[[img:L17-21.png|p.21 — GET … If-Modified-Since: Fri, 04 Sep 2026 00:00:00 GMT → 304 Not Modified (empty body) → client uses its cached copy|medium]]
+<pre class="txt">
+client → server : GET …
+                  If-Modified-Since: Fri, 04 Sep 2026 00:00:00 GMT
+server 의 판단  : 그 시각 이후 page 가 바뀌었나?
+  안 바뀜 → 304 Not Modified, body 비어 있음 → client 는 cached copy 를 쓴다
+  바뀜    → 200 OK + 새 page (교수 보충, 12/1 녹음 44:59)
+</pre>
+안 바뀐 page 를 다시 받지 않으니 자원을 아낀다. 교수는 "this is just for saving resources" 라고 했다(46:56).
+
+== 교수의 CV 예와 Ctrl-F5 ==
+교수는 자기 홈페이지에 CV 를 같은 파일 이름으로 올려 둔다. 그래서 browser 가 예전 CV 를 계속 보여 줄 때가 있다. 이때 Ctrl-F5(강력 새로고침)를 누르면 conditional request 를 "override" 해서 조건 없이 최신판을 받아 온다(12/1 녹음 45:24–47:01).
+
+{analogy}🎭 도서관에 "지난주 이후 개정판이 나왔으면 보내 주세요" 라고 신청하는 것이다. 개정이 없으면 사서는 "변동 없음(304)" 쪽지만 보내고, 나는 갖고 있던 책을 계속 본다.{/analogy}
+
+{mini}
+# 304 응답의 body 는 어떤가? 그때 client 는 무엇을 보여 주는가?
+# 조건 header 의 이름을 쓰라.
+# conditional request 와 [[proxy server]] 가 공통으로 노리는 것은?
+{/mini}
+{answer}
+# 비어 있다(empty body). client 는 자기 cache 의 사본을 보여 준다.
+# If-Modified-Since.
+# 같은 내용을 원래 server 에서 다시 받지 않아서 자원·트래픽·시간을 아끼는 것.
+{/answer}
+
+== 관련 문서 ==
+* [[CH10 응용 계층 (1)]] · [[status code]] · [[HTTP request와 response message]] · [[proxy server]] · [[HTTP]]

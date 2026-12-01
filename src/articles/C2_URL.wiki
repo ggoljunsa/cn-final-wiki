@@ -1,0 +1,43 @@
+key: URL
+title: URL (Uniform Resource Locator) — web page 의 주소
+category: 12강 응용 계층, 용어
+---
+'''URL'''(Uniform Resource Locator)은 web page 의 주소다. protocol, host, port, path 네 칸으로 쓴다. L17 p.10.
+
+{def}"URL (Uniform Resource Locator): the address of a web page. Protocol: how to access the page (e.g., http, ftp). Host: IP address or name of the server. Port: optional; if omitted, the default (80 for HTTP). Path: location and name of the file on the server." (p.10)
+web page 의 주소. protocol 은 접근 방법, host 는 server 의 IP address 나 이름, port 는 생략하면 기본값, path 는 server 안 파일의 위치와 이름이다.{/def}
+
+== 네 칸 읽기 ==
+[[img:L17-10.png|p.10 — http :// 117.16.22.50 : 80 /public/index.html|medium]]
+<pre class="txt">
+http   ://   117.16.22.50   :   80   /public/index.html
+ │             │                │          │
+protocol      host             port       path
+(어떻게)      (어느 server)    (생략 가능) (server 안 어느 파일)
+</pre>
+port 칸은 생략할 수 있다. 생략하면 protocol 의 기본 port 를 쓴다. HTTP 는 80 이다. 그래서 `http://117.16.22.50/public/index.html` 도 같은 page 다.
+
+== 이름에서 ==
+교수가 세 단어를 하나씩 풀었다(12/1 녹음 17:00–18:58).
+* '''Uniform''': 모든 protocol 에 같은 규칙을 쓴다. HTTP 든 FTP 든 맨 앞 protocol 칸만 바꾸면 된다.
+* '''Resource''': 가리키는 대상은 server 의 자원(text, image …)이다.
+* '''Locator''': 그 자원을 찾아가는(locate) 주소다.
+
+== host 칸과 DNS ==
+p.10 예는 host 가 숫자 IP address 다. 평소에는 이름을 쓰는데, 이름을 IP address 로 바꿔 주는 것이 DNS 다(다음 덱). 교수는 "fundamentally, we handle IP address" 라고 했다(20:42–21:05). 결국 연결은 IP address 와 [[port number]] 로 한다. 이 두 개를 묶은 것이 10강의 [[socket address]] 다.
+
+{analogy}🎭 URL 은 택배 송장이다. protocol 은 배송 방법(일반·퀵), host 는 건물 주소, port 는 그 건물의 몇 번 창구, path 는 창구 안 몇 번 선반의 무슨 상자인지다. 창구 번호를 안 쓰면 그 배송 방법의 기본 창구로 간다.{/analogy}
+
+{mini}
+# `http://www.example.com:8080/a/b.html` 을 네 칸으로 나누라.
+# `ftp://` 로 시작하는 URL 에서 port 를 생략했다. 몇 번으로 연결하는가?
+# URL 의 Uniform 은 무엇이 uniform 하다는 뜻인가?
+{/mini}
+{answer}
+# protocol `http`, host `www.example.com`, port `8080`, path `/a/b.html`.
+# 21 (FTP 의 control connection 기본 port).
+# 쓰는 규칙(형식)이 모든 protocol 에 똑같다는 뜻이다.
+{/answer}
+
+== 관련 문서 ==
+* [[CH10 응용 계층 (1)]] · [[HTTP]] · [[World Wide Web과 hypertext]] · [[socket address]] · [[ephemeral port와 well-known port]]

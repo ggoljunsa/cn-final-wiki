@@ -1,0 +1,50 @@
+key: FTP data connection 열기와 PORT command
+title: FTP data connection 열기 — client 는 기다리고 server 가 연결한다 (PORT command)
+category: 12강 응용 계층, 용어
+---
+FTP 에서 control connection 은 client 가 열지만, '''data connection 은 server 가 연다'''. client 가 임시 port 를 열고 기다리면서 그 번호를 '''PORT command''' 로 알려 주면, server 가 port 20 에서 그쪽으로 연결한다. L17 p.31–35.
+
+{def}"The client opens the control connection, but the server opens the data connection.
+1. Control connection: client connects to server port 21 when the session starts (client: active open)
+2. Client opens an ephemeral (임시의) port and waits for the server (passive open)
+3. Client sends that port number with the PORT command, over the control connection
+4. Server connects from port 20 to that port (active open) → data connection" (p.35){/def}
+
+== 네 단계 (슬라이드 예 port) ==
+[[img:L17-35.png|p.35 — 51000 → 21 (active open), 52000 에서 대기 (passive open), PORT 52000, 20 → 52000 (active open)|large]]
+<pre class="txt">
+            client                               server
+control  : 51000  ──① SYN (active open)──▶   21
+data     : 52000  ② listen (passive open)
+control  : 51000  ──③ PORT 52000 ─────────▶   21
+data     : 52000  ◀──④ SYN (active open)──   20     = data connection, 파일이 여기로
+</pre>
+* ① client 가 먼저 SYN 을 보내니 control connection 에서는 client 가 active open 이다.
+* ② client 는 임시(ephemeral) port 52000 을 열고 기다린다. passive open 이다.
+* ③ server 가 어디로 연결할지 알아야 하니 client 가 PORT command 로 52000 을 알린다. 이미 있는 control connection 으로 간다.
+* ④ server 가 20 에서 52000 으로 SYN 을 보낸다. data connection 에서는 server 가 active open 이다.
+
+[[anim:ftp_data_open|네 단계를 순서대로. ③ 의 PORT 메시지가 control 선을 타고, ④ 의 화살표가 server 에서 client 로 가는 것을 확인하자]]
+
+{warn}active·passive 는 '''첫 SYN 을 누가 보내나'''로 정한다. 슬라이드 상자 문장: "Active / passive = who sends the first SYN of that connection, not who sends data." data connection 에서 파일을 받는 쪽이 client 여도 그 연결을 연 쪽은 server 다. [[three-way handshake]] 에서 client 가 active open, server 가 passive open 이던 것과 방향이 반대인 경우다.{/warn}
+
+== 이름에서 ==
+PORT command 는 이름 그대로 "내 port 번호는 이것이다" 라고 알려 주는 명령이다. 이 번호는 client 가 아무 빈 port 에서 고른 임시 번호라서 server 가 미리 알 수 없다. 그래서 알려 줘야 한다. → [[ephemeral port와 well-known port]]
+
+{info}슬라이드 밖 보충: 이 방식이 실제 FTP 의 active mode 다. client 앞의 firewall·NAT 가 바깥에서 들어오는 ④ 를 막는 일이 많아서, 반대로 server 가 임시 port 를 열어 알려 주고 client 가 연결하는 passive mode(PASV 명령)도 쓴다. 시험은 슬라이드의 PORT 방식을 따른다.{/info}
+
+{analogy}🎭 은행 상담 전화다. 내가 대표번호(21)로 전화해서(①) "서류는 제 팩스 52000 번으로 보내 주세요"(③) 라고 말해 두고 팩스 앞에서 기다린다(②). 은행이 자기 팩스(20)에서 내 팩스로 보낸다(④). 팩스를 '''건''' 쪽은 은행이다.{/analogy}
+
+{mini}
+# client control port 49200, data port 49201 이다. 네 단계를 port 번호로 쓰라.
+# PORT command 가 data connection 이 아니라 control connection 으로 가는 이유는?
+# data connection 에서 passive open 을 하는 쪽은?
+{/mini}
+{answer}
+# ① 49200 → 21 (client active open) ② client 가 49201 에서 대기 (passive open) ③ control connection 으로 PORT 49201 ④ 20 → 49201 (server active open)
+# 그 시점에는 data connection 이 아직 없다. 열려 있는 연결은 control connection 뿐이고, PORT 는 data connection 을 만들기 위한 정보다.
+# client. 임시 port 를 열고 server 의 SYN 을 기다린다.
+{/answer}
+
+== 관련 문서 ==
+* [[FTP]] · [[FTP control connection과 data connection]] · [[three-way handshake]] · [[ephemeral port와 well-known port]] · [[CH10 응용 계층 (1)]]

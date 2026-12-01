@@ -1,0 +1,42 @@
+key: status code
+title: status code — HTTP response 의 세 자리 결과 코드
+category: 12강 응용 계층, 용어
+---
+'''status code''' 는 HTTP response 의 status line 에 들어가는 세 자리 숫자다. 요청이 어떻게 처리됐는지 알려 준다. 첫 자리로 다섯 부류를 나눈다. L17 p.19.
+
+{def}"Response = status line + header lines + blank line + (body). Status line: version status code phrase." 1xx Informational (100 Continue) · 2xx Success (200 OK) · 3xx Redirect to another URL (301 Moved Permanently) · 4xx Error at the client (404 Not Found) · 5xx Error at the server (500 Internal Server Error) (p.19)
+status line 은 version, status code, phrase 세 칸이다. status code 첫 자리가 부류를 정한다.{/def}
+
+[[img:L17-19.png|p.19 — Code · Meaning · Example 표|medium]]
+{|
+! 첫 자리 || 뜻 || 예 || 기억법
+|-
+| 1xx || Informational || 100 Continue || 아직 진행 중
+|-
+| 2xx || Success || 200 OK || 됐다
+|-
+| 3xx || 다른 URL 로 redirect || 301 Moved Permanently, (304 Not Modified) || 다른 데 있다
+|-
+| 4xx || client 쪽 오류 || 404 Not Found || 네(client) 잘못
+|-
+| 5xx || server 쪽 오류 || 500 Internal Server Error || 내(server) 잘못
+|}
+304 Not Modified 는 [[conditional request]] 에서 나온다(p.21). p.19 표는 3xx 를 "Redirect to another URL" 이라고만 적었지만, 304 처럼 "새로 안 보낼 테니 네 cache 에 있는 것을 써라" 는 응답도 3xx 부류다.
+
+{exam}"Please remember that the key line is the status line in response message and it contains status code. This is why I specifically show you." (12/1 녹음 40:29–40:41){/exam}
+
+교수는 404 를 보면 "거의 미칠 것 같다" 고 했고, 200 OK 는 성공하면 화면에 안 뜨니 볼 일이 드물다고 했다(39:37–40:29). browser 가 오류 page 를 띄울 때 보이는 숫자가 이것이다.
+
+{analogy}🎭 택배 조회 결과다. 1xx "배송 중", 2xx "배송 완료", 3xx "주소 이전, 새 주소로 가세요", 4xx "주소를 잘못 쓰셨습니다(보낸 사람 잘못)", 5xx "물류센터 사고(택배사 잘못)".{/analogy}
+
+{mini}
+# 다음 코드의 부류와 누구 쪽 문제인지 쓰라. (a) 403 (b) 502 (c) 201
+# status line `HTTP/1.1 200 OK` 에서 phrase 는?
+{/mini}
+{answer}
+# (a) 4xx, client 쪽 오류 (b) 5xx, server 쪽 오류 (c) 2xx, 성공
+# `OK`.
+{/answer}
+
+== 관련 문서 ==
+* [[CH10 응용 계층 (1)]] · [[HTTP request와 response message]] · [[conditional request]] · [[HTTP]]

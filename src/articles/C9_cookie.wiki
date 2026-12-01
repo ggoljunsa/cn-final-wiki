@@ -1,0 +1,45 @@
+key: cookie
+title: cookie — stateless HTTP 에 기억을 붙이는 장치
+category: 12강 응용 계층, 용어
+---
+'''cookie''' 는 server 가 만들어 browser 에 맡겨 두는 작은 정보다. browser 가 다음 요청 때 돌려주면 server 는 예전 client 라는 것을 안다. stateless 인 [[HTTP]] 에 state 를 더한다. L17 p.22–26.
+
+{def}"Creating: server stores client info → sends a cookie in the response. Browser saves it in its cookie directory, sorted by server domain. Using: on the next request to that server, the browser includes the cookie. Server knows it is an old client. Note: 'Made by the server, eaten by the server': the browser stores and returns it without interpreting its contents." (p.26)
+server 가 client 정보를 저장하고 response 에 cookie 를 실어 보낸다. browser 는 server domain 별로 저장했다가 다음 요청 때 붙인다. browser 는 내용을 해석하지 않는다.{/def}
+
+== 왜 필요한가 (p.22) ==
+Web 은 stateless 로 설계됐다. 그런데 client 를 기억해야 하는 곳이 많다.
+* 온라인 쇼핑몰의 장바구니
+* 등록한 client 만 들어오는 사이트
+* portal 과 광고
+교수는 stateless 가 "very important" 하다고 하면서 그 이유가 바로 cookie 의 동기이기 때문이라고 했다(12/1 녹음 27:42–28:03).
+
+== 어떻게 쓰나 (p.23–26) ==
+[[anim:cookie_flow|① 첫 요청 → ② Set-Cookie → ③ Cookie 를 붙인 다음 요청. browser 쪽 cookie directory 에 무엇이 쌓이는지 보자]]
+[[img:L17-26.png|p.26 — ① first request → ② response + Set-Cookie: id=12343 → ③ next request + Cookie: id=12343|medium]]
+# ① browser 가 처음 요청한다.
+# server 가 client 정보를 저장하고, ② response 에 `Set-Cookie: id=12343` 을 붙인다.
+# browser 는 이 cookie 를 cookie directory 에 server domain 별로 저장한다.
+# ③ 다음에 같은 server 로 요청할 때 `Cookie: id=12343` 을 붙인다.
+# server 는 "I know this client", 즉 예전 client 라는 것을 안다.
+
+{exam}"the browser just stores and returns each message without interpreting the contents of the cookie … This is one key important thing about cookies. It is not consumed or interpreted in the client." (12/1 녹음 50:01–50:25) cookie 는 server 가 만들고 server 가 쓴다.{/exam}
+
+== 이름에서 ==
+슬라이드의 "Made by the server, eaten by the server" 는 cookie(과자)라는 이름으로 한 말장난이다. 구운 사람(server)이 먹는다. browser 는 과자 봉지를 들고 다니는 배달원일 뿐이다.
+
+{analogy}🎭 세탁소 번호표다. 세탁소(server)가 옷을 받아 장부에 적고 번호표(cookie)를 준다. 나(browser)는 번호표를 지갑(cookie directory)에 세탁소별로 넣어 두었다가 다음에 그 세탁소에 가면 내민다. 번호표의 숫자가 무슨 뜻인지는 세탁소 장부만 안다.{/analogy}
+
+{mini}
+# cookie 를 만드는 쪽과 해석하는 쪽은 각각 누구인가?
+# browser 가 cookie 를 붙여 보내는 대상은 아무 server 나인가?
+# cookie 를 지우면 쇼핑몰 장바구니가 비는 이유를 HTTP 의 성질로 설명하라.
+{/mini}
+{answer}
+# 둘 다 server. browser 는 저장하고 돌려줄 뿐이다.
+# 아니다. cookie 는 server domain 별로 저장되고, 그 cookie 를 준 server 에 다시 요청할 때 붙인다.
+# HTTP 는 stateless 라 server 가 client 를 기억하지 못한다. 기억은 cookie 로 이어 붙인 것이었는데, cookie 가 없으니 server 는 그 client 를 처음 보는 client 로 대한다.
+{/answer}
+
+== 관련 문서 ==
+* [[CH10 응용 계층 (1)]] · [[HTTP]] · [[HTTP request와 response message]] · [[proxy server]]
