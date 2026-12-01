@@ -13950,6 +13950,963 @@
      ]
     }
    ]
+  },
+  {
+   "id": "u11",
+   "title": "12강 Application Layer (CH10) — Web·HTTP·FTP",
+   "desc": "client-server · URL · 문서 종류 · HTTP(stateless·TCP·persistent) · 메시지·status code · conditional GET · cookie · proxy · FTP 두 연결",
+   "lessons": [
+    {
+     "id": "u11a",
+     "title": "응용 계층 개요 · Web · URL · 문서 종류",
+     "items": [
+      {
+       "id": "u11a-01",
+       "type": "mc",
+       "q": "application layer 가 하는 일로 가장 알맞은 것은?",
+       "choices": [
+        "network 프로그램으로 사용자에게 서비스를 주고, transport layer 의 process-to-process 서비스를 쓴다",
+        "host-to-host delivery",
+        "frame 을 만든다",
+        "routing table 을 만든다"
+       ],
+       "answer": 0,
+       "explain": "p.3. 아래 transport layer 가 port 로 process 까지 데려다 주면, 그 위에서 Web·FTP·e-mail·DNS 같은 프로그램이 돈다.",
+       "src": "CH10 p.2–3",
+       "wiki": "CH10 응용 계층 (1)",
+       "introCard": 0
+      },
+      {
+       "id": "u11a-02",
+       "type": "mc",
+       "q": "이 장의 응용 프로토콜 대부분이 따르는 paradigm 은?",
+       "choices": [
+        "client-server — client 가 묻고 server 가 답한다",
+        "peer-to-peer",
+        "publish-subscribe",
+        "broadcast"
+       ],
+       "answer": 0,
+       "explain": "p.3: \"Mostly the client-server paradigm: a client asks, a server answers\".",
+       "src": "CH10 p.3",
+       "diff": 1,
+       "wiki": "CH10 응용 계층 (1)",
+       "introCard": 0
+      },
+      {
+       "id": "u11a-03",
+       "type": "match",
+       "q": "응용 프로토콜과 server 의 well-known port",
+       "pairs": [
+        [
+         "HTTP",
+         "80"
+        ],
+        [
+         "FTP",
+         "20, 21"
+        ],
+        [
+         "SMTP",
+         "25"
+        ],
+        [
+         "POP3",
+         "110"
+        ],
+        [
+         "DNS",
+         "53"
+        ]
+       ],
+       "explain": "p.3 그림. 각 server 는 well-known port 에서 기다리고(listen), client 는 임시(ephemeral) port 를 쓴다(CH09).",
+       "src": "CH10 p.3",
+       "wiki": "CH10 응용 계층 (1)",
+       "introCard": 0
+      },
+      {
+       "id": "u11a-04",
+       "type": "tf",
+       "q": "DNS 는 주로 UDP 위에서 돈다.",
+       "answer": true,
+       "explain": "p.3: \"DNS: mostly over UDP\". HTTP·FTP·SMTP 는 TCP.",
+       "src": "CH10 p.3",
+       "diff": 1,
+       "wiki": "CH10 응용 계층 (1)",
+       "introCard": 0
+      },
+      {
+       "id": "u11a-05",
+       "type": "mc",
+       "q": "World Wide Web 이 처음 제안된 곳과 목적은?",
+       "choices": [
+        "1989 년 CERN — 연구자들이 서로의 문서에 접근하려고",
+        "1969 년 ARPANET — 군사 통신",
+        "1995 년 Microsoft — 상업 서비스",
+        "1983 년 DNS 도입과 함께"
+       ],
+       "answer": 0,
+       "explain": "p.5. 상업적 Web 은 1990 년대 초부터.",
+       "src": "CH10 p.5",
+       "diff": 1,
+       "wiki": "World Wide Web과 hypertext",
+       "introCard": 1
+      },
+      {
+       "id": "u11a-06",
+       "type": "cloze",
+       "q": "다른 문서로 가는 link 가 들어 있는 텍스트를 ___ 라 하고, Web 의 구조는 분산된 ___ 서비스다.",
+       "answer": [
+        "hypertext",
+        "client-server"
+       ],
+       "bank": [
+        "hypertext",
+        "client-server",
+        "hypermedia",
+        "peer-to-peer",
+        "datagram"
+       ],
+       "explain": "p.5–6. client = browser, server(Apache, IIS 등)는 page 를 저장하고 요청받은 page 를 보낸다.",
+       "src": "CH10 p.5–6",
+       "wiki": "World Wide Web과 hypertext"
+      },
+      {
+       "id": "u11a-07",
+       "type": "mc",
+       "q": "한 web page 의 문서 A 와 그림 B 는 site I 에서, 참조 파일 C 는 site II 에서 온다. 이 예가 보여 주는 것은?",
+       "choices": [
+        "한 page 가 여러 server 에서 object 를 가져올 수 있다",
+        "page 는 항상 한 server 에만 있다",
+        "browser 가 server 역할을 한다",
+        "그림은 FTP 로만 받는다"
+       ],
+       "answer": 0,
+       "explain": "p.7 \"One page, several servers\".",
+       "src": "CH10 p.7",
+       "wiki": "World Wide Web과 hypertext",
+       "introCard": 1
+      },
+      {
+       "id": "u11a-08",
+       "type": "match",
+       "q": "browser 의 구성 요소",
+       "pairs": [
+        [
+         "controller",
+         "키보드·마우스 입력을 받아 나머지를 부린다"
+        ],
+        [
+         "client protocols",
+         "HTTP, FTP …"
+        ],
+        [
+         "interpreters",
+         "HTML, JavaScript …"
+        ]
+       ],
+       "explain": "p.8: browser = controller + client protocols + interpreters.",
+       "src": "CH10 p.8",
+       "wiki": "World Wide Web과 hypertext",
+       "introCard": 1
+      },
+      {
+       "id": "u11a-09",
+       "type": "match",
+       "q": "URL http://117.16.22.50:80/public/index.html 의 부분",
+       "pairs": [
+        [
+         "http",
+         "protocol"
+        ],
+        [
+         "117.16.22.50",
+         "host"
+        ],
+        [
+         "80",
+         "port"
+        ],
+        [
+         "/public/index.html",
+         "path"
+        ]
+       ],
+       "explain": "p.10. port 를 생략하면 기본값(HTTP 는 80).",
+       "src": "CH10 p.10",
+       "prof": true,
+       "wiki": "URL",
+       "introCard": 2
+      },
+      {
+       "id": "u11a-10",
+       "type": "num",
+       "q": "URL 에서 port 를 생략한 http:// 주소는 server 의 몇 번 port 로 가나?",
+       "answer": 80,
+       "tol": 0,
+       "explain": "p.10: \"Port: optional; if omitted, the default (80 for HTTP)\".",
+       "src": "CH10 p.10",
+       "diff": 1,
+       "wiki": "URL",
+       "introCard": 0
+      },
+      {
+       "id": "u11a-11",
+       "type": "match",
+       "q": "문서 종류와 프로그램이 도는 곳",
+       "pairs": [
+        [
+         "static",
+         "없음 — 저장된 고정 내용의 사본"
+        ],
+        [
+         "dynamic",
+         "server — 요청 때 만들어진다 (CGI, JSP, ASP)"
+        ],
+        [
+         "active",
+         "client — 프로그램이 보내져 client 에서 실행 (JavaScript)"
+        ]
+       ],
+       "explain": "p.11 표.",
+       "src": "CH10 p.11",
+       "prof": true,
+       "wiki": "static·dynamic·active document",
+       "introCard": 2
+      },
+      {
+       "id": "u11a-12",
+       "type": "mc",
+       "q": "요청할 때마다 server 가 내용을 새로 만들어 보내는 문서(예: JSP 로 만든 검색 결과)는?",
+       "choices": [
+        "dynamic document",
+        "static document",
+        "active document",
+        "hypertext"
+       ],
+       "answer": 0,
+       "explain": "p.11. active 는 프로그램 자체가 client 로 와서 client 에서 돈다.",
+       "src": "CH10 p.11",
+       "wiki": "static·dynamic·active document",
+       "introCard": 2
+      },
+      {
+       "id": "u11a-13",
+       "type": "tf",
+       "q": "HTTPS 는 HTTP 에 보안(security) 기능을 더한 것으로, 기본 동작 방식은 HTTP 와 같다.",
+       "answer": true,
+       "explain": "교수 12/1 (05:24~05:55): \"HTTPS is an improved version of HTTP, which includes some security service … the fundamental is the same\".",
+       "src": "1201 녹음 05:24",
+       "prof": true,
+       "wiki": "HTTP"
+      },
+      {
+       "id": "u11a-14",
+       "type": "mc",
+       "q": "URL 의 U(Uniform)가 뜻하는 것은?",
+       "choices": [
+        "HTTP·FTP 등 모든 protocol 에 같은 규칙(protocol://host:port/path)을 쓴다",
+        "모든 server 가 같은 port 를 쓴다",
+        "주소 길이가 일정하다",
+        "모든 page 가 같은 형식이다"
+       ],
+       "answer": 0,
+       "explain": "교수 12/1 (17:00~17:56): \"it is equally applied to all protocols … If you want to switch the protocol, you can just switch\". Resource = server 의 page·그림 같은 자원, Locator = 그것을 찾는 주소.",
+       "src": "CH10 p.10 · 1201 녹음 17:00",
+       "prof": true,
+       "wiki": "URL",
+       "introCard": 2
+      }
+     ],
+     "intro": [
+      {
+       "title": "응용 계층",
+       "body": "network 프로그램으로 사용자에게 서비스를 준다. 아래 transport layer 의 process-to-process 서비스를 쓰고, 대부분 **client-server**(client 가 묻고 server 가 답함). 이 장: Web(HTTP) · FTP · e-mail(SMTP·POP3·IMAP) · DNS. server 의 well-known port: **HTTP 80, FTP 20·21, SMTP 25, POP3 110, DNS 53** (DNS 는 주로 UDP).",
+       "src": "CH10 p.2–3"
+      },
+      {
+       "title": "Web 과 browser",
+       "body": "1989 CERN 에서 제안된 web page 저장소, link 로 이어진 **hypertext**. 구조는 분산 client-server: client = browser, server(Apache·IIS)는 page 를 저장해 보낸다. 한 page 가 여러 server 의 object 를 가져올 수 있다. browser = **controller + client protocols(HTTP, FTP) + interpreters(HTML, JavaScript)**.",
+       "src": "CH10 p.5–9"
+      },
+      {
+       "title": "URL 과 문서 종류",
+       "body": "URL = **protocol://host:port/path** (port 생략 시 HTTP 는 80). 문서: **static**(저장된 고정 내용) · **dynamic**(요청 때 server 가 만듦: CGI·JSP·ASP) · **active**(프로그램이 client 로 와서 client 에서 실행: JavaScript).",
+       "src": "CH10 p.10–11"
+      }
+     ]
+    },
+    {
+     "id": "u11b",
+     "title": "HTTP — stateless · TCP · persistent · 메시지",
+     "items": [
+      {
+       "id": "u11b-01",
+       "type": "mc",
+       "q": "HTTP 가 stateless 라는 뜻은?",
+       "choices": [
+        "server 가 이전 요청을 기억하지 않아 요청 하나하나를 따로 처리한다",
+        "TCP 를 쓰지 않는다",
+        "header 가 없다",
+        "연결을 절대 닫지 않는다"
+       ],
+       "answer": 0,
+       "explain": "p.12. 상태가 필요하면 cookie 로 더한다(p.22~).",
+       "src": "CH10 p.12 · 1201 녹음 27:42 \"very important, please remember\"",
+       "prof": true,
+       "wiki": "HTTP",
+       "introCard": 0
+      },
+      {
+       "id": "u11b-02",
+       "type": "tf",
+       "q": "HTTP 메시지는 request/status line 과 header 가 plain text 이고, body 는 그림 같은 아무 데이터일 수 있다.",
+       "answer": true,
+       "explain": "p.12.",
+       "src": "CH10 p.12",
+       "diff": 1,
+       "wiki": "HTTP",
+       "introCard": 0
+      },
+      {
+       "id": "u11b-03",
+       "type": "mc",
+       "q": "HTTP 가 쓰는 transport 와 port 로 옳은 것은?",
+       "choices": [
+        "TCP — server port 80, client 는 임시 port. HTTP/3 은 UDP 위 QUIC",
+        "UDP — port 53",
+        "TCP — server port 21",
+        "UDP — server port 80"
+       ],
+       "answer": 0,
+       "explain": "p.13. HTTP 요청 전에 TCP 연결이 먼저 맺어진다.",
+       "src": "CH10 p.13",
+       "prof": true,
+       "wiki": "HTTP",
+       "introCard": 0
+      },
+      {
+       "id": "u11b-04",
+       "type": "match",
+       "q": "nonpersistent vs persistent",
+       "pairs": [
+        [
+         "nonpersistent",
+         "object 하나마다 TCP 연결 하나, 응답 뒤 server 가 닫음"
+        ],
+        [
+         "persistent",
+         "연결 하나로 여러 object, client 요청이나 time-out 때 닫음"
+        ],
+        [
+         "HTTP/1.0 기본",
+         "nonpersistent"
+        ],
+        [
+         "HTTP/1.1 기본",
+         "persistent"
+        ]
+       ],
+       "explain": "p.14 표.",
+       "src": "CH10 p.14",
+       "prof": true,
+       "wiki": "nonpersistent와 persistent connection",
+       "introCard": 1
+      },
+      {
+       "id": "u11b-05",
+       "type": "num",
+       "q": "그림 N = 5 개가 든 page 를 nonpersistent HTTP 로 받으면 TCP 연결은 몇 개?",
+       "answer": 6,
+       "unit": "개",
+       "tol": 0,
+       "explain": "문서 1 + 그림 5 = 6 개 object, object 마다 연결 하나 → **N + 1 = 6**. 그만큼 three-way handshake 도 6 번.",
+       "src": "CH10 p.14–15",
+       "prof": true,
+       "wiki": "nonpersistent와 persistent connection",
+       "introCard": 1
+      },
+      {
+       "id": "u11b-06",
+       "type": "num",
+       "q": "같은 page(그림 5 개)를 persistent HTTP 로 받으면 TCP 연결은 몇 개?",
+       "answer": 1,
+       "unit": "개",
+       "tol": 0,
+       "explain": "p.14, p.16: \"One handshake, many objects.\"",
+       "src": "CH10 p.14,16",
+       "wiki": "nonpersistent와 persistent connection",
+       "introCard": 1
+      },
+      {
+       "id": "u11b-07",
+       "type": "mc",
+       "q": "nonpersistent 연결이 비싼 이유는?",
+       "choices": [
+        "object 마다 three-way handshake 를 새로 하고, server 가 연결마다 buffer 를 준비해야 한다",
+        "UDP 를 써서",
+        "cookie 가 필요해서",
+        "proxy 를 거쳐서"
+       ],
+       "answer": 0,
+       "explain": "p.14 Cost 행, p.15 \"Every object pays for a new three-way handshake.\"",
+       "src": "CH10 p.14–15",
+       "wiki": "nonpersistent와 persistent connection",
+       "introCard": 1
+      },
+      {
+       "id": "u11b-08",
+       "type": "order",
+       "q": "nonpersistent HTTP 에서 object 하나를 받는 순서",
+       "answer": [
+        "SYN",
+        "SYN+ACK",
+        "ACK + request",
+        "response (object)",
+        "close"
+       ],
+       "explain": "p.15 그림. 셋째 ACK 에 request 를 실어(piggyback) 보낸다. object 마다 이 다섯 단계를 반복.",
+       "src": "CH10 p.15",
+       "wiki": "nonpersistent와 persistent connection",
+       "introCard": 1
+      },
+      {
+       "id": "u11b-09",
+       "type": "cloze",
+       "q": "request message 의 첫 줄 = request line = ___ URL ___ (공백으로 구분). response 의 첫 줄 = status line = version ___ phrase.",
+       "answer": [
+        "Method",
+        "Version",
+        "status code"
+       ],
+       "bank": [
+        "Method",
+        "Version",
+        "status code",
+        "Host",
+        "Cookie",
+        "port"
+       ],
+       "explain": "p.17–19. 그 뒤 header line(name: value) 들, 빈 줄, (body).",
+       "src": "CH10 p.17–19",
+       "prof": true,
+       "wiki": "HTTP request와 response message",
+       "introCard": 2
+      },
+      {
+       "id": "u11b-10",
+       "type": "match",
+       "q": "request line GET /usr/bin/image1 HTTP/1.1 의 부분",
+       "pairs": [
+        [
+         "GET",
+         "method"
+        ],
+        [
+         "/usr/bin/image1",
+         "URL"
+        ],
+        [
+         "HTTP/1.1",
+         "version"
+        ]
+       ],
+       "explain": "p.18.",
+       "src": "CH10 p.18",
+       "wiki": "HTTP request와 response message",
+       "introCard": 2
+      },
+      {
+       "id": "u11b-11",
+       "type": "match",
+       "q": "status code 범위와 뜻",
+       "pairs": [
+        [
+         "1xx",
+         "informational (100 Continue)"
+        ],
+        [
+         "2xx",
+         "success (200 OK)"
+        ],
+        [
+         "3xx",
+         "redirect (301 Moved Permanently)"
+        ],
+        [
+         "4xx",
+         "client 쪽 오류 (404 Not Found)"
+        ],
+        [
+         "5xx",
+         "server 쪽 오류 (500 Internal Server Error)"
+        ]
+       ],
+       "explain": "p.19 표.",
+       "src": "CH10 p.19 · 1201 녹음 40:29 \"the key line is the status line\"",
+       "prof": true,
+       "wiki": "status code",
+       "introCard": 2
+      },
+      {
+       "id": "u11b-12",
+       "type": "mc",
+       "q": "404 Not Found 는 누구 쪽 오류로 분류되나?",
+       "choices": [
+        "client (4xx)",
+        "server (5xx)",
+        "redirect (3xx)",
+        "success (2xx)"
+       ],
+       "answer": 0,
+       "explain": "4xx = error at the client — 없는 page 를 요청했다.",
+       "src": "CH10 p.19",
+       "diff": 1,
+       "wiki": "status code",
+       "introCard": 2
+      },
+      {
+       "id": "u11b-13",
+       "type": "mc",
+       "q": "client 가 If-Modified-Since: Fri, 04 Sep 2026 00:00:00 GMT 를 붙여 GET 했는데 그 뒤로 page 가 안 바뀌었다. server 의 응답은?",
+       "choices": [
+        "304 Not Modified (body 비어 있음) — client 는 캐시 사본을 쓴다",
+        "200 OK + page 전체",
+        "404 Not Found",
+        "301 Moved Permanently"
+       ],
+       "answer": 0,
+       "explain": "p.21 conditional request. 조건(그 날짜 이후 수정됨)이 거짓이라 page 를 보내지 않는다.",
+       "src": "CH10 p.21",
+       "prof": true,
+       "wiki": "conditional request",
+       "introCard": 2
+      },
+      {
+       "id": "u11b-14",
+       "type": "mc",
+       "q": "브라우저에서 Ctrl-F5 를 누르면 생기는 일과 관계있는 것은?",
+       "choices": [
+        "conditional request 를 건너뛰고 조건 없이 최신 page 를 받아 온다",
+        "cookie 를 지운다",
+        "persistent 연결을 끊는다",
+        "proxy 를 켠다"
+       ],
+       "answer": 0,
+       "explain": "교수 12/1 (45:24~47:01): 자기 CV 파일 이름이 같아 browser 가 캐시 사본을 보여 주는데, Ctrl-F5 로 conditional request 를 무시하고 unconditional 로 다시 받는다. conditional request 자체는 바뀌지 않은 것을 다시 받지 않아 자원을 아낀다.",
+       "src": "CH10 p.21 · 1201 녹음 45:24",
+       "prof": true,
+       "wiki": "conditional request",
+       "introCard": 1
+      }
+     ],
+     "intro": [
+      {
+       "title": "HTTP 기본",
+       "body": "browser 가 request, server 가 response. **stateless**: server 는 이전 요청을 기억하지 않는다(상태는 cookie 로). **TCP 위, server port 80**, client 는 임시 port. 요청 전에 TCP 연결부터. (HTTP/3 은 UDP 위 QUIC)",
+       "src": "CH10 p.12–13"
+      },
+      {
+       "title": "nonpersistent vs persistent",
+       "body": "**nonpersistent**(HTTP/1.0 기본): object 마다 TCP 연결 하나, 응답 뒤 server 가 닫음 → 그림 N 개면 **N + 1** 연결·handshake. **persistent**(HTTP/1.1 기본): 연결 하나로 여러 object, client 요청이나 time-out 에 닫음.",
+       "src": "CH10 p.14–16"
+      },
+      {
+       "title": "메시지와 status code",
+       "body": "request = **request line(Method URL Version)** + header(name: value) + 빈 줄 + body. response = **status line(version code phrase)** + …. 1xx 정보 · **2xx 성공(200 OK)** · 3xx redirect(301) · **4xx client 오류(404)** · **5xx server 오류(500)**. conditional GET: **If-Modified-Since** → 안 바뀌었으면 **304 Not Modified**(body 없음).",
+       "src": "CH10 p.17–21"
+      }
+     ]
+    },
+    {
+     "id": "u11c",
+     "title": "cookie · proxy server",
+     "items": [
+      {
+       "id": "u11c-01",
+       "type": "mc",
+       "q": "stateless 인 Web 에 cookie 가 필요한 경우가 아닌 것은?",
+       "choices": [
+        "packet 을 빨리 routing 하려고",
+        "온라인 쇼핑몰 장바구니",
+        "등록한 client 만 접근",
+        "portal 과 광고"
+       ],
+       "answer": 0,
+       "explain": "p.22. cookie 는 server 가 client 를 기억하게 하는 장치.",
+       "src": "CH10 p.22",
+       "wiki": "cookie",
+       "introCard": 0
+      },
+      {
+       "id": "u11c-02",
+       "type": "order",
+       "q": "cookie 가 만들어지고 쓰이는 순서",
+       "answer": [
+        "browser 의 첫 request",
+        "server 가 client 정보를 저장하고 응답에 Set-Cookie: id=12343",
+        "browser 가 server domain 별 cookie directory 에 저장",
+        "다음 request 에 Cookie: id=12343 을 붙임",
+        "server: \"I know this client\""
+       ],
+       "explain": "p.23–25.",
+       "src": "CH10 p.23–25",
+       "prof": true,
+       "wiki": "cookie",
+       "introCard": 0
+      },
+      {
+       "id": "u11c-03",
+       "type": "sa",
+       "q": "server 가 응답에 cookie 를 실어 보내는 header 의 이름은?",
+       "answer": "Set-Cookie",
+       "alts": [
+        "Set-Cookie:"
+       ],
+       "explain": "p.24. browser 가 다음 요청에 돌려줄 때는 Cookie: 헤더.",
+       "src": "CH10 p.24–25",
+       "wiki": "cookie",
+       "introCard": 0
+      },
+      {
+       "id": "u11c-04",
+       "type": "tf",
+       "q": "browser 는 받은 cookie 의 내용을 해석해서 필요한 값만 server 에 돌려준다.",
+       "answer": false,
+       "explain": "p.26: \"Made by the server, eaten by the server\" — browser 는 내용을 해석하지 않고 저장했다가 그대로 돌려준다.",
+       "src": "CH10 p.26 · 1201 녹음 50:16 \"one key important thing\"",
+       "prof": true,
+       "wiki": "cookie",
+       "introCard": 0
+      },
+      {
+       "id": "u11c-05",
+       "type": "mc",
+       "q": "browser 는 cookie 를 어떻게 정리해 저장하나?",
+       "choices": [
+        "server domain 별로 cookie directory 에",
+        "받은 순서대로 하나의 파일에",
+        "URL path 별로",
+        "IP address 별로"
+       ],
+       "answer": 0,
+       "explain": "p.24: \"Browser saves it in its cookie directory, sorted by server domain\".",
+       "src": "CH10 p.24",
+       "wiki": "cookie",
+       "introCard": 0
+      },
+      {
+       "id": "u11c-06",
+       "type": "match",
+       "q": "proxy server 동작",
+       "pairs": [
+        [
+         "hit",
+         "proxy 가 자기 cache 에서 바로 응답"
+        ],
+        [
+         "miss",
+         "proxy 가 원래 server 에 묻고, 저장하고, 응답"
+        ],
+        [
+         "client 설정",
+         "client 가 proxy 를 쓰도록 설정돼 있어야 한다"
+        ]
+       ],
+       "explain": "p.27.",
+       "src": "CH10 p.27",
+       "prof": true,
+       "wiki": "proxy server",
+       "introCard": 1
+      },
+      {
+       "id": "u11c-07",
+       "type": "mc",
+       "q": "proxy server(web caching)의 이점이 아닌 것은?",
+       "choices": [
+        "server 를 바꾸지 않고 cookie 를 지운다",
+        "원래 server 의 부하 감소",
+        "네트워크 traffic 감소",
+        "latency 감소"
+       ],
+       "answer": 0,
+       "explain": "p.27: less load on the server, less traffic, lower latency.",
+       "src": "CH10 p.27",
+       "wiki": "proxy server",
+       "introCard": 1
+      },
+      {
+       "id": "u11c-08",
+       "type": "tf",
+       "q": "proxy server 는 cache 에 없는(miss) 요청만 원래 server 로 보낸다.",
+       "answer": true,
+       "explain": "p.27 그림: \"miss only\".",
+       "src": "CH10 p.27",
+       "diff": 1,
+       "wiki": "proxy server",
+       "introCard": 1
+      },
+      {
+       "id": "u11c-09",
+       "type": "cloze",
+       "q": "conditional GET 은 client 가 가진 ___ 사본이 아직 최신인지 묻고, server 가 바뀌지 않았으면 ___ 로 답한다.",
+       "answer": [
+        "cache",
+        "304 Not Modified"
+       ],
+       "bank": [
+        "cache",
+        "304 Not Modified",
+        "cookie",
+        "200 OK",
+        "404 Not Found"
+       ],
+       "explain": "p.21. proxy 도 같은 방법으로 자기 사본을 확인할 수 있다.",
+       "src": "CH10 p.21",
+       "wiki": "conditional request"
+      }
+     ],
+     "intro": [
+      {
+       "title": "cookie",
+       "body": "stateless Web 이 client 를 기억하는 장치(장바구니, 회원 전용, 광고). ① 첫 요청 ② server 가 정보 저장 후 **Set-Cookie: id=12343** ③ browser 가 server domain 별 cookie directory 에 저장 ④ 다음 요청에 **Cookie: id=12343** → \"I know this client\". **\"Made by the server, eaten by the server\"** — browser 는 내용을 해석하지 않는다.",
+       "src": "CH10 p.22–26"
+      },
+      {
+       "title": "proxy server",
+       "body": "최근 응답의 사본을 둔다. client 는 proxy 에 요청 → **hit** 면 proxy 가 바로, **miss** 면 원래 server 에 묻고 저장 후 응답. 이점: server 부하·traffic·latency 감소. client 가 proxy 를 쓰도록 설정돼 있어야 한다.",
+       "src": "CH10 p.27"
+      }
+     ]
+    },
+    {
+     "id": "u11d",
+     "title": "FTP — control·data 두 연결",
+     "items": [
+      {
+       "id": "u11d-01",
+       "type": "mc",
+       "q": "FTP 가 쓰는 TCP 연결은?",
+       "choices": [
+        "control 연결과 data 연결, 둘",
+        "하나 (HTTP 처럼)",
+        "UDP 하나",
+        "파일마다 control 연결 하나"
+       ],
+       "answer": 0,
+       "explain": "p.28, 30. 명령과 데이터를 나눠서 더 효율적이다.",
+       "src": "CH10 p.28–30",
+       "prof": true,
+       "wiki": "FTP",
+       "introCard": 0
+      },
+      {
+       "id": "u11d-02",
+       "type": "match",
+       "q": "FTP 의 두 연결",
+       "pairs": [
+        [
+         "control 연결 server port",
+         "21"
+        ],
+        [
+         "data 연결 server port",
+         "20"
+        ],
+        [
+         "control 연결이 나르는 것",
+         "명령과 응답 (NVT ASCII)"
+        ],
+        [
+         "data 연결이 나르는 것",
+         "파일"
+        ]
+       ],
+       "explain": "p.30 표.",
+       "src": "CH10 p.30",
+       "prof": true,
+       "wiki": "FTP control connection과 data connection",
+       "introCard": 0
+      },
+      {
+       "id": "u11d-03",
+       "type": "match",
+       "q": "연결의 수명",
+       "pairs": [
+        [
+         "control 연결",
+         "FTP session 전체 동안 유지"
+        ],
+        [
+         "data 연결",
+         "파일마다 열고 닫는다"
+        ]
+       ],
+       "explain": "p.30. 규칙은 control 이 매우 단순, data 는 데이터 형식이 많아 더 복잡.",
+       "src": "CH10 p.30",
+       "prof": true,
+       "wiki": "FTP control connection과 data connection",
+       "introCard": 0
+      },
+      {
+       "id": "u11d-04",
+       "type": "match",
+       "q": "FTP client·server 의 구성",
+       "pairs": [
+        [
+         "client",
+         "user interface + control process + data transfer process"
+        ],
+        [
+         "server",
+         "control process + data transfer process"
+        ]
+       ],
+       "explain": "p.29. server 에는 user interface 가 없다.",
+       "src": "CH10 p.29",
+       "wiki": "FTP",
+       "introCard": 0
+      },
+      {
+       "id": "u11d-05",
+       "type": "tf",
+       "q": "FTP 에서 control 연결은 client 가 열지만, data 연결은 server 가 연다.",
+       "answer": true,
+       "explain": "p.31: \"The client opens the control connection, but the server opens the data connection\".",
+       "src": "CH10 p.31",
+       "prof": true,
+       "wiki": "FTP data connection 열기와 PORT command",
+       "introCard": 0
+      },
+      {
+       "id": "u11d-06",
+       "type": "order",
+       "q": "FTP data 연결을 여는 순서",
+       "answer": [
+        "client 가 server port 21 로 control 연결 (client: active open)",
+        "client 가 임시 port 를 열고 기다림 (passive open)",
+        "client 가 그 port 번호를 PORT 명령으로 control 연결에 보냄",
+        "server 가 port 20 에서 그 port 로 연결 (server: active open) = data 연결"
+       ],
+       "explain": "p.32–35 의 1→4.",
+       "src": "CH10 p.32–35",
+       "prof": true,
+       "wiki": "FTP data connection 열기와 PORT command",
+       "introCard": 0
+      },
+      {
+       "id": "u11d-07",
+       "type": "num",
+       "q": "client 가 control 연결을 51000 → 21 로 열고, data 를 받으려고 52000 을 열어 PORT 명령으로 알렸다. server 의 data 연결은 server 의 몇 번 port 에서 시작하나?",
+       "answer": 20,
+       "tol": 0,
+       "explain": "p.35: server connects 20 → 52000 (active open).",
+       "src": "CH10 p.35",
+       "prof": true,
+       "wiki": "FTP data connection 열기와 PORT command",
+       "introCard": 0
+      },
+      {
+       "id": "u11d-08",
+       "type": "num",
+       "q": "같은 상황에서 data 연결의 client 쪽 port 는?",
+       "answer": 52000,
+       "tol": 0,
+       "explain": "client 가 미리 열어 두고(passive open) PORT 명령으로 알려 준 임시 port.",
+       "src": "CH10 p.34–35",
+       "wiki": "FTP data connection 열기와 PORT command",
+       "introCard": 0
+      },
+      {
+       "id": "u11d-09",
+       "type": "sa",
+       "q": "client 가 data 연결용 임시 port 번호를 server 에 알릴 때 쓰는 FTP 명령은?",
+       "answer": "PORT",
+       "alts": [
+        "PORT command"
+       ],
+       "explain": "p.34: control 연결로 PORT 명령(port 52000)을 보낸다.",
+       "src": "CH10 p.34",
+       "prof": true,
+       "wiki": "FTP data connection 열기와 PORT command",
+       "introCard": 0
+      },
+      {
+       "id": "u11d-10",
+       "type": "mc",
+       "q": "FTP 에서 active open / passive open 을 가르는 기준은?",
+       "choices": [
+        "그 연결의 첫 SYN 을 누가 보내느냐 — 데이터를 누가 보내느냐가 아니다",
+        "파일을 누가 보내느냐",
+        "port 번호가 큰 쪽",
+        "control 연결이냐 data 연결이냐"
+       ],
+       "answer": 0,
+       "explain": "p.35 마지막 줄: \"Active / passive = who sends the first SYN of that connection, not who sends data\". data 연결에서 client 는 passive open(기다림), server 가 active open.",
+       "src": "CH10 p.35",
+       "prof": true,
+       "wiki": "FTP data connection 열기와 PORT command",
+       "introCard": 1
+      },
+      {
+       "id": "u11d-11",
+       "type": "tf",
+       "q": "FTP data 연결에서는 server 가 active open 을 하므로 파일은 항상 server 에서 client 로만 간다.",
+       "answer": false,
+       "explain": "active/passive 는 연결을 누가 여느냐일 뿐이다. 파일은 다운로드(server → client)일 수도, 업로드(client → server)일 수도 있다.",
+       "src": "CH10 p.35",
+       "diff": 3,
+       "wiki": "FTP data connection 열기와 PORT command",
+       "introCard": 0
+      },
+      {
+       "id": "u11d-12",
+       "type": "mc",
+       "q": "FTP 가 명령과 파일을 다른 연결로 나눈 이유는?",
+       "choices": [
+        "명령은 단순하고 짧고, 파일 전송은 형식이 많고 크기 때문에 둘을 나누면 더 효율적이다",
+        "UDP 를 쓰려고",
+        "보안 때문에 반드시",
+        "port 가 모자라서"
+       ],
+       "answer": 0,
+       "explain": "p.30: \"Separating commands from data makes FTP more efficient.\"",
+       "src": "CH10 p.30",
+       "wiki": "FTP control connection과 data connection",
+       "introCard": 0
+      },
+      {
+       "id": "u11d-13",
+       "type": "mc",
+       "q": "FTP 가 control 연결만 오래 유지하고 data 연결은 파일마다 여는 것이 효율적인 이유는?",
+       "choices": [
+        "큰 대역폭이 드는 data 연결에 자원을 오래 묶어 두지 않고, 대역폭이 작은 control 연결만 유지하면 되기 때문",
+        "data 연결이 UDP 라서",
+        "control 연결이 파일을 나르기 때문",
+        "server 가 port 20 을 못 열어서"
+       ],
+       "answer": 0,
+       "explain": "교수 12/1 (56:21~57:11): \"we don't have to maintain the connection of data … We just assign our resources to control connection which has relatively low bandwidth\".",
+       "src": "CH10 p.30 · 1201 녹음 56:21",
+       "prof": true,
+       "wiki": "FTP control connection과 data connection",
+       "introCard": 0
+      }
+     ],
+     "intro": [
+      {
+       "title": "FTP 두 연결",
+       "body": "TCP 연결 둘: **control(server 21)** 은 명령·응답(NVT ASCII), session 내내 유지 / **data(server 20)** 는 파일, 파일마다 열고 닫음. 명령과 데이터를 나눠 효율적. client = UI + control process + data transfer process, server = control + data transfer.",
+       "src": "CH10 p.28–30"
+      },
+      {
+       "title": "data 연결 여는 법",
+       "body": "① client 가 51000 → **21** 로 control 연결(client active open) ② client 가 임시 port 52000 을 열고 기다림(**passive open**) ③ control 연결로 **PORT** 명령(52000) ④ server 가 **20 → 52000** 으로 연결(server active open) = data 연결. **active/passive = 그 연결의 첫 SYN 을 누가 보내나** (누가 데이터를 보내나가 아님).",
+       "src": "CH10 p.31–35"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
