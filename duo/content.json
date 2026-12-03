@@ -15543,6 +15543,23 @@
        "src": "CH10(2) p.23",
        "wiki": "primary server와 secondary server",
        "introCard": 1
+      },
+      {
+       "id": "u12c-14",
+       "type": "mc",
+       "q": ".kr server 는 korea.kr 의 정보는 직접 가지고 있지만, dgist.ac.kr 같은 ac.kr 아래 이름은 ac.kr server 에 맡겼다. 이때 옳은 것은?",
+       "choices": [
+        ".kr 의 domain 에는 ac.kr 이 들어 있지만 .kr 의 zone 에는 ac.kr 로 가는 pointer 만 있다",
+        ".kr 의 zone 과 domain 은 같다",
+        "ac.kr server 가 korea.kr 도 관리한다",
+        "ac.kr 은 .kr 의 domain 에 속하지 않는다"
+       ],
+       "answer": 0,
+       "explain": "12/3 수업 후 질문에서 다시 든 예. 하위 domain(ac.kr)을 다른 server 에 위임하면 zone = domain − 그 부분. korea.kr 은 위임하지 않아 .kr zone 안에 있다.",
+       "src": "CH10(2) p.22 (12/3 질문)",
+       "prof": true,
+       "wiki": "zone과 domain",
+       "introCard": 1
       }
      ],
      "intro": [
