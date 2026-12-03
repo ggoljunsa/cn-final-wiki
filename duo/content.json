@@ -37,27 +37,16 @@
       },
       {
        "id": "u1a-02",
-       "type": "match",
-       "q": "WAN 의 instance 를 분류에 연결하시오",
-       "pairs": [
-        [
-         "telephone network",
-         "Wired WAN"
-        ],
-        [
-         "cable network",
-         "Wired WAN (2)"
-        ],
-        [
-         "cellular telephony",
-         "Wireless WAN (이번 강의)"
-        ],
-        [
-         "Starlink",
-         "Wireless WAN — satellite"
-        ]
+       "type": "mc",
+       "q": "다음 중 wireless WAN 이 아닌 것은?",
+       "choices": [
+        "cellular telephony",
+        "Starlink 같은 satellite network",
+        "cable network (케이블 TV 망으로 인터넷)",
+        "4G LTE 망"
        ],
-       "explain": "Wired WAN = telephone·cable, Wireless WAN = cellular telephony·satellite networks(Starlink/Starshield). 이번 강의는 wireless 쪽이다.",
+       "answer": 2,
+       "explain": "WAN 은 규모로 정의되고, 매체에 따라 wired(telephone network·cable network)와 wireless(cellular telephony·satellite network)로 나뉜다. cable network 는 동축·광 케이블로 깔린 유선망이라 wired WAN 이다. LTE 는 cellular 의 한 세대라 wireless.",
        "src": "CH05(1) p.5–7",
        "wiki": "WAN 분류",
        "tags": [
