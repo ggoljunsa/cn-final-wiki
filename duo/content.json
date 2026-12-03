@@ -14907,6 +14907,766 @@
      ]
     }
    ]
+  },
+  {
+   "id": "u12",
+   "title": "13강 Application Layer (CH10-2) — E-mail·DNS",
+   "desc": "UA·MTA·MAA · SMTP 명령·응답·세 단계 · POP3 vs IMAP4 · MIME(Base64·QP) · web mail · DNS name space·FQDN · zone·primary/secondary · recursive/iterative · caching·TTL",
+   "lessons": [
+    {
+     "id": "u12a",
+     "title": "E-mail 구조 · SMTP",
+     "items": [
+      {
+       "id": "u12a-01",
+       "type": "match",
+       "q": "e-mail 의 세 agent 와 하는 일",
+       "pairs": [
+        [
+         "UA (user agent)",
+         "메일을 쓰고 읽는다"
+        ],
+        [
+         "MTA (message transfer agent)",
+         "메일을 밀어 보낸다(push) — SMTP"
+        ],
+        [
+         "MAA (message access agent)",
+         "메일을 끌어온다(pull) — POP3 / IMAP4"
+        ]
+       ],
+       "explain": "p.3. e-mail 은 한쪽 방향 transaction 이고, 답장은 또 하나의 한쪽 방향 transaction 이다.",
+       "src": "CH10(2) p.3 · 1203 녹음 16:46 \"MTA 와 MAA 의 중요한 분류, 기억해 주시기 바랍니다\"",
+       "prof": true,
+       "introCard": 0
+      },
+      {
+       "id": "u12a-02",
+       "type": "order",
+       "q": "Alice 가 Bob 에게 메일을 보내는 경로",
+       "answer": [
+        "Alice 가 UA 로 메일을 쓴다",
+        "Alice → Alice 의 mail server: push (SMTP)",
+        "Alice 의 mail server → Bob 의 mail server: push (SMTP)",
+        "Bob 이 자기 mail server 에서 pull (POP3 / IMAP4)",
+        "Bob 이 UA 로 읽는다"
+       ],
+       "explain": "p.4, 7. SMTP 는 두 번(보내는 사람 → 자기 서버, 서버 → 서버) 쓰이고, 마지막 받는 쪽은 pull 이다.",
+       "src": "CH10(2) p.4,7",
+       "prof": true,
+       "introCard": 0
+      },
+      {
+       "id": "u12a-03",
+       "type": "num",
+       "q": "Alice 에서 Bob 까지 메일 한 통이 가는 동안 SMTP 는 몇 번 쓰이나?",
+       "answer": 2,
+       "unit": "번",
+       "tol": 0,
+       "explain": "p.7: \"Used twice: (i) sender → sender's mail server (ii) between the two mail servers\". Bob 은 SMTP 가 아니라 POP3/IMAP4 로 가져온다.",
+       "src": "CH10(2) p.7 · 1203 녹음 08:03 \"MTA 가 두 군데 … 중요합니다\"",
+       "prof": true,
+       "introCard": 1
+      },
+      {
+       "id": "u12a-04",
+       "type": "tf",
+       "q": "받는 사람(Bob)은 SMTP 로 자기 mail server 에서 메일을 가져온다.",
+       "answer": false,
+       "explain": "SMTP 는 push 프로토콜이다. 받는 쪽은 MAA 프로토콜(POP3 또는 IMAP4)로 pull 한다.",
+       "src": "CH10(2) p.7",
+       "introCard": 1
+      },
+      {
+       "id": "u12a-05",
+       "type": "cloze",
+       "q": "메일 한 통 = ___ + message, message = ___ + body.",
+       "answer": [
+        "envelope",
+        "header"
+       ],
+       "bank": [
+        "envelope",
+        "header",
+        "trailer",
+        "payload",
+        "checksum"
+       ],
+       "explain": "p.5. envelope 에 보내는·받는 주소가 있고, message 는 header(From, To, Subject…)와 body 로 이뤄진다.",
+       "src": "CH10(2) p.5"
+      },
+      {
+       "id": "u12a-06",
+       "type": "match",
+       "q": "e-mail 주소 bob@example.com 의 부분",
+       "pairs": [
+        [
+         "bob",
+         "local part — 받는 사람의 mailbox"
+        ],
+        [
+         "example.com",
+         "domain name — 그 mail server"
+        ]
+       ],
+       "explain": "p.6: address = local part @ domain name.",
+       "src": "CH10(2) p.6",
+       "introCard": 0
+      },
+      {
+       "id": "u12a-07",
+       "type": "mc",
+       "q": "SMTP 의 명령과 응답 형식으로 옳은 것은?",
+       "choices": [
+        "명령(client → server) = keyword(+인자), 응답(server → client) = 세 자리 code + 설명",
+        "명령 = 세 자리 code, 응답 = keyword",
+        "둘 다 binary",
+        "명령은 server 가 보낸다"
+       ],
+       "answer": 0,
+       "explain": "p.8. 예: HELO, MAIL FROM, RCPT TO, DATA, QUIT / 250 OK, 354 Start mail input.",
+       "src": "CH10(2) p.8",
+       "prof": true,
+       "introCard": 1
+      },
+      {
+       "id": "u12a-08",
+       "type": "num",
+       "q": "SMTP server 의 well-known port 는?",
+       "answer": 25,
+       "tol": 0,
+       "explain": "p.9: three phases over TCP port 25.",
+       "src": "CH10(2) p.9",
+       "diff": 1,
+       "introCard": 1
+      },
+      {
+       "id": "u12a-09",
+       "type": "order",
+       "q": "SMTP session 의 세 단계",
+       "answer": [
+        "connection establishment (220 ready, HELO → 250 OK)",
+        "message transfer (MAIL FROM, RCPT TO, DATA)",
+        "connection termination (QUIT → 221 closing)"
+       ],
+       "explain": "p.9–10.",
+       "src": "CH10(2) p.9–10",
+       "prof": true,
+       "introCard": 1
+      },
+      {
+       "id": "u12a-10",
+       "type": "order",
+       "q": "SMTP 예제에서 client 가 보내는 명령 순서",
+       "answer": [
+        "HELO alice.example.org",
+        "MAIL FROM:<alice@example.org>",
+        "RCPT TO:<bob@example.com>",
+        "DATA",
+        "…message lines… 그리고 \".\" 한 줄",
+        "QUIT"
+       ],
+       "explain": "p.10. 각 명령 뒤에 server 가 250 OK(DATA 뒤에는 354 Start mail input) 로 답한다.",
+       "src": "CH10(2) p.10",
+       "prof": true,
+       "introCard": 1
+      },
+      {
+       "id": "u12a-11",
+       "type": "match",
+       "q": "SMTP 응답 코드",
+       "pairs": [
+        [
+         "220",
+         "server ready (연결 시작)"
+        ],
+        [
+         "250",
+         "OK"
+        ],
+        [
+         "354",
+         "Start mail input (DATA 뒤)"
+        ],
+        [
+         "221",
+         "closing (QUIT 뒤)"
+        ]
+       ],
+       "explain": "p.10 세션 예.",
+       "src": "CH10(2) p.10",
+       "introCard": 1
+      },
+      {
+       "id": "u12a-12",
+       "type": "mc",
+       "q": "SMTP DATA 단계에서 메시지 본문의 끝을 알리는 것은?",
+       "choices": [
+        "\".\" 만 있는 한 줄",
+        "QUIT",
+        "빈 줄",
+        "EOF 문자"
+       ],
+       "answer": 0,
+       "explain": "p.10: \"…message lines… then a line with only \".\"\". 그 뒤 server 가 250 OK.",
+       "src": "CH10(2) p.10",
+       "introCard": 1
+      }
+     ],
+     "intro": [
+      {
+       "title": "세 agent",
+       "body": "e-mail 은 한쪽 방향 transaction. **UA**(쓰고 읽기) · **MTA**(push, **SMTP**) · **MAA**(pull, **POP3/IMAP4**). Alice → 자기 mail server(SMTP) → Bob 의 mail server(SMTP) → Bob 이 pull. **SMTP 는 두 번** 쓰인다. 메일 = envelope + message(header + body), 주소 = local part @ domain name.",
+       "src": "CH10(2) p.3–7"
+      },
+      {
+       "title": "SMTP",
+       "body": "명령(client → server) = keyword + 인자: HELO, MAIL FROM, RCPT TO, DATA, QUIT. 응답 = **세 자리 code** + 설명: 220 ready, **250 OK**, **354 Start mail input**, 221 closing. **TCP port 25**, 세 단계: 연결 → 전송(MAIL FROM·RCPT TO·DATA, 본문 끝은 \".\" 한 줄) → 종료(QUIT).",
+       "src": "CH10(2) p.8–10"
+      }
+     ]
+    },
+    {
+     "id": "u12b",
+     "title": "POP3 vs IMAP4 · MIME · web mail",
+     "items": [
+      {
+       "id": "u12b-01",
+       "type": "match",
+       "q": "POP3 vs IMAP4",
+       "pairs": [
+        [
+         "POP3 port",
+         "110"
+        ],
+        [
+         "IMAP4 port",
+         "143"
+        ],
+        [
+         "POP3 가져간 뒤",
+         "delete mode 또는 keep mode"
+        ],
+        [
+         "IMAP4 가져간 뒤",
+         "메일이 server 에 남는다"
+        ]
+       ],
+       "explain": "p.11 표. 둘 다 pull 프로토콜.",
+       "src": "CH10(2) p.11 · 1203 녹음 29:11 \"the key point is server\"",
+       "prof": true,
+       "introCard": 0
+      },
+      {
+       "id": "u12b-02",
+       "type": "mc",
+       "q": "IMAP4 에는 있고 POP3 에는 없는 기능이 아닌 것은?",
+       "choices": [
+        "메일 내용을 SMTP 로 보내기",
+        "header 를 먼저 확인",
+        "검색·일부만 내려받기",
+        "server 에 mailbox folder 만들기"
+       ],
+       "answer": 0,
+       "explain": "p.11: POP3 는 단순하고 제한적(목록을 보고 하나씩 가져오기). IMAP4 는 header 먼저 보기, 검색·부분 다운로드, server 의 folder 를 지원. 보내기는 둘 다 아니다(SMTP).",
+       "src": "CH10(2) p.11",
+       "prof": true,
+       "introCard": 0
+      },
+      {
+       "id": "u12b-03",
+       "type": "tf",
+       "q": "POP3 는 메일을 가져온 뒤 server 에서 지우는 delete mode 와 남겨 두는 keep mode 가 있다.",
+       "answer": true,
+       "explain": "p.11.",
+       "src": "CH10(2) p.11",
+       "introCard": 0
+      },
+      {
+       "id": "u12b-04",
+       "type": "mc",
+       "q": "MIME 이 필요한 이유는?",
+       "choices": [
+        "SMTP 는 7-bit NVT ASCII 만 나를 수 있어서, ASCII 가 아닌 데이터(한글·그림·첨부)를 ASCII 로 바꿔야 하기 때문",
+        "SMTP 가 암호화를 못 해서",
+        "POP3 가 느려서",
+        "DNS 가 메일 주소를 못 찾아서"
+       ],
+       "answer": 0,
+       "explain": "p.12. 보내는 쪽이 non-ASCII 를 NVT ASCII 로 인코딩하고 받는 쪽이 되돌린다. version, content type, transfer encoding 같은 header 를 더한다.",
+       "src": "CH10(2) p.12 · 1203 녹음 29:56 \"SMTP 의 중요한 문제는 ASCII\"",
+       "prof": true,
+       "introCard": 1
+      },
+      {
+       "id": "u12b-05",
+       "type": "sa",
+       "q": "SMTP 로 non-ASCII 데이터를 보낼 수 있게 인코딩하는 확장의 약어는?",
+       "answer": "MIME",
+       "alts": [
+        "Multipurpose Internet Mail Extensions"
+       ],
+       "explain": "p.12. MIME 은 user agent 와 e-mail system 사이에 있다(p.13).",
+       "src": "CH10(2) p.12–13",
+       "introCard": 1
+      },
+      {
+       "id": "u12b-06",
+       "type": "match",
+       "q": "MIME 인코딩",
+       "pairs": [
+        [
+         "Base64",
+         "6 bit 마다 ASCII 문자 하나(8 bit 로 보냄)"
+        ],
+        [
+         "Quoted-printable",
+         "ASCII 는 그대로, non-ASCII byte 는 \"=\" + hex 두 자리"
+        ]
+       ],
+       "explain": "p.13–15. Quoted-printable 은 사람이 읽기 쉽다.",
+       "src": "CH10(2) p.13–15",
+       "prof": true,
+       "introCard": 1
+      },
+      {
+       "id": "u12b-07",
+       "type": "num",
+       "q": "Base64 로 3 bytes 를 인코딩하면 ASCII 문자 몇 개가 되나?",
+       "answer": 4,
+       "unit": "개",
+       "tol": 0,
+       "explain": "3 bytes = 24 bits = 6 bits × 4 → 문자 4 개(각각 8 bit 로 전송). 그래서 overhead 33%.",
+       "src": "CH10(2) p.14",
+       "prof": true,
+       "introCard": 1
+      },
+      {
+       "id": "u12b-08",
+       "type": "num",
+       "q": "Base64 의 overhead 는 몇 %?",
+       "answer": 33,
+       "unit": "%",
+       "tol": 0.02,
+       "explain": "3 bytes 를 4 bytes 로 보내므로 (4 − 3)/3 ≈ 33%.",
+       "src": "CH10(2) p.14",
+       "introCard": 1
+      },
+      {
+       "id": "u12b-09",
+       "type": "num",
+       "q": "300 bytes 의 binary 첨부를 Base64 로 보내면 몇 bytes 가 되나? (줄바꿈 무시)",
+       "answer": 400,
+       "unit": "bytes",
+       "tol": 0,
+       "explain": "300 / 3 × 4 = 400. 매 3 bytes → 4 문자.",
+       "src": "CH10(2) p.14 변형",
+       "diff": 3,
+       "introCard": 1
+      },
+      {
+       "id": "u12b-10",
+       "type": "sa",
+       "q": "UTF-8 \"é\" (0xC3 0xA9) 를 Quoted-printable 로 쓰면? (예: café → caf…)",
+       "answer": "=C3=A9",
+       "alts": [
+        "=c3=a9"
+       ],
+       "explain": "p.13: non-ASCII byte 마다 \"=\" + hex 두 자리. 2 bytes → \"=C3=A9\" (6 문자).",
+       "src": "CH10(2) p.13",
+       "prof": true,
+       "introCard": 1
+      },
+      {
+       "id": "u12b-11",
+       "type": "num",
+       "q": "Quoted-printable 에서 non-ASCII byte 하나는 문자 몇 개로 바뀌나?",
+       "answer": 3,
+       "unit": "개",
+       "tol": 0,
+       "explain": "\"=\" + hex 두 자리 = 3 문자(예: 0x9D → =9D). 그래서 거의 ASCII 인 데이터에 알맞다.",
+       "src": "CH10(2) p.15",
+       "introCard": 1
+      },
+      {
+       "id": "u12b-12",
+       "type": "mc",
+       "q": "Gmail 을 웹 브라우저로 쓸 때(web-based mail) 맞는 것은?",
+       "choices": [
+        "브라우저는 mail server 와 HTTP 로 주고받고, SMTP 는 server 끼리만 쓴다",
+        "브라우저가 직접 SMTP 로 보낸다",
+        "POP3 로만 받는다",
+        "DNS 로 메일을 보낸다"
+       ],
+       "answer": 0,
+       "explain": "p.16 Case 2: 보내는 사람·받는 사람 모두 HTTP, SMTP 는 두 server 사이에서만. Case 1 은 받는 쪽만 HTTP.",
+       "src": "CH10(2) p.16",
+       "prof": true,
+       "introCard": 1
+      }
+     ],
+     "intro": [
+      {
+       "title": "POP3 vs IMAP4",
+       "body": "둘 다 pull. **POP3 110**: 단순, 목록 보고 하나씩 가져오기, delete/keep mode. **IMAP4 143**: 메일이 server 에 남음, header 먼저 보기, 검색·부분 다운로드, server folder.",
+       "src": "CH10(2) p.11"
+      },
+      {
+       "title": "MIME 과 web mail",
+       "body": "SMTP 는 **7-bit NVT ASCII** 만 → **MIME** 이 non-ASCII 를 ASCII 로 인코딩(UA 와 e-mail system 사이). **Base64**: 6 bit → 문자 1개, 3 bytes → 4 문자(**33%** overhead). **Quoted-printable**: ASCII 는 그대로, non-ASCII byte → \"=\" + hex 2자리(é = **=C3=A9**). web mail: 브라우저 ↔ server 는 **HTTP**, SMTP 는 server 끼리.",
+       "src": "CH10(2) p.12–16"
+      }
+     ]
+    },
+    {
+     "id": "u12c",
+     "title": "DNS name space · domain · server",
+     "items": [
+      {
+       "id": "u12c-01",
+       "type": "mc",
+       "q": "DNS 가 하는 일은?",
+       "choices": [
+        "이름(host name)을 IP 주소로 바꾼다 — 그 mapping 을 여러 DNS server 에 나눠 두고, host 는 가장 가까운 server 에 묻는다",
+        "IP 주소를 MAC 주소로 바꾼다",
+        "메일을 전달한다",
+        "port 번호를 정한다"
+       ],
+       "answer": 0,
+       "explain": "p.18. IP → MAC 은 ARP.",
+       "src": "CH10(2) p.18",
+       "diff": 1,
+       "introCard": 0
+      },
+      {
+       "id": "u12c-02",
+       "type": "tf",
+       "q": "DNS 는 주로 UDP 위에서 돌고, server 의 well-known port 는 53 이다.",
+       "answer": true,
+       "explain": "CH10(1) p.3: DNS port 53, mostly over UDP.",
+       "src": "CH10(1) p.3"
+      },
+      {
+       "id": "u12c-03",
+       "type": "mc",
+       "q": "domain name space 의 구조와 label 규칙으로 옳은 것은?",
+       "choices": [
+        "계층적 tree, node 마다 label(최대 63 문자, root 는 빈 label), 같은 부모의 자식끼리 label 이 달라 이름이 유일",
+        "평평한 목록",
+        "label 길이 제한 없음",
+        "자식끼리 label 이 같아도 된다"
+       ],
+       "answer": 0,
+       "explain": "p.19.",
+       "src": "CH10(2) p.19",
+       "prof": true,
+       "introCard": 0
+      },
+      {
+       "id": "u12c-04",
+       "type": "num",
+       "q": "DNS label 하나의 최대 길이는 몇 문자?",
+       "answer": 63,
+       "unit": "문자",
+       "tol": 0,
+       "explain": "p.19: each node has a label (≤ 63 characters).",
+       "src": "CH10(2) p.19",
+       "introCard": 0
+      },
+      {
+       "id": "u12c-05",
+       "type": "match",
+       "q": "도메인 이름 종류",
+       "pairs": [
+        [
+         "FQDN",
+         "root 까지 다 쓴 이름 — www.dgist.ac.kr. (끝이 빈 root label)"
+        ],
+        [
+         "PQDN",
+         "root 까지 안 간 부분 이름 — 같은 site 안에서 www"
+        ]
+       ],
+       "explain": "p.20. domain name 은 node 에서 root 쪽으로 label 을 점으로 이어 읽는다.",
+       "src": "CH10(2) p.20",
+       "prof": true,
+       "introCard": 0
+      },
+      {
+       "id": "u12c-06",
+       "type": "tf",
+       "q": "FQDN www.dgist.ac.kr. 의 맨 끝 점(.)은 빈 label 인 root 를 뜻한다.",
+       "answer": true,
+       "explain": "p.20: \"ends with the empty root label\".",
+       "src": "CH10(2) p.20",
+       "introCard": 0
+      },
+      {
+       "id": "u12c-07",
+       "type": "mc",
+       "q": "name space 에서 \"domain\" 이란?",
+       "choices": [
+        "name space 의 subtree — 그 맨 위 node 이름으로 부른다(예: ac.kr)",
+        "서버 하나",
+        "IP 주소 범위",
+        "한 host"
+       ],
+       "answer": 0,
+       "explain": "p.20.",
+       "src": "CH10(2) p.20",
+       "introCard": 0
+      },
+      {
+       "id": "u12c-08",
+       "type": "mc",
+       "q": "DNS server 들을 계층으로 나눈 이유와 구조는?",
+       "choices": [
+        "효율과 신뢰성 — name tree 를 따라 root server → top-level domain server → 그 아래 server",
+        "보안 때문에 server 하나에 모두 둔다",
+        "IP 주소 순서로 나눈다",
+        "무작위로 나눈다"
+       ],
+       "answer": 0,
+       "explain": "p.21. top-level domain: generic(com, edu, org …)과 country(kr, us, fr …).",
+       "src": "CH10(2) p.21",
+       "prof": true,
+       "introCard": 0
+      },
+      {
+       "id": "u12c-09",
+       "type": "match",
+       "q": "top-level domain 종류와 예",
+       "pairs": [
+        [
+         "generic",
+         "com, edu, org"
+        ],
+        [
+         "country",
+         "kr, us, fr"
+        ]
+       ],
+       "explain": "p.21.",
+       "src": "CH10(2) p.21",
+       "introCard": 1
+      },
+      {
+       "id": "u12c-10",
+       "type": "mc",
+       "q": "zone 과 domain 의 차이로 옳은 것은?",
+       "choices": [
+        "domain = 이름의 subtree, zone = 한 server 가 실제로 정보를 가진(zone file 에 둔) 이름들 — 하위 domain 을 다른 server 에 위임하면 zone = domain − 그 부분",
+        "둘은 같은 말이다",
+        "zone 이 항상 domain 보다 크다",
+        "zone 은 IP 주소 범위다"
+       ],
+       "answer": 0,
+       "explain": "p.22. 위임하지 않으면 zone = domain. root server 의 zone 은 top-level server 로 가는 pointer 뿐.",
+       "src": "CH10(2) p.22",
+       "prof": true,
+       "introCard": 0
+      },
+      {
+       "id": "u12c-11",
+       "type": "tf",
+       "q": "com server 가 mhhe.com 을 다른 server 에 위임하면, com server 는 mhhe.com 아래 이름은 직접 갖지 않고 그 server 로 가는 pointer 만 가진다.",
+       "answer": true,
+       "explain": "p.22 그림: com server 의 zone(노랑)은 domain(점선)의 윗부분뿐, mhhe.com server 는 아무것도 위임 안 해서 zone = domain.",
+       "src": "CH10(2) p.22",
+       "introCard": 1
+      },
+      {
+       "id": "u12c-12",
+       "type": "match",
+       "q": "primary vs secondary server",
+       "pairs": [
+        [
+         "primary",
+         "zone file 을 만들고 고친다"
+        ],
+        [
+         "secondary",
+         "다른 server 에서 zone file 을 복사만 한다(읽기 전용)"
+        ],
+        [
+         "zone transfer",
+         "primary → secondary 로 zone file 복사"
+        ]
+       ],
+       "explain": "p.23. 둘 다 authoritative, 하나가 죽어도 다른 하나가 답한다(backup). 한 server 가 어떤 zone 은 primary, 다른 zone 은 secondary 일 수 있다.",
+       "src": "CH10(2) p.23",
+       "prof": true,
+       "introCard": 1
+      },
+      {
+       "id": "u12c-13",
+       "type": "tf",
+       "q": "secondary server 는 authoritative 가 아니다.",
+       "answer": false,
+       "explain": "p.23: 둘 다 authoritative. secondary 는 zone file 을 편집하지 않고 복사만 할 뿐이다.",
+       "src": "CH10(2) p.23",
+       "introCard": 1
+      }
+     ],
+     "intro": [
+      {
+       "title": "name space 와 domain",
+       "body": "DNS = 이름 → IP, mapping 을 여러 server 에 나눔. name space = **tree**, label ≤ **63** 문자(root 는 빈 label), 형제끼리 label 이 달라 유일. **FQDN** = root 까지(www.dgist.ac.kr. 끝의 점 = root), **PQDN** = 일부(www). **domain** = subtree.",
+       "src": "CH10(2) p.18–20"
+      },
+      {
+       "title": "server 계층 · zone · primary/secondary",
+       "body": "root server → TLD(generic com·edu·org / country kr·us) → 그 아래. **zone** = 한 server 가 실제로 정보를 가진 부분(zone file). 하위를 위임하면 zone = domain − 위임 부분(pointer 만), 안 하면 zone = domain. **primary** 는 zone file 을 만들고 고침, **secondary** 는 zone transfer 로 복사만(둘 다 authoritative).",
+       "src": "CH10(2) p.21–23"
+      }
+     ]
+    },
+    {
+     "id": "u12d",
+     "title": "DNS resolution · caching · TTL",
+     "items": [
+      {
+       "id": "u12d-01",
+       "type": "mc",
+       "q": "name-address resolution 에서 host 가 부르는 DNS client 는?",
+       "choices": [
+        "resolver — 가장 가까운 DNS server 에 묻는다",
+        "UA",
+        "MTA",
+        "proxy server"
+       ],
+       "answer": 0,
+       "explain": "p.24. 답을 알면 바로 주고, 모르면 recursive 또는 iterative 로 처리한다.",
+       "src": "CH10(2) p.24",
+       "prof": true,
+       "introCard": 0
+      },
+      {
+       "id": "u12d-02",
+       "type": "match",
+       "q": "resolution 방식",
+       "pairs": [
+        [
+         "recursive",
+         "각 server 가 다음 server 에 직접 묻고 최종 답을 돌려준다"
+        ],
+        [
+         "iterative",
+         "모르는 server 는 다음 server 주소를 알려 주고, client 가 직접 그 server 에 묻는다"
+        ]
+       ],
+       "explain": "p.24–26.",
+       "src": "CH10(2) p.24–26",
+       "prof": true,
+       "introCard": 0
+      },
+      {
+       "id": "u12d-03",
+       "type": "mc",
+       "q": "resolver 가 local DNS → root → .edu → fhda.edu 에 차례로 직접 묻고, 각 server 는 \"다음은 이 server 에 물어라\" 만 답한다. 이 방식은?",
+       "choices": [
+        "iterative resolution",
+        "recursive resolution",
+        "zone transfer",
+        "caching"
+       ],
+       "answer": 0,
+       "explain": "p.26: 모르는 server 가 다음 server 주소로 답하고 client 가 그쪽에 묻는다.",
+       "src": "CH10(2) p.26",
+       "prof": true,
+       "introCard": 0
+      },
+      {
+       "id": "u12d-04",
+       "type": "num",
+       "q": "recursive resolution 에서 resolver 는 local DNS server 하나에만 묻는다. local server 가 root → TLD → authoritative 를 차례로 거쳐 답을 얻을 때, resolver 가 보내는 질의 수는?",
+       "answer": 1,
+       "unit": "번",
+       "tol": 0,
+       "explain": "recursive 에서는 각 server 가 다음 server 에 대신 묻고 최종 답을 돌려주므로 resolver 는 한 번만 묻는다. iterative 라면 resolver 가 4 곳에 직접 묻는다.",
+       "src": "CH10(2) p.25 변형",
+       "diff": 3,
+       "introCard": 0
+      },
+      {
+       "id": "u12d-05",
+       "type": "mc",
+       "q": "DNS caching 에 대한 설명으로 옳은 것은?",
+       "choices": [
+        "server 가 알아낸 mapping 을 cache 해 두었다가 같은 요청은 cache 로 답한다 — 이 답은 unauthoritative 로 표시",
+        "cache 답은 항상 authoritative 다",
+        "cache 는 resolver 에만 있다",
+        "cache 는 영원히 유지된다"
+       ],
+       "answer": 0,
+       "explain": "p.27. unauthoritative = 원본 출처가 아님.",
+       "src": "CH10(2) p.27",
+       "prof": true,
+       "introCard": 1
+      },
+      {
+       "id": "u12d-06",
+       "type": "mc",
+       "q": "authoritative server 가 mapping 에 TTL 을 붙이는 이유는?",
+       "choices": [
+        "cache 된 mapping 이 오래되어 틀릴 수 있으니, 몇 초까지 cache 해도 되는지 정해 0 이 되면 버리게 하려고",
+        "packet 의 hop 수를 세려고",
+        "암호화하려고",
+        "zone transfer 를 하려고"
+       ],
+       "answer": 0,
+       "explain": "p.27. 각 server 가 TTL 을 세다가 0 이면 지운다. (IP header 의 TTL 과 이름만 같다.)",
+       "src": "CH10(2) p.27",
+       "prof": true,
+       "introCard": 1
+      },
+      {
+       "id": "u12d-07",
+       "type": "tf",
+       "q": "DNS 의 TTL 은 IP datagram 의 TTL 처럼 router 를 지날 때마다 1 씩 줄어든다.",
+       "answer": false,
+       "explain": "DNS TTL 은 mapping 을 cache 해도 되는 시간(초)이다. 각 server 가 시간으로 세다가 0 이 되면 버린다. IP TTL 은 hop 수.",
+       "src": "CH10(2) p.27",
+       "diff": 3,
+       "introCard": 1
+      },
+      {
+       "id": "u12d-08",
+       "type": "tf",
+       "q": "같은 이름을 두 번째로 물으면 local DNS server 는 cache 로 바로 답하고, authoritative server 에는 cache miss 일 때만 묻는다.",
+       "answer": true,
+       "explain": "p.27 그림: Resolver → Local DNS(cache: TTL) → \"only on a miss\" → Authoritative.",
+       "src": "CH10(2) p.27",
+       "introCard": 1
+      },
+      {
+       "id": "u12d-09",
+       "type": "sa",
+       "q": "cache 에서 나온 DNS 답에 붙는 표시는? (authoritative 의 반대)",
+       "answer": "unauthoritative",
+       "alts": [
+        "non-authoritative",
+        "nonauthoritative"
+       ],
+       "explain": "p.27: \"Marked unauthoritative (= 원본 출처가 아님)\".",
+       "src": "CH10(2) p.27",
+       "introCard": 1
+      }
+     ],
+     "intro": [
+      {
+       "title": "resolution",
+       "body": "host 의 DNS client = **resolver** → 가장 가까운 server. 모르면 **recursive**(server 가 다음 server 에 대신 묻고 최종 답을 돌려줌 — resolver 는 한 번만 물음) 또는 **iterative**(server 가 다음 server 주소만 알려 주고 client 가 직접 물음).",
+       "src": "CH10(2) p.24–26"
+      },
+      {
+       "title": "caching 과 TTL",
+       "body": "server 는 알아낸 mapping 을 **cache** → 같은 요청은 cache 로 답, **unauthoritative** 로 표시. cache 가 낡을 수 있어 authoritative server 가 **TTL(초)** 을 붙이고, 0 이 되면 버린다. authoritative 에는 **miss 일 때만**. (IP TTL = hop 수와 다름)",
+       "src": "CH10(2) p.27"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
