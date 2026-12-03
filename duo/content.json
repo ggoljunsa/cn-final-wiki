@@ -14938,6 +14938,7 @@
        "explain": "p.3. e-mail 은 한쪽 방향 transaction 이고, 답장은 또 하나의 한쪽 방향 transaction 이다.",
        "src": "CH10(2) p.3 · 1203 녹음 16:46 \"MTA 와 MAA 의 중요한 분류, 기억해 주시기 바랍니다\"",
        "prof": true,
+       "wiki": "e-mail 세 agent",
        "introCard": 0
       },
       {
@@ -14954,6 +14955,7 @@
        "explain": "p.4, 7. SMTP 는 두 번(보내는 사람 → 자기 서버, 서버 → 서버) 쓰이고, 마지막 받는 쪽은 pull 이다.",
        "src": "CH10(2) p.4,7",
        "prof": true,
+       "wiki": "e-mail 세 agent",
        "introCard": 0
       },
       {
@@ -14966,6 +14968,7 @@
        "explain": "p.7: \"Used twice: (i) sender → sender's mail server (ii) between the two mail servers\". Bob 은 SMTP 가 아니라 POP3/IMAP4 로 가져온다.",
        "src": "CH10(2) p.7 · 1203 녹음 08:03 \"MTA 가 두 군데 … 중요합니다\"",
        "prof": true,
+       "wiki": "SMTP",
        "introCard": 1
       },
       {
@@ -14975,6 +14978,7 @@
        "answer": false,
        "explain": "SMTP 는 push 프로토콜이다. 받는 쪽은 MAA 프로토콜(POP3 또는 IMAP4)로 pull 한다.",
        "src": "CH10(2) p.7",
+       "wiki": "e-mail 세 agent",
        "introCard": 1
       },
       {
@@ -14993,7 +14997,8 @@
         "checksum"
        ],
        "explain": "p.5. envelope 에 보내는·받는 주소가 있고, message 는 header(From, To, Subject…)와 body 로 이뤄진다.",
-       "src": "CH10(2) p.5"
+       "src": "CH10(2) p.5",
+       "wiki": "e-mail 세 agent"
       },
       {
        "id": "u12a-06",
@@ -15011,6 +15016,7 @@
        ],
        "explain": "p.6: address = local part @ domain name.",
        "src": "CH10(2) p.6",
+       "wiki": "e-mail 세 agent",
        "introCard": 0
       },
       {
@@ -15027,6 +15033,7 @@
        "explain": "p.8. 예: HELO, MAIL FROM, RCPT TO, DATA, QUIT / 250 OK, 354 Start mail input.",
        "src": "CH10(2) p.8",
        "prof": true,
+       "wiki": "SMTP",
        "introCard": 1
       },
       {
@@ -15038,6 +15045,7 @@
        "explain": "p.9: three phases over TCP port 25.",
        "src": "CH10(2) p.9",
        "diff": 1,
+       "wiki": "SMTP",
        "introCard": 1
       },
       {
@@ -15052,6 +15060,7 @@
        "explain": "p.9–10.",
        "src": "CH10(2) p.9–10",
        "prof": true,
+       "wiki": "SMTP",
        "introCard": 1
       },
       {
@@ -15069,6 +15078,7 @@
        "explain": "p.10. 각 명령 뒤에 server 가 250 OK(DATA 뒤에는 354 Start mail input) 로 답한다.",
        "src": "CH10(2) p.10",
        "prof": true,
+       "wiki": "SMTP",
        "introCard": 1
       },
       {
@@ -15095,6 +15105,7 @@
        ],
        "explain": "p.10 세션 예.",
        "src": "CH10(2) p.10",
+       "wiki": "SMTP",
        "introCard": 1
       },
       {
@@ -15110,6 +15121,7 @@
        "answer": 0,
        "explain": "p.10: \"…message lines… then a line with only \".\"\". 그 뒤 server 가 250 OK.",
        "src": "CH10(2) p.10",
+       "wiki": "SMTP",
        "introCard": 1
       }
      ],
@@ -15155,6 +15167,7 @@
        "explain": "p.11 표. 둘 다 pull 프로토콜.",
        "src": "CH10(2) p.11 · 1203 녹음 29:11 \"the key point is server\"",
        "prof": true,
+       "wiki": "POP3와 IMAP4",
        "introCard": 0
       },
       {
@@ -15171,6 +15184,7 @@
        "explain": "p.11: POP3 는 단순하고 제한적(목록을 보고 하나씩 가져오기). IMAP4 는 header 먼저 보기, 검색·부분 다운로드, server 의 folder 를 지원. 보내기는 둘 다 아니다(SMTP).",
        "src": "CH10(2) p.11",
        "prof": true,
+       "wiki": "POP3와 IMAP4",
        "introCard": 0
       },
       {
@@ -15180,6 +15194,7 @@
        "answer": true,
        "explain": "p.11.",
        "src": "CH10(2) p.11",
+       "wiki": "POP3와 IMAP4",
        "introCard": 0
       },
       {
@@ -15196,6 +15211,7 @@
        "explain": "p.12. 보내는 쪽이 non-ASCII 를 NVT ASCII 로 인코딩하고 받는 쪽이 되돌린다. version, content type, transfer encoding 같은 header 를 더한다.",
        "src": "CH10(2) p.12 · 1203 녹음 29:56 \"SMTP 의 중요한 문제는 ASCII\"",
        "prof": true,
+       "wiki": "MIME",
        "introCard": 1
       },
       {
@@ -15208,6 +15224,7 @@
        ],
        "explain": "p.12. MIME 은 user agent 와 e-mail system 사이에 있다(p.13).",
        "src": "CH10(2) p.12–13",
+       "wiki": "MIME",
        "introCard": 1
       },
       {
@@ -15227,6 +15244,7 @@
        "explain": "p.13–15. Quoted-printable 은 사람이 읽기 쉽다.",
        "src": "CH10(2) p.13–15",
        "prof": true,
+       "wiki": "Base64와 quoted-printable",
        "introCard": 1
       },
       {
@@ -15239,6 +15257,7 @@
        "explain": "3 bytes = 24 bits = 6 bits × 4 → 문자 4 개(각각 8 bit 로 전송). 그래서 overhead 33%.",
        "src": "CH10(2) p.14",
        "prof": true,
+       "wiki": "Base64와 quoted-printable",
        "introCard": 1
       },
       {
@@ -15250,6 +15269,7 @@
        "tol": 0.02,
        "explain": "3 bytes 를 4 bytes 로 보내므로 (4 − 3)/3 ≈ 33%.",
        "src": "CH10(2) p.14",
+       "wiki": "Base64와 quoted-printable",
        "introCard": 1
       },
       {
@@ -15262,6 +15282,7 @@
        "explain": "300 / 3 × 4 = 400. 매 3 bytes → 4 문자.",
        "src": "CH10(2) p.14 변형",
        "diff": 3,
+       "wiki": "Base64와 quoted-printable",
        "introCard": 1
       },
       {
@@ -15275,6 +15296,7 @@
        "explain": "p.13: non-ASCII byte 마다 \"=\" + hex 두 자리. 2 bytes → \"=C3=A9\" (6 문자).",
        "src": "CH10(2) p.13",
        "prof": true,
+       "wiki": "Base64와 quoted-printable",
        "introCard": 1
       },
       {
@@ -15286,6 +15308,7 @@
        "tol": 0,
        "explain": "\"=\" + hex 두 자리 = 3 문자(예: 0x9D → =9D). 그래서 거의 ASCII 인 데이터에 알맞다.",
        "src": "CH10(2) p.15",
+       "wiki": "Base64와 quoted-printable",
        "introCard": 1
       },
       {
@@ -15302,6 +15325,7 @@
        "explain": "p.16 Case 2: 보내는 사람·받는 사람 모두 HTTP, SMTP 는 두 server 사이에서만. Case 1 은 받는 쪽만 HTTP.",
        "src": "CH10(2) p.16",
        "prof": true,
+       "wiki": "web-based mail",
        "introCard": 1
       }
      ],
@@ -15336,6 +15360,7 @@
        "explain": "p.18. IP → MAC 은 ARP.",
        "src": "CH10(2) p.18",
        "diff": 1,
+       "wiki": "DNS",
        "introCard": 0
       },
       {
@@ -15344,7 +15369,8 @@
        "q": "DNS 는 주로 UDP 위에서 돌고, server 의 well-known port 는 53 이다.",
        "answer": true,
        "explain": "CH10(1) p.3: DNS port 53, mostly over UDP.",
-       "src": "CH10(1) p.3"
+       "src": "CH10(1) p.3",
+       "wiki": "DNS"
       },
       {
        "id": "u12c-03",
@@ -15360,6 +15386,7 @@
        "explain": "p.19.",
        "src": "CH10(2) p.19",
        "prof": true,
+       "wiki": "domain name space",
        "introCard": 0
       },
       {
@@ -15371,6 +15398,7 @@
        "tol": 0,
        "explain": "p.19: each node has a label (≤ 63 characters).",
        "src": "CH10(2) p.19",
+       "wiki": "domain name space",
        "introCard": 0
       },
       {
@@ -15390,6 +15418,7 @@
        "explain": "p.20. domain name 은 node 에서 root 쪽으로 label 을 점으로 이어 읽는다.",
        "src": "CH10(2) p.20",
        "prof": true,
+       "wiki": "FQDN과 PQDN",
        "introCard": 0
       },
       {
@@ -15399,6 +15428,7 @@
        "answer": true,
        "explain": "p.20: \"ends with the empty root label\".",
        "src": "CH10(2) p.20",
+       "wiki": "FQDN과 PQDN",
        "introCard": 0
       },
       {
@@ -15414,6 +15444,7 @@
        "answer": 0,
        "explain": "p.20.",
        "src": "CH10(2) p.20",
+       "wiki": "domain name space",
        "introCard": 0
       },
       {
@@ -15430,6 +15461,7 @@
        "explain": "p.21. top-level domain: generic(com, edu, org …)과 country(kr, us, fr …).",
        "src": "CH10(2) p.21",
        "prof": true,
+       "wiki": "zone과 domain",
        "introCard": 0
       },
       {
@@ -15448,6 +15480,7 @@
        ],
        "explain": "p.21.",
        "src": "CH10(2) p.21",
+       "wiki": "zone과 domain",
        "introCard": 1
       },
       {
@@ -15464,6 +15497,7 @@
        "explain": "p.22. 위임하지 않으면 zone = domain. root server 의 zone 은 top-level server 로 가는 pointer 뿐.",
        "src": "CH10(2) p.22",
        "prof": true,
+       "wiki": "zone과 domain",
        "introCard": 0
       },
       {
@@ -15473,6 +15507,7 @@
        "answer": true,
        "explain": "p.22 그림: com server 의 zone(노랑)은 domain(점선)의 윗부분뿐, mhhe.com server 는 아무것도 위임 안 해서 zone = domain.",
        "src": "CH10(2) p.22",
+       "wiki": "zone과 domain",
        "introCard": 1
       },
       {
@@ -15496,6 +15531,7 @@
        "explain": "p.23. 둘 다 authoritative, 하나가 죽어도 다른 하나가 답한다(backup). 한 server 가 어떤 zone 은 primary, 다른 zone 은 secondary 일 수 있다.",
        "src": "CH10(2) p.23",
        "prof": true,
+       "wiki": "primary server와 secondary server",
        "introCard": 1
       },
       {
@@ -15505,6 +15541,7 @@
        "answer": false,
        "explain": "p.23: 둘 다 authoritative. secondary 는 zone file 을 편집하지 않고 복사만 할 뿐이다.",
        "src": "CH10(2) p.23",
+       "wiki": "primary server와 secondary server",
        "introCard": 1
       }
      ],
@@ -15539,6 +15576,7 @@
        "explain": "p.24. 답을 알면 바로 주고, 모르면 recursive 또는 iterative 로 처리한다.",
        "src": "CH10(2) p.24",
        "prof": true,
+       "wiki": "recursive resolution과 iterative resolution",
        "introCard": 0
       },
       {
@@ -15558,6 +15596,7 @@
        "explain": "p.24–26.",
        "src": "CH10(2) p.24–26",
        "prof": true,
+       "wiki": "recursive resolution과 iterative resolution",
        "introCard": 0
       },
       {
@@ -15574,6 +15613,7 @@
        "explain": "p.26: 모르는 server 가 다음 server 주소로 답하고 client 가 그쪽에 묻는다.",
        "src": "CH10(2) p.26",
        "prof": true,
+       "wiki": "recursive resolution과 iterative resolution",
        "introCard": 0
       },
       {
@@ -15586,6 +15626,7 @@
        "explain": "recursive 에서는 각 server 가 다음 server 에 대신 묻고 최종 답을 돌려주므로 resolver 는 한 번만 묻는다. iterative 라면 resolver 가 4 곳에 직접 묻는다.",
        "src": "CH10(2) p.25 변형",
        "diff": 3,
+       "wiki": "recursive resolution과 iterative resolution",
        "introCard": 0
       },
       {
@@ -15602,6 +15643,7 @@
        "explain": "p.27. unauthoritative = 원본 출처가 아님.",
        "src": "CH10(2) p.27",
        "prof": true,
+       "wiki": "DNS caching과 TTL",
        "introCard": 1
       },
       {
@@ -15618,6 +15660,7 @@
        "explain": "p.27. 각 server 가 TTL 을 세다가 0 이면 지운다. (IP header 의 TTL 과 이름만 같다.)",
        "src": "CH10(2) p.27",
        "prof": true,
+       "wiki": "DNS caching과 TTL",
        "introCard": 1
       },
       {
@@ -15628,6 +15671,7 @@
        "explain": "DNS TTL 은 mapping 을 cache 해도 되는 시간(초)이다. 각 server 가 시간으로 세다가 0 이 되면 버린다. IP TTL 은 hop 수.",
        "src": "CH10(2) p.27",
        "diff": 3,
+       "wiki": "DNS caching과 TTL",
        "introCard": 1
       },
       {
@@ -15637,6 +15681,7 @@
        "answer": true,
        "explain": "p.27 그림: Resolver → Local DNS(cache: TTL) → \"only on a miss\" → Authoritative.",
        "src": "CH10(2) p.27",
+       "wiki": "DNS caching과 TTL",
        "introCard": 1
       },
       {
@@ -15650,6 +15695,7 @@
        ],
        "explain": "p.27: \"Marked unauthoritative (= 원본 출처가 아님)\".",
        "src": "CH10(2) p.27",
+       "wiki": "DNS caching과 TTL",
        "introCard": 1
       }
      ],
