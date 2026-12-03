@@ -1,0 +1,36 @@
+key: MIME
+title: MIME (Multipurpose Internet Mail Extensions) — non-ASCII data 를 ASCII 로 바꿔 SMTP 에 태운다
+category: 13강 응용 계층 (2), 용어
+---
+'''MIME'''(Multipurpose Internet Mail Extensions)은 SMTP 가 ASCII 만 나른다는 한계를 메우는 장치다. 보내는 쪽에서 non-ASCII data 를 ASCII 로 바꾸고, 받는 쪽에서 되돌린다. L18 p.12–13.
+
+{def}"Issue: SMTP can carry only 7-bit NVT ASCII. MIME (Multipurpose Internet Mail Extensions). Sender: encodes non-ASCII data into NVT ASCII. Receiver: decodes it back to the original data. Adds headers: version, content type, transfer encoding, …" (p.12)
+SMTP 는 7-bit NVT ASCII 만 나를 수 있다. MIME 은 보내는 쪽에서 non-ASCII data 를 NVT ASCII 로 encode 하고, 받는 쪽에서 원래 data 로 decode 한다. 그러려고 version, content type, transfer encoding 같은 header 를 더한다.{/def}
+
+== 이름에서 ==
+* '''Multipurpose''': text 하나가 아니라 그림, 동영상, 다른 언어 글자 등 여러 용도의 data 를 보내려고 만들었다. 교수가 "please note multipurpose" 라고 짚은 단어다(12/3 녹음 30:46).
+* '''Internet Mail Extensions''': 원래 e-mail(SMTP)의 기능을 넓힌(extension) 것이다. SMTP 를 바꾸지 않고 앞뒤에 덧붙인다.
+
+== 어디에 끼어드나 ==
+[[img:L18-13.png|p.13 — Alice: UA → MIME → 7-bit NVT ASCII → E-mail System → 7-bit NVT ASCII → MIME → UA :Bob. 아래 Base64 와 Quoted-printable 표|medium]]
+위 그림에서 MIME 은 '''UA 와 e-mail system 사이'''에 있다. Alice 쪽 MIME 이 non-ASCII code 를 7-bit NVT ASCII 로 바꾸고, e-mail system(SMTP)은 ASCII 만 본다. Bob 쪽 MIME 이 원래대로 되돌린다. 바꾸는 방법은 두 가지다. → [[Base64와 quoted-printable]]
+
+{exam}"SMTP 는 메일을 옮기기 위해 사용되지만, '''SMTP 의 중요한 문제는 아스키코드에서만 사용됩니다'''. 즉, 텍스트 메시지입니다. … 이미지, 비디오 등 다른 데이터에 대한 전송을 제공하지 못합니다." 그래서 MIME, "the idea is very simple, just encode other types of data into ASCII code." (12/3 녹음 29:56–31:25){/exam}
+
+NVT ASCII 는 FTP 의 control connection 에서도 본 말이다. 명령과 응답을 사람이 읽는 글자로 주고받는 형식이다. → [[FTP control connection과 data connection]]
+
+{analogy}🎭 MIME 은 글자만 받는 전보국 앞의 번역 창구다. 사진을 보내고 싶으면 창구에서 사진을 숫자·글자 암호로 바꿔 전보로 치고, 받는 쪽 창구가 그 글자를 다시 사진으로 되돌린다. 전보국(SMTP)은 끝까지 글자만 다룬다.{/analogy}
+
+{mini}
+# MIME 이 필요한 이유를 SMTP 의 성질로 한 문장.
+# MIME 은 p.13 그림에서 어느 두 요소 사이에 있는가?
+# MIME 이 더하는 header 를 두 개 쓰라.
+{/mini}
+{answer}
+# SMTP 는 7-bit NVT ASCII 만 나를 수 있어서 그림·동영상·non-ASCII 글자를 그대로 못 보낸다.
+# UA 와 e-mail system 사이. (양 끝 사용자 쪽에 하나씩)
+# version, content type, transfer encoding 중 둘.
+{/answer}
+
+== 관련 문서 ==
+* [[CH10 응용 계층 (2)]] · [[Base64와 quoted-printable]] · [[SMTP]] · [[e-mail 세 agent]]

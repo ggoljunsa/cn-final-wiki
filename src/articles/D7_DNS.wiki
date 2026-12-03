@@ -1,0 +1,47 @@
+key: DNS
+title: DNS (Domain Name System) — 이름을 IP address 로, 여러 server 에 나눠서
+category: 13강 응용 계층 (2), 용어
+---
+'''DNS'''(Domain Name System)는 host 의 이름을 IP address 로 바꿔 주는 application layer 서비스다. 이름 ↔ 주소 mapping 을 server 한 대가 아니라 여러 DNS server 에 나눠 둔다. 대부분 UDP port 53 위에서 돈다. L18 p.17–27.
+
+{def}"DNS: maps a name to an IP address. The name-to-address mappings are split across many DNS servers. A host asks the closest one." (p.18)
+DNS 는 이름을 IP address 로 바꾼다. 이름과 주소의 mapping 은 많은 DNS server 에 나뉘어 있고, host 는 가장 가까운 server 에 묻는다.{/def}
+
+== 이름에서 ==
+'''Domain Name''' 을 다루는 '''System''' 이다. 사람은 `www.dgist.ac.kr` 같은 이름을 쓰고, IP packet 에는 숫자 주소가 들어가야 한다. 그 사이를 이어 준다. 교수는 수업에서 "Domain Name Service" 라고 불렀다.[* 12/1·12/3 녹음 모두. 표준 이름은 Domain Name System 이다. 슬라이드는 p.17 제목에 Domain Name System (DNS) 이라고 적었다.]
+
+== 어떻게 쓰이나 ==
+[[img:L18-18.png|p.18 — User → ① Host name → File transfer client → ② DNS client → ③ Query → DNS server → ④ Response → ⑤ IP address → ⑥ Network layer|medium]]
+위 그림 순서대로다.
+# 사용자가 file transfer client 에 host name 을 넣는다.
+# file transfer client 가 DNS client 에게 이름을 넘긴다.
+# DNS client 가 DNS server 에 query 를 보낸다.
+# DNS server 가 response 로 IP address 를 준다.
+# DNS client 가 IP address 를 file transfer client 에 넘긴다.
+# file transfer client 가 그 IP address 로 network layer 를 쓴다.
+교수는 "이거 덕분에 우리가 IP 를 외우고 다닐 필요가 없죠" 라고 했다(12/3 녹음 45:24).
+
+== 왜 나눠 두나 ==
+mapping 을 server 한 대에 모으면 그 한 대가 고장 날 때 DNS 전체가 멈춘다(single point of failure). 그래서 이름 tree 를 따라 server 를 계층으로 두고, host 는 가까운 server 부터 묻는다. 가까운 server 가 모르면 다른 server 를 거쳐 찾는다.
+
+{exam}"it is '''not concentrated on one node''', instead it is distributed … It is for avoiding some single point of failure, where if one node fails, every DNS service would shut down." (12/3 녹음 41:07–42:11){/exam}
+
+== DNS 를 이루는 것들 ==
+* 이름 짓는 법: [[domain name space]] (tree, label) → [[FQDN과 PQDN]]
+* server 나누기: server 계층(root → top-level → 아래) → [[zone과 domain]] → [[primary server와 secondary server]]
+* 찾는 법: [[recursive resolution과 iterative resolution]]
+* 빨리 찾기: [[DNS caching과 TTL]]
+
+{analogy}🎭 DNS 는 전화번호 안내 체계다. 이름만 알면 동네 안내원이 번호를 알려 준다. 모르면 위쪽 안내원에게 묻고, 한 번 찾은 번호는 수첩에 적어 둔다.{/analogy}
+
+{mini}
+# DNS 는 주로 어떤 transport protocol 과 port 를 쓰는가?
+# p.18 에서 IP address 를 network layer 에 넘기는 것은 DNS client 인가 file transfer client 인가?
+{/mini}
+{answer}
+# UDP, port 53 (L17 p.3 "DNS: mostly over UDP").
+# file transfer client 다(⑥). DNS client 는 IP 를 찾아서 file transfer client 에 돌려줄 뿐이다(⑤).
+{/answer}
+
+== 관련 문서 ==
+* [[CH10 응용 계층 (2)]] · [[domain name space]] · [[recursive resolution과 iterative resolution]] · [[DNS caching과 TTL]] · [[UDP]] · [[URL]] · [[CH10 응용 계층 (1)]]

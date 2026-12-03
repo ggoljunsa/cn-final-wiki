@@ -1,0 +1,53 @@
+key: SMTP
+title: SMTP (Simple Mail Transfer Protocol) — MTA 의 protocol, TCP port 25, 두 번 쓰인다
+category: 13강 응용 계층 (2), 용어
+---
+'''SMTP'''(Simple Mail Transfer Protocol)는 MTA 가 메일을 '''push''' 할 때 쓰는 protocol 이다. 메일 한 통이 가는 동안 두 번 쓰인다. L18 p.7–10.
+
+{def}"SMTP (Simple Mail Transfer Protocol): the MTA protocol. Used twice: (i) sender → sender's mail server (ii) between the two mail servers. Bob pulls his mail with POP3 or IMAP4." (p.7)
+"SMTP uses commands (client → server) and responses (server → client). Command = keyword (+ arguments if needed). Response = a three-digit code + text. Three phases over TCP port 25." (p.9)
+SMTP 는 MTA 의 protocol 이고 두 번 쓰인다. 보내는 사람 → 보내는 사람의 mail server, 그리고 mail server 끼리. 받는 사람은 POP3 나 IMAP4 로 pull 한다.{/def}
+
+== 이름에서 ==
+Simple 한 Mail Transfer Protocol 이다. 메일을 옮기는(transfer) 규칙이고, 명령 몇 개와 세 자리 code 로 끝나서 simple 하다. 교수는 처음 배울 때 이름부터 이해하면 나머지가 따라온다고 했다(12/3 녹음 14:08–14:30).
+
+== 어디서 쓰이나 ==
+[[img:L18-07.png|p.7 — ① MTA SMTP protocol (Alice ↔ mail server), ② MTA SMTP protocol (mail server ↔ mail server), ③ MAA POP or IMAP protocol (mail server ↔ Bob)|medium]]
+위 그림 아래의 세 구간 중 ① 과 ② 가 SMTP 다. ③ 은 받는 사람이 꺼내 오는 구간이라 SMTP 가 아니라 [[POP3와 IMAP4]] 다. 가운데 mail server 는 받을 때 server, 다음 server 로 보낼 때 client 로 일한다.
+
+{exam}"메일 트랜스퍼링의 전체 파이프라인은 '''두 번 사용됩니다''' … 이것이 중요한 것입니다." "PUSH 는 여기, PUSH 는 여기, PULL 은 여기입니다. MTA 와 MAA 사이의 중요한 분류입니다. 이 분류를 기억해 주시기 바랍니다." (12/3 녹음 14:43–16:51){/exam}
+
+== 명령과 응답 ==
+* command(client → server): `HELO`, `MAIL FROM`, `RCPT TO`, `DATA`, `QUIT`
+* response(server → client): 세 자리 code + text. `220 … ready`, `250 OK`, `354 Start mail input`, `221 closing`
+* TCP port 25 위에서 세 단계: Connection establishment → Message transfer → Connection termination
+
+p.10 의 세션은 [[CH10 응용 계층 (2)]] 에 줄마다 풀어 두었다. 순서만 다시 쓰면 이렇다.
+<pre class="txt">
+S 220 → C HELO → S 250                       (Connection)
+C MAIL FROM → S 250 → C RCPT TO → S 250
+C DATA → S 354 → C 본문 … "." → S 250        (Transfer)
+C QUIT → S 221                               (Termination)
+</pre>
+[[anim:smtp_session|명령과 응답 13 줄이 차례로 오간다. RCPT TO 에서 250 OK 가 와야 DATA 로 넘어간다는 것을 확인하자]]
+
+교수는 메일이 한 덩어리로 가지 않는다고 강조했다. 보내는 사람 주소, 받는 사람 주소를 하나씩 확인받고 나서야 본문을 보낸다. 받는 사람 주소가 없으면 `RCPT TO` 에서 OK 가 안 나오고, 우리가 가끔 받는 반송 메일이 그것이다.[* 12/3 녹음 24:06–25:46. "please remember that transferring is not performed in chunks. Instead, it is one by one starting from the address of the sender." 교수는 이렇게 한 단계씩 확인하는 것이 실패할 메일에 쓸데없는 전송을 하지 않아서 효율적이라고 했다.]
+
+== 한계: ASCII 만 ==
+SMTP 는 7-bit NVT ASCII 만 나른다. 그림이나 한글을 보내려면 [[MIME]] 이 먼저 ASCII 로 바꿔야 한다. 교수는 이것을 "SMTP 의 중요한 문제" 라고 했다(29:56).
+
+{analogy}🎭 SMTP 는 등기 우편 창구다. 창구 직원(server)이 "보내는 분 성함?" 하고 확인 도장(250), "받는 분 주소?" 하고 또 도장(250), "내용물 주세요"(354)를 차례로 찍는다. 받는 주소가 없는 주소면 거기서 접수가 끝나서 내용물을 낼 일도 없다.{/analogy}
+
+{mini}
+# SMTP 가 쓰는 transport protocol 과 port 는?
+# `354` 와 `221` 은 각각 어느 명령 뒤에 오는가?
+# Bob 이 자기 mailbox 에서 메일을 꺼낼 때도 SMTP 를 쓰는가?
+{/mini}
+{answer}
+# TCP, port 25.
+# 354 는 `DATA` 뒤(본문을 보내라), 221 은 `QUIT` 뒤(연결을 닫는다).
+# 아니다. 그 구간은 pull 이고 POP3 나 IMAP4(web mail 이면 HTTP)를 쓴다. SMTP 는 push 구간 두 곳에서만 쓴다.
+{/answer}
+
+== 관련 문서 ==
+* [[CH10 응용 계층 (2)]] · [[e-mail 세 agent]] · [[POP3와 IMAP4]] · [[MIME]] · [[web-based mail]] · [[TCP]] · [[ephemeral port와 well-known port]] · [[status code]]

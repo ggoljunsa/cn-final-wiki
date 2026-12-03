@@ -1,0 +1,51 @@
+key: POP3와 IMAP4
+title: POP3 와 IMAP4 — MAA 의 두 pull protocol (110 vs 143, server 에 남느냐)
+category: 13강 응용 계층 (2), 용어
+---
+'''POP3''' 와 '''IMAP4''' 는 받는 사람이 자기 mail server 의 mailbox 에서 메일을 '''pull''' 할 때 쓰는 MAA protocol 이다. L18 p.11.
+
+{def}"POP3 (Post Office Protocol, ver. 3) vs. IMAP4 (Internet Message Access Protocol, ver. 4). Type: Pull protocol / Pull protocol. TCP port: 110 / 143. Features: Simple, limited: list and retrieve one by one / More features. After retrieval: Delete mode or keep mode / Mail stays on the server. Check header first, Search / partial download, Mailbox folders on server: ✗ / ✓." (p.11)
+둘 다 TCP 위의 pull protocol 이다. POP3 는 단순해서 목록을 보고 하나씩 가져오는 정도이고, 가져간 뒤 지우거나(delete mode) 남긴다(keep mode). IMAP4 는 메일을 server 에 둔 채로 header 먼저 보기, 검색·부분 다운로드, server 의 folder 관리를 한다.{/def}
+
+[[img:L18-11.png|p.11 — POP3 vs IMAP4 표. TCP port 110/143, After retrieval: Delete mode or keep mode / Mail stays on the server, 아래 세 줄 ✗ / ✓|medium]]
+
+== 이름에서 ==
+* '''POP3''' = Post Office Protocol, version 3. 우체국에 가서 내 편지를 찾아오는 모습이다. 찾아오면 내 손(내 컴퓨터)에 있다.
+* '''IMAP4''' = Internet Message Access Protocol, version 4. 메시지에 '''접근(access)'''한다. 메시지는 server 에 그대로 있고, 나는 그걸 들여다본다.
+교수는 POP3 의 이름이 우체국과 관계있는 것이 분명하다고 했다(12/3 녹음 26:48–27:09).
+
+== 차이 ==
+{|
+! || POP3 || IMAP4
+|-
+| port || 110 || 143
+|-
+| 가져간 뒤 || delete 또는 keep || server 에 남음
+|-
+| header 먼저 보기 || ✗ || ✓
+|-
+| 검색·부분 다운로드 || ✗ || ✓
+|-
+| server 에 folder || ✗ || ✓
+|}
+폰과 노트북에서 같은 메일함을 보는 지금의 메일 서비스는 IMAP4 쪽이다. 교수도 우리가 매일 쓰는 메일이 IMAP4 를 쓴다고 했다(03:28).
+
+{exam}"POP3 never provides these services because in POP3 they delete messages, while IMAP4 preserves mails on the server … '''the key point is server, not the mailbox.''' IMAP4 preserves mails on the server. It is two key differences." (12/3 녹음 28:45–29:30){/exam}
+
+{warn}POP3 에도 keep mode 가 있다(슬라이드 표). keep mode 는 사본을 server 에 남겨 둘 뿐이고, server 에서 메일을 정리하고 검색하는 기능은 없다. "POP3 는 server 에 메일을 남길 수 없다" 는 X, "server 에 메일을 두고 관리하는 것은 IMAP4" 는 O.{/warn}
+
+{analogy}🎭 POP3 는 우체국 사서함에서 편지를 꺼내 집에 가져오는 것이다. 집에 두고 온 편지는 회사에서 못 본다. IMAP4 는 편지를 은행 금고에 맡겨 두고 어디서든 금고를 열어 보는 것이다. 금고 안에서 서랍(folder)도 나누고, 봉투 겉면(header)만 먼저 볼 수도 있다.{/analogy}
+
+{mini}
+# 다음 중 IMAP4 만 하는 것을 모두 고르라. (a) TCP 사용 (b) pull (c) 메일 검색 (d) header 먼저 보기 (e) server 에 folder 만들기
+# POP3 와 IMAP4 의 port 를 쓰라.
+# "POP3 와 IMAP4 의 가장 큰 차이는 mailbox 의 크기다." 교수 표현으로 고치라.
+{/mini}
+{answer}
+# (c), (d), (e).
+# POP3 110, IMAP4 143.
+# 교수 표현은 "the key point is server, not the mailbox" 다. 메일을 server 에 보존하느냐가 차이다. IMAP4 는 server 에 남기고, POP3 는 가져간다(기본은 지움).
+{/answer}
+
+== 관련 문서 ==
+* [[CH10 응용 계층 (2)]] · [[e-mail 세 agent]] · [[SMTP]] · [[web-based mail]] · [[TCP]]

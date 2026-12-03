@@ -1,0 +1,36 @@
+key: primary server와 secondary server
+title: primary server 와 secondary server — zone file 을 만드는 쪽과 복사하는 쪽 (둘 다 authoritative)
+category: 13강 응용 계층 (2), 용어
+---
+같은 zone 을 server 여러 대가 맡게 하는 방법이다. '''primary server''' 는 zone file 을 만들고 고치고, '''secondary server''' 는 그 파일을 복사해 와서 같은 답을 한다. L18 p.23.
+
+{def}"Primary server: keeps the zone file; creates and updates it. Secondary server: copies the zone file from another server; never edits it. Backup: if one server fails, the other still answers (both are authoritative). A server can be primary for one zone and secondary for another." (p.23)
+primary server 는 zone file 을 가지고 직접 만들고 고친다. secondary server 는 다른 server 에서 zone file 을 복사해 오고 절대 고치지 않는다. 한 대가 고장 나도 다른 한 대가 답하는 backup 이고, 둘 다 authoritative 다. 한 server 가 어떤 zone 에선 primary, 다른 zone 에선 secondary 일 수 있다.{/def}
+
+[[img:L18-23.png|p.23 — Primary server (zone file: create / update, "updates are made here only") → zone transfer (copy) → Secondary server 두 대 (copy, read only)|medium]]
+
+== 그림 읽기 ==
+위 그림 왼쪽 노란 상자가 primary 다. zone file 을 만들고 고치는 곳은 여기 하나뿐이다(빨간 글씨 "updates are made here only"). 파란 화살표 '''zone transfer''' 로 오른쪽 초록 상자 두 개에 사본이 간다. secondary 는 read only 다.
+
+== 왜 둘인가 ==
+DNS 를 여러 server 에 나눈 이유가 single point of failure 를 피하는 것이었다([[DNS]]). 같은 zone 도 server 한 대만 맡으면 그 한 대가 약점이 된다. 그래서 secondary 를 두고, primary 가 죽어도 secondary 가 답한다. 교수는 secondary 를 backup server 라고 불렀다(12/3 녹음 57:35).
+
+고치는 곳을 primary 하나로 정한 이유도 있다. 여러 곳에서 고치면 사본끼리 내용이 달라진다. 한 곳에서만 고치고 나머지는 복사하면 모두 같은 내용을 갖는다.
+
+{warn}"secondary 는 복사본이니까 unauthoritative" 는 틀린다. secondary 도 zone file 을 가진 '''authoritative''' server 다. unauthoritative 는 cache 에서 꺼낸 답에 붙는 표시다. → [[DNS caching과 TTL]]{/warn}
+
+{analogy}🎭 primary 는 학과 사무실의 원본 학사 일정표, secondary 는 각 층 게시판에 붙인 공식 사본이다. 일정은 사무실에서만 고치고 게시판은 새로 복사해 붙인다. 사무실이 문을 닫아도 게시판을 보면 된다. 둘 다 공식 자료다.{/analogy}
+
+{mini}
+# zone file 을 수정할 수 있는 server 는?
+# secondary server 가 zone file 을 받아 오는 일을 무엇이라 하는가?
+# 한 server 가 zone A 의 primary 이면서 zone B 의 secondary 일 수 있는가?
+{/mini}
+{answer}
+# primary server 뿐이다.
+# zone transfer.
+# 있다(p.23 마지막 줄).
+{/answer}
+
+== 관련 문서 ==
+* [[CH10 응용 계층 (2)]] · [[zone과 domain]] · [[DNS caching과 TTL]] · [[DNS]]

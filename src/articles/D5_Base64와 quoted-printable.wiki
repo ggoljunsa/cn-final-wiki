@@ -1,0 +1,61 @@
+key: Base64와 quoted-printable
+title: Base64 와 quoted-printable — MIME 의 두 encoding (6 bit → 문자 33% / = + hex 두 자리)
+category: 13강 응용 계층 (2), 용어
+---
+MIME 이 non-ASCII data 를 ASCII 로 바꾸는 방법 두 가지다. '''Base64''' 는 어떤 data 든 6 bit 씩 잘라 문자로 바꾸고, '''quoted-printable''' 은 거의 ASCII 인 글에서 non-ASCII byte 만 `=XX` 로 바꾼다. L18 p.13–15.
+
+{def}"Base64: split the data into 6-bit chunks. Each chunk → one ASCII character, sent as 8 bits. Redundant: 33% overhead (3 bytes → 4 characters)." (p.14)
+"Quoted-printable: for data that is mostly ASCII. ASCII char → sent as is. Non-ASCII byte → 3 characters: = + two hex digits (e.g., 0x9D → =9D)." (p.15)
+Base64 는 data 를 6 bit 조각으로 나눠 조각마다 ASCII 문자 하나(8 bit 로 전송)로 바꾼다. 3 bytes 가 4 문자가 되어 33% 늘어난다. quoted-printable 은 대부분 ASCII 인 data 에 쓰고, ASCII 문자는 그대로, non-ASCII byte 는 `=` 와 16진수 두 자리, 세 문자로 바꾼다.{/def}
+
+== Base64 ==
+[[img:L18-14.png|p.14 — 11001100 10000001 00111001 → 110011 001000 000100 111001 → 51 8 4 57 → z I E 5|medium]]
+이름은 6 bit 로 만들 수 있는 값이 $2^6 = 64$ 가지라서 붙었다. 위 그림을 그대로 계산하면 이렇다.
+<pre class="txt">
+11001100 10000001 00111001                 3 bytes = 24 bit
+110011 | 001000 | 000100 | 111001          6 bit × 4
+51       8        4        57              값 (0–63)
+z        I        E        5               문자 (A–Z 0–25, a–z 26–51, 0–9 52–61, + 62, / 63)
+01111010 01001001 01000101 00110101        보내는 bit: 문자마다 8 bit = 32 bit
+overhead = (32 − 24) / 24 = 1/3 ≈ 33%
+</pre>
+6 bit 를 8 bit 문자에 담으니 6 bit 마다 2 bit 가 덧붙는다. 교수는 이것을 Base64 의 "key drawback" 이라고 하면서도 사람들이 늘 쓴다고 했다.[* 12/3 녹음 37:33–38:04. 한국어 보충(35:49–36:19)으로는 "모든 데이터는 bit 로 나타내질 수 있죠 … 6 bit 씩 묶어서 또 다른 데이터로 … 어떤 데이터든 이렇게 하면 다 ASCII 로 나타낼 수 있겠죠 … 근데 이렇게 하면 인코딩된 데이터를 우리가 읽을 수가 없잖아요." data 가 3 의 배수 byte 가 아니면 끝에 `=` 를 붙여 채운다. 슬라이드 밖 보충이다.]
+
+{exam}"모든 6 비트에 '''추가적인 2 비트'''를 추가해야 합니다 … 이것은 key drawback 입니다. 하지만 사람들은 항상 이 기술을 사용합니다." (12/3 녹음 37:33–38:04) 3 bytes → 4 문자, 33%.{/exam}
+
+[[anim:base64_encode|p.14 의 숫자 그대로 3 bytes → 6 bit 네 조각 → z I E 5 → 32 bit. 맨 아래 33% 식을 확인하자]]
+
+== Quoted-printable ==
+[[img:L18-15.png|p.15 — & L [9D] 9 K → & L = 9 D 9 K. 노란 칸 1001 1101 (9D) 만 non-ASCII|medium]]
+위 그림에서 `&`, `L`, `9`, `K` 는 ASCII 라서 그대로 내려간다. 가운데 0x9D 만 ASCII 가 아니라서 `=`, `9`, `D` 세 문자(00111101 00111001 01000100)가 된다. p.13 의 예 `café` 는 é 가 UTF-8 로 `0xC3 0xA9` 두 byte 라서 `caf=C3=A9` 다.
+
+이름 그대로 결과를 사람이 읽을 수 있다(printable). `caf=C3=A9` 를 보면 대충 "café" 인 줄 안다. 교수는 "그게 Quoted Printable 을 쓰는 이유입니다. 읽기 위해서." 라고 했다(37:00–37:05).
+
+== 언제 무엇을 ==
+{|
+! || Base64 || Quoted-printable
+|-
+| 대상 || 어떤 data 든 (그림, 실행 파일) || 대부분 ASCII 인 글
+|-
+| 바꾸는 단위 || 6 bit → 문자 1 개 || non-ASCII byte 1 개 → 문자 3 개
+|-
+| 크기 || 항상 4/3 배 (33%) || ASCII 는 그대로, non-ASCII byte 는 3 배
+|-
+| 사람이 읽기 || 못 읽는다 || 대충 읽힌다
+|}
+
+{analogy}🎭 Base64 는 모든 짐을 같은 크기 상자에 다시 담는 이사다. 무엇이 들었든 상자는 규격이라 어디로든 가지만, 상자 겉만 보고는 내용물을 모르고 부피도 늘어난다. quoted-printable 은 대부분 그대로 싣고, 규격에 안 맞는 몇 개에만 "=C3=A9" 라는 꼬리표를 붙이는 이사다.{/analogy}
+
+{mini}
+# 9 bytes 를 Base64 로 바꾸면 몇 문자인가?
+# `über` 를 quoted-printable 로 바꾸라. (ü 는 UTF-8 로 0xC3 0xBC)
+# p.15 에서 non-ASCII byte 0x9D 는 몇 bit 가 되어 나가는가?
+{/mini}
+{answer}
+# 9 bytes = 72 bit = 6 bit × 12 → 12 문자.
+# `=C3=BCber`.
+# `=`, `9`, `D` 세 문자 × 8 bit = 24 bit. 원래 8 bit 가 3 배가 된다.
+{/answer}
+
+== 관련 문서 ==
+* [[CH10 응용 계층 (2)]] · [[MIME]] · [[SMTP]]

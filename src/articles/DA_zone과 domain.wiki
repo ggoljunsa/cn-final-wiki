@@ -1,0 +1,38 @@
+key: zone과 domain
+title: zone 과 domain — server 가 실제로 맡는 부분 = domain − 위임한 부분
+category: 13강 응용 계층 (2), 용어
+---
+'''domain''' 은 이름의 subtree 이고, '''zone''' 은 server 한 대가 실제로 정보를 가지고 있는 부분이다. 아래를 다른 server 에 위임(delegate)하면 zone 은 domain 보다 작아진다. L18 p.22.
+
+{def}"Domain: a subtree of names (e.g., all names ending in mhhe.com). Zone: the names one server actually keeps info for, stored in its zone file. Delegates a subdomain to another server → keeps only a pointer to it: zone = domain minus that part. No delegation → zone = domain. Root server: domain = the whole tree. Zone holds only pointers to the top-level servers (everything below is delegated)." (p.22)
+domain 은 이름의 subtree 다. zone 은 server 가 실제로 정보를 가진 이름들이고 zone file 에 저장된다. subdomain 을 다른 server 에 위임하면 pointer 만 남기니 zone = domain − 그 부분이다. 위임이 없으면 zone = domain. root server 의 domain 은 tree 전체지만 zone 에는 top-level server 로 가는 pointer 만 있다.{/def}
+
+[[img:L18-22.png|p.22 — com 의 노란 타원 = Zone, 점선 = Domain, mhhe 아래 주황 삼각형 = Zone and domain|large]]
+
+== 그림 읽기 ==
+* com server 의 '''domain''' 은 점선 전체다. com 아래의 모든 이름이다.
+* com server 는 mhhe.com 을 다른 server 에 위임했다. 그래서 com server 의 '''zone''' 은 노란 타원, 즉 꼭대기 부분뿐이다. mhhe.com 쪽은 pointer 만 갖는다.
+* mhhe.com server 는 아무것도 위임하지 않았다. 그래서 주황 삼각형이 zone 이면서 domain 이다.
+* root server 의 domain 은 tree 전체다. 아래를 다 위임했으니 zone 에는 top-level server 로 가는 pointer 만 있다.
+
+교수는 zone 을 "effective domain" 이라고 불렀고, 한국어로 길게 다시 설명했다.[* 12/3 녹음 52:06 "it can be thought of as an effective domain". 54:04–56:32 한국어: "zone 은 실제 유효한 도메인 정도로 생각하시면 됩니다 … 자기가 직접 담당하고 있는 곳이 존입니다. 영향력 행사하는 곳이 … 내 구역이 아니라는 겁니다. 쉽게 말하면. 그게 존이에요."]
+
+{exam}"그래서 존은 쉽게 말하면 '''내가 실제로 담당하는 도메인'''이라고 생각하시면 돼요. 내가 실제로 담당하는 도메인. 즉, '''위임하지 않는'''." (12/3 녹음 56:25–56:32) 위임이 없으면 zone = domain.{/exam}
+
+zone 의 정보가 담긴 파일이 '''zone file''' 이다. 이 파일을 누가 만들고 누가 복사하는지는 [[primary server와 secondary server]] 에서 본다.
+
+{analogy}🎭 domain 은 한 회사의 조직도 전체, zone 은 그 부서장이 직접 결재하는 범위다. 본부장(com)이 아래 팀(mhhe)에 전결권을 넘겼으면, 그 팀 일은 본부장 결재함에 없고 "그 팀장에게 가라" 는 메모만 있다.{/analogy}
+
+{mini}
+# com server 가 mhhe.com 을 위임했다. 다음 중 com server 의 zone 에 들어 있는 것을 고르라. (a) mhhe.com 아래 host 들의 IP (b) mhhe.com server 로 가는 pointer
+# 어떤 server 가 아무것도 위임하지 않았다. zone 과 domain 의 관계는?
+# root server 의 zone 에는 무엇이 들어 있는가?
+{/mini}
+{answer}
+# (b) 만. 위임한 부분의 실제 정보는 mhhe.com server 의 zone file 에 있다.
+# zone = domain.
+# top-level domain server 들로 가는 pointer 만 있다.
+{/answer}
+
+== 관련 문서 ==
+* [[CH10 응용 계층 (2)]] · [[domain name space]] · [[FQDN과 PQDN]] · [[primary server와 secondary server]] · [[DNS]]

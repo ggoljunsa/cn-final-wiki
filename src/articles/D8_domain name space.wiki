@@ -1,0 +1,43 @@
+key: domain name space
+title: domain name space — 이름을 tree 로 짓는다 (label ≤ 63, root 는 빈 label, server 계층)
+category: 13강 응용 계층 (2), 용어
+---
+'''domain name space''' 는 DNS 이름 전체가 이루는 계층 구조다. 모양은 tree 이고, node 마다 label 이 붙는다. L18 p.19–21.
+
+{def}"Hierarchical name space: a tree structure. Each node has a label (≤ 63 characters; the root's label is empty). Children of a node have different labels → names are unique." (p.19)
+이름 공간은 계층적인 tree 다. node 마다 63 문자 이하의 label 이 있고 root 의 label 은 비어 있다. 한 node 의 자식끼리는 label 이 달라야 해서 이름이 겹치지 않는다.{/def}
+
+[[img:L18-19.png|p.19 — Root → Top-level nodes(빨강) → 그 아래 tree. 오른쪽 aComputer → bDept → topUniversity → edu → Root 로 올라가며 domain name 이 길어진다|large]]
+
+== 읽는 법 ==
+위 그림 오른쪽을 아래에서 위로 읽는다. aComputer node 에서 root 까지 올라가며 label 을 점으로 잇는다.
+<pre class="txt">
+edu                              → edu.
+topUniversity                    → topUniversity.edu.
+bDept                            → bDept.topUniversity.edu.
+aComputer                        → aComputer.bDept.topUniversity.edu.
+</pre>
+자식 label 끼리 다르기만 하면 된다. 다른 부모 아래에는 같은 label 이 있어도 전체 이름은 다르다. 예를 들어 `www.dgist.ac.kr` 과 `www.kaist.ac.kr` 은 둘 다 www 로 시작하지만 겹치지 않는다. → [[FQDN과 PQDN]]
+
+== server 도 tree 를 따라 ==
+[[img:L18-21.png|p.21 — Root server → edu · com · us server → fhda.edu · bk.edu · mcgraw.com · irwin.com|medium]]
+p.21 은 name space 를 server 에 나눠 맡긴다. 효율(efficiency)과 신뢰성(reliability) 때문이다. 위 그림처럼 root server 아래 top-level domain server(edu, com, us …), 그 아래 server(fhda.edu …)로 내려간다.
+* generic top-level domain: com, edu, org …
+* country top-level domain: kr, us, fr …
+어느 server 가 어느 부분을 실제로 맡는지는 [[zone과 domain]] 에서 본다.
+
+{analogy}🎭 name space 는 주소 체계다. "대한민국 → 대구 → 달성군 → DGIST" 처럼 큰 것에서 작은 것으로 내려간다. 다른 구에 같은 동 이름이 있어도 전체 주소는 다르다. DNS 는 이 주소를 작은 것부터 거꾸로 적는다(www.dgist.ac.kr).{/analogy}
+
+{mini}
+# label 의 최대 길이와 root 의 label 은?
+# 같은 부모 아래 두 자식이 둘 다 label `mail` 을 가질 수 있는가?
+# `dgist.ac.kr` 은 generic 과 country 중 어느 top-level domain 아래에 있는가?
+{/mini}
+{answer}
+# 63 문자. root 의 label 은 비어 있다.
+# 없다. 자식끼리 label 이 달라야 이름이 unique 하다.
+# country(kr).
+{/answer}
+
+== 관련 문서 ==
+* [[CH10 응용 계층 (2)]] · [[DNS]] · [[FQDN과 PQDN]] · [[zone과 domain]]

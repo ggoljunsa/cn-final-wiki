@@ -1,0 +1,33 @@
+key: web-based mail
+title: web-based mail — browser 가 mail server 와 HTTP 로 (Case 1 · Case 2)
+category: 13강 응용 계층 (2), 용어
+---
+'''web-based mail''' 은 메일 프로그램 대신 browser 로 메일을 쓰고 읽는 방식이다. browser 가 mail server 와 '''HTTP''' 로 이야기한다. Gmail, Naver Mail 이 이것이다. L18 p.16.
+
+{def}"Web-based mail: the browser talks HTTP to the mail server. Case 1: only the receiver uses HTTP. Case 2: both do (SMTP only between servers). e.g., Gmail in a web browser: writing and reading mail over HTTP." (p.16)
+web-based mail 에서는 browser 가 mail server 와 HTTP 로 통신한다. Case 1 은 받는 사람만 HTTP 를 쓰고, Case 2 는 양쪽 다 HTTP 를 쓴다. 이때 SMTP 는 server 끼리만 남는다.{/def}
+
+[[img:L18-16.png|p.16 — Case 1: SMTP client ① → SMTP server, ② ③ SMTP 로 Bob site, ④ → HTTP server ↔ HTTP client(Bob). Case 2: Alice 도 HTTP client ↔ HTTP server, server 사이 ② 만 SMTP|medium]]
+
+== 두 경우 ==
+* '''Case 1''' (위): Alice 는 메일 프로그램(SMTP client)으로 보낸다. server 끼리도 SMTP 다. Bob 만 browser 로 읽는다. 원래 POP3·IMAP4 가 있던 마지막 구간이 '''HTTP transactions''' 로 바뀐다.
+* '''Case 2''' (아래): Alice 도 browser 로 쓴다. 첫 구간도 HTTP 가 된다. SMTP 는 Alice site 와 Bob site 사이 '''한 구간'''에만 남는다.
+그림의 초록 굵은 선이 HTTP 구간이다. 위 그림 Case 2 에는 초록 선이 양 끝에 둘 있다.
+
+{exam}"사실은 우리는 웹용 메일 서비스를 사용합니다. 예를 들어, '''Gmail, Naver Mail''' 등 … 웹에 있는 메일 서비스의 중요한 차이점은 '''HTTP''' … 두 가지 중요한 사례가 있습니다." 그리고 "originally this was MAA … but in this case we see HTTP … just remember this one." (12/3 녹음 38:47–40:04){/exam}
+
+browser 는 HTTP client 이니 앞 덱의 HTTP 를 그대로 쓴다. → [[HTTP]] · [[CH10 응용 계층 (1)]]
+
+{analogy}🎭 web mail 은 우체국 창구에 직접 가는 대신 우체국 홈페이지에서 편지를 쓰고 읽는 것이다. 우체국끼리 편지를 옮기는 방식(SMTP)은 그대로고, 손님과 창구 사이만 웹(HTTP)으로 바뀐다.{/analogy}
+
+{mini}
+# Case 2 에서 SMTP 가 쓰이는 구간은 몇 개인가?
+# Bob 만 Gmail 을 browser 로 쓰고 Alice 는 메일 프로그램을 쓴다. Bob 쪽 마지막 구간의 protocol 은?
+{/mini}
+{answer}
+# 1 개. Alice 의 mail server 와 Bob 의 mail server 사이뿐이다.
+# HTTP. (Case 1)
+{/answer}
+
+== 관련 문서 ==
+* [[CH10 응용 계층 (2)]] · [[HTTP]] · [[SMTP]] · [[POP3와 IMAP4]] · [[e-mail 세 agent]]

@@ -1,0 +1,544 @@
+key: CH10 응용 계층 (2)
+title: CH10 Application Layer (2) — E-mail·DNS (13강 — 세 agent, SMTP 두 번, POP3 vs IMAP4, MIME, web mail, name space, zone, recursive/iterative, caching·TTL · 기말 형식 공지)
+category: 13강 응용 계층 (2), 메인
+---
+== 개요 ==
+'''CH10 응용 계층 (2)'''는 L18 덱 `CH10_Application Layer (2).pdf`(27쪽)를 다룬다. 12/3(목) 수업에서 덱 전체를 나갔고, 이 수업이 학기 마지막 수업이었다. 교수는 p.27 을 넘기며 "this is the last slide of this course" 라고 했다.[* 12/3 녹음 63:23 "And finally, we are seeing the last slide of this course, where DNS is actually cached with DNS caching." 수업 끝에는 다음 학기에 생성형 AI 학부 수업을 연다는 안내도 했다(70:05).]
+
+덱은 두 절이다. 3절 e-mail(p.2–16)은 메일 한 통이 Alice 에서 Bob 까지 가는 길을 세 agent 로 나누고, 구간마다 어떤 protocol 이 도는지 본다. SMTP 가 글자(ASCII)만 나른다는 한계를 MIME 이 메우고, 마지막에 web mail 을 본다. 4절 DNS(p.17–27)는 이름을 IP address 로 바꾸는 일을 여러 server 에 나눠 맡기는 방법이다. 이름 공간(tree), server 계층, zone, 두 가지 resolution, caching 순서로 간다. 앞 덱 [[CH10 응용 계층 (1)]] 의 p.3 그림에 있던 SMTP(25)·POP3(110)·DNS(53)가 여기서 나온다.
+
+수업 끝 65:38 부터 '''기말고사 형식 공지'''가 있었다. 바로 아래 절에 먼저 옮겼다.
+
+페이지 번호는 PDF 쪽 번호이고 슬라이드에는 번호가 인쇄돼 있지 않다. 사용자 필기본 `…(2)_필기.pdf` 는 원본과 픽셀 단위로 같아서 손글씨가 없다.
+
+== ⚠️ 기말고사 형식 (12/3 공지, 65:38–69:34) ==
+{warn}
+* '''일시''': 다음 주 화요일 '''12/8'''. 장소·시간은 중간고사와 같다(12/1 공지). 시험 시간은 '''1시간 정도'''다.
+* '''문제 수''': "전체 문제의 숫자는 '''4개'''" 라고 했다.[* 65:59. 녹음은 한국어로 들린다. 큰 문제 4 개 안에 소문항이 여러 개 있는지는 말하지 않았다. 중간고사처럼 큰 문제 안에 OX·객관식이 묶여 나올 가능성이 있다.]
+* '''형식은 중간고사와 같다''': 객관식, True/False, 서술형(subjective, descriptive). 객관식에는 하나만 고르는 것, 여러 개 고르는 것, '''해당하는 것 모두 고르기'''가 섞인다. "모두 고르라고 하는 건 모두 고르세요. 모두 고르라고 하는 문제는 많이 없을 거예요."
+* '''과제에서 나온다''': "Please well understand your problem sets. '''I've picked some problems among all two problem sets''', so please don't miss those ones." 한국어로 다시 "'''Problem set 1, 2 에서 다 문제가 나와요.''' 한 번씩 풀어 보시면 좋겠습니다." → [[PS1 풀이 가이드]] · [[PS2 풀이 가이드]]
+* '''범위''': "Multiple choices and true or false problems '''cover all your final exam coverage'''." 객관식·OX 는 기말 범위 전체(CH05–CH10)에서 나온다.
+* '''공부 자료''': 강의 자료만 열심히 봐도 된다. 슬라이드가 이해가 안 될 때는 책(Forouzan)을 보라. 책에 틀린 곳이 가끔 있는데, 책을 따라 썼다가 틀렸다면 '''claim 하면 받아 준다'''. 이해를 돕는 데 chatbot 을 써도 괜찮다고 했다.
+* '''감독''': 교수는 없고 조교가 감독한다. 문제지만 읽고도 풀 수 있게 썼다(11/26 공지와 같음). 부정행위는 하지 말라고 당부했다.[* 69:46–70:02. 전사가 흐리지만 "다음 주엔 제가 없으니까 … 카메라 가져와서 … 그러지 맙시다 … 그러지 마십시오" 로 들린다.]
+{/warn}
+교수 표현으로는 "I just repeating the same information in Korean." 이다. 영어로 한 번, 한국어로 한 번 같은 내용을 말했다.[* 영어 부분은 66:13–66:52, 한국어 부분은 67:01–69:34 다. 자세한 시각은 [[시험 정보]] 표에 있다.] 시험 직전 순서는 이렇게 잡으면 된다. PS1·PS2 를 손으로 다시 풀고, 각 메인 문서의 🎯 상자와 "시험 직전 체크" 를 훑는다.
+
+== e-mail 은 세 agent 가 나눠 맡는다 (p.2–3) ==
+p.2 는 3절 표지다. e-mail 의 세 agent 와 그 protocol, 즉 SMTP(push), POP3·IMAP4(pull), MIME 을 본다고 예고한다.
+
+p.3 은 e-mail 을 사용자 사이의 메시지 교환으로 정의하고, '''one-way transaction''' 이라고 덧붙인다. 메일을 보내면 그걸로 한 거래가 끝난다. 답장은 해도 되고 안 해도 되며, 답장도 따로 하나의 one-way transaction 이다. HTTP 처럼 요청에 바로 응답이 오는 구조가 아니라서, 받는 사람이 그 순간 컴퓨터를 켜 두지 않아도 된다. 그래서 중간에 server 가 메일을 맡아 둔다.
+
+일을 나누는 agent 는 셋이다. → [[e-mail 세 agent]]
+{|
+! agent || 이름 || 하는 일 || protocol
+|-
+| '''UA''' || User agent || 메일을 쓰고 읽는다 || (사용자 프로그램)
+|-
+| '''MTA''' || Message transfer agent || 메일을 '''push''' 한다 || [[SMTP]]
+|-
+| '''MAA''' || Message access agent || 메일을 '''pull''' 한다 || [[POP3와 IMAP4|POP3 / IMAP4]]
+|}
+교수는 UA 는 "그냥 프로그램" 이고 MTA 와 MAA 가 중요하다고 했다. MTA 는 메시지를 전송할 때, MAA 는 메시지에 접근할 때 쓴다.
+
+{exam}'''세 agent 와 동작·protocol 을 짝지어 외운다''' (12/3 녹음 03:36–04:01). "얘네가 중요한데, 하나는 메세지를 전송할 때 쓰는 역할이고, 하나는 억세스할 때 쓰는 역할입니다. '''push 가 핵심 액션이고, pull 이 핵심 액션이고''', 각각의 프로토콜들이 있습니다. 사례들을 함께 연결해서 기억하시면 좋습니다." MTA = push = SMTP, MAA = pull = POP3·IMAP4.{/exam}
+
+{analogy}🎭 편지로 치면 UA 는 편지지와 펜, MTA 는 우체부, MAA 는 우리 집 우편함 열쇠다. 우체부는 편지를 들고 가서 '''밀어 넣는다'''(push). 우편함에서 편지를 꺼내는 건 받는 사람이 열쇠로 '''꺼내 오는''' 일이다(pull). 우체부가 집 안까지 들어와서 책상 위에 올려 주지는 않는다.{/analogy}
+
+{mini}
+# 세 agent 의 이름을 풀어 쓰고, 각각의 동작(write/read, push, pull)을 짝지으라.
+# "e-mail 은 요청 하나에 응답 하나가 짝을 이루는 two-way transaction 이다." O/X.
+# MAA 가 쓰는 protocol 두 개는?
+{/mini}
+{answer}
+# UA(User agent) = write/read, MTA(Message transfer agent) = push, MAA(Message access agent) = pull.
+# X. 슬라이드는 one-way transaction 이라고 한다. 답장은 선택이고, 답장도 별개의 one-way transaction 이다.
+# POP3 와 IMAP4.
+{/answer}
+
+== Alice 의 메일이 Bob 에게 가는 길 (p.4) ==
+[[img:L18-04.png|p.4 — UA → MTA client (push) → Alice 의 mail server (MTA server, Spool, MTA client) → Internet (push) → Bob 의 mail server (MTA server, Boxes, MAA server) → MAA client (pull) → UA. 번호 ①–⑨|large]]
+p.4 는 이 절에서 가장 중요한 그림이다. 등장인물은 Alice 와 Bob 이다.[* 교수는 Alice 와 Bob 이 여러 책에 나오는 흔한 이름이고 한국어로 치면 "철수와 영희" 라고 했다(04:32). 첫 글자가 A 와 B 라서 유명하다는 설명도 붙였다.] 위 그림의 번호를 따라가자.
+# Alice 가 UA 로 메일을 쓴다(Write).
+# Alice 쪽 '''MTA client''' 가 자기 mail server 의 MTA server 로 메일을 '''push''' 한다. 이 구간은 LAN 이나 WAN 이다.
+# MTA server 가 받은 메일을 '''spool''' 에 넣는다.
+# spool 에 쌓인 메일을 같은 server 안의 MTA client 가 꺼낸다.
+# 그 MTA client 가 Internet 너머 Bob 의 mail server 로 한 번 더 '''push''' 한다.
+# Bob 쪽 MTA server 가 받는다.
+# 받은 메일을 Bob 의 mailbox(Boxes)에 넣는다. 메일은 여기서 기다린다.
+# Bob 이 읽고 싶을 때 Bob 쪽 '''MAA client''' 가 MAA server 에서 메일을 '''pull''' 한다.
+# Bob 이 UA 로 읽는다(Read).
+
+spool 은 queue 다. 교수는 printer 를 다룰 때 보던 단어라고 했다.[* 06:49–07:19. "MTA server transfers this message to its own queue, which is often noted as a spool. This keyword is specifically seen when you are dealing with your printer." 인쇄 대기열을 print spool 이라고 부르는 것과 같은 말이다.]
+
+그림의 파란 글씨 두 개를 보자. ② 와 ⑤ 둘 다 "Push (by client)" 다. 보라 글씨 ⑧ 은 "Pull (by client)" 다. push 든 pull 이든 '''시작하는 쪽은 client''' 다. push 는 보내는 쪽 client 가, pull 은 받는 쪽 client 가 연결을 연다. 교수는 슬라이드에 굳이 "by client" 를 적어 둔 이유가 이것이라고 했다(08:32).
+
+{exam}'''MTA 는 두 군데에 나온다''' (12/3 녹음 08:03–08:29, 09:28–09:44). "여기서 강조할 거는 '''MTA 가 지금 두 군데 나오죠'''. 유저와 센더의 서버 사이에 메일을 전송할 때 MTA 가 관여를 합니다. 또한 센더의 서버랑 리시버의 서버 … 이 둘 사이에도 MTA 가 푸싱을 하는데 관여해요. '''이렇게 중요합니다. 이 두 곳에 관여한다는 것.'''" 이어서 이 그림이 e-mail 전체의 outline 이라며 "이것을 기억해 주시기 바랍니다" 라고 했다.{/exam}
+
+[[anim:email_push_pull|메일 봉투가 push 두 번, pull 한 번으로 움직인다. 아래 괄호 세 개(① ② MTA, ③ MAA)가 다 나온 뒤 p.4 그림의 번호와 맞춰 보자]]
+
+{mini}
+# p.4 에서 push 는 몇 번, pull 은 몇 번 일어나는가? 각각 어느 구간인가?
+# 메일이 Bob 의 mailbox 에 도착했다. Bob 의 컴퓨터가 꺼져 있으면 메일은 어떻게 되는가?
+# "pull 은 server 가 받는 사람에게 메일을 밀어 주는 것이다." 틀린 곳을 고치라.
+{/mini}
+{answer}
+# push 2 번(② Alice → 자기 mail server, ⑤ mail server → mail server), pull 1 번(⑧ Bob 의 mail server → Bob).
+# mailbox 에서 기다린다. Bob 이 나중에 MAA client 로 pull 할 때 가져간다. 그래서 마지막 구간은 push 가 아니라 pull 이다.
+# pull 은 받는 쪽 client(Bob 의 MAA client)가 시작해서 server 에서 꺼내 오는 것이다. server 가 밀어 주는 쪽이 아니다.
+{/answer}
+
+== UA: 봉투와 편지, 그리고 주소 (p.5–6) ==
+[[img:L18-05.png|p.5 — 왼쪽 Postal mail(봉투 + 편지), 오른쪽 Electronic mail: 위 Envelope(Mail From, RCPT To), 아래 Message = Header(From, To, Date, Subject) + Body|medium]]
+p.5 는 UA 가 메일을 어떤 모양으로 만드는지 보여 준다. UA 는 보내고 받는 일을 쉽게 해 주는 프로그램이다. 메일 한 통은 '''envelope + message''' 이고, message 는 다시 '''header + body''' 다.
+
+위 그림의 왼쪽 우편과 오른쪽 전자 메일을 나란히 보자.
+* 우편 봉투에는 보내는 사람과 받는 사람 주소가 있다. 전자 메일의 envelope 에는 `Mail From:` 과 `RCPT To:` 가 있다.
+* 편지지 맨 위의 이름·날짜·제목이 전자 메일의 header(From, To, Date, Subject)다.
+* 편지 내용(Dear Mr. Mosharraf …)이 body 다.
+envelope 의 빨간 두 줄은 p.10 SMTP 세션의 `MAIL FROM`, `RCPT TO` 명령과 이름이 같다. 배달하는 쪽(MTA)은 envelope 만 보고, header 와 body 는 사람이 읽는 내용이다.[* 그림 속 이름은 교재 저자 Behrouz Forouzan 과 공저자 Firouz Mosharraf 다. 교수도 실제 우편 봉투에 빗대어 설명했다(10:44–11:27).]
+
+[[img:L18-06.png|p.6 — Local part (Mailbox address of the recipient) @ Domain name (The domain name of the mail server)|medium]]
+p.6 은 e-mail 주소다. `local part @ domain name` 으로 읽는다.
+* '''local part''': 받는 사람의 mailbox 주소
+* '''domain name''': 그 mailbox 가 있는 mail server 의 이름
+교수는 @ 를 "at" 으로 읽고, domain name 은 뒤의 DNS 에서 자세히 하니 지금은 걱정하지 말라고 했다(12:29). `bob@example.com` 이라면 example.com 이라는 mail server 의 bob 이라는 mailbox 다.
+
+{mini}
+# 메일 한 통을 이루는 세 부분을 쓰라.
+# `alice@example.org` 의 local part 와 domain name 은 각각 무엇을 가리키는가?
+{/mini}
+{answer}
+# envelope, header, body. (message = header + body)
+# local part `alice` = 받는 사람의 mailbox, domain name `example.org` = 그 mailbox 가 있는 mail server 의 이름.
+{/answer}
+
+== 밀어 보내는 protocol: SMTP (p.7–10) ==
+[[img:L18-07.png|p.7 — Alice(Client) ↔ Mail server(Server · Client) ↔ Internet ↔ Mail server(Server · Server) ↔ Bob(Client). 아래 ① MTA SMTP protocol, ② MTA SMTP protocol, ③ MAA POP or IMAP protocol|large]]
+'''[[SMTP]]'''(Simple Mail Transfer Protocol)는 MTA 가 쓰는 protocol 이다. 교수는 이번에도 이름부터 읽으라고 했다. 메일을 전송(transfer)하는 protocol 이고, 이름대로 simple 하다.[* 13:42–14:30. 무엇을 처음 배울 때 "각 이름에 대해 기억해 주시기 바랍니다 … 각 이름을 먼저 이해해 보세요. 그럼 그것에 대한 모든 것을 알 수 있을 것입니다." 이 녹음은 한국어로 전사돼서 영어로 한 말이 번역되어 남았다. "간단한 여성 전환 프로젝트" 같은 줄은 Simple Mail Transfer Protocol 이 엉뚱하게 번역된 것이다.]
+
+위 그림 아래 구간 표시를 보자. SMTP 는 '''두 번''' 쓰인다(Used twice).
+* ① 보내는 사람 → 보내는 사람의 mail server
+* ② mail server → mail server
+③ 마지막 구간은 SMTP 가 아니다. Bob 이 POP3 나 IMAP4 로 '''pull''' 한다. 그림의 칸 이름도 확인하자. Alice 쪽 mail server 안에는 Server 와 Client 가 같이 있다. 받을 때는 server 로, 다음 server 로 보낼 때는 client 로 일한다. Bob 쪽 server 의 오른쪽 주황 칸은 MAA 의 server 다.
+
+{exam}'''SMTP 는 두 번, 그다음은 pull''' (12/3 녹음 14:43–16:51). "메일 트랜스퍼링의 전체 파이프라인은 두 번 사용됩니다 … '''이것이 중요한 것입니다'''" 그리고 "destination, pull, mail with message access protocol. push and pull. '''These are two key distinctions'''." 그림을 가리키며 "PUSH 는 여기, PUSH 는 여기, PULL 은 여기입니다. '''MTA 와 MAA 사이의 중요한 분류입니다. 이 분류를 기억해 주시기 바랍니다.'''"{/exam}
+
+=== 명령과 응답, 세 단계 (p.8–9) ===
+[[img:L18-09.png|p.9 — commands(client → server: HELO, MAIL FROM, RCPT TO, DATA, QUIT), responses(server → client: 250 OK, 354 Start mail input), 아래 Three phases over TCP port 25: Connection establishment → Message transfer → Connection termination|medium]]
+SMTP 의 메시지는 두 종류뿐이다. 교수는 "아주 간단하고 자연스럽다" 고 했다(18:03).
+* '''command''': client → server. keyword 하나에 필요하면 argument 를 붙인다. 예: `HELO`, `MAIL FROM`, `RCPT TO`, `DATA`, `QUIT`
+* '''response''': server → client. '''세 자리 code''' 와 text 다. 예: `250 OK`, `354 Start mail input`
+HTTP 의 status code 처럼 code 가 요청이 처리됐는지 알려 준다. 250 은 OK 이고 다른 code 는 실패를 뜻할 수 있다. → [[status code]]
+
+이 command 와 response 는 '''TCP port 25''' 위에서 세 단계로 오간다. 교수는 TCP 를 쓰면 먼저 무엇을 해야 하느냐고 묻고, 연결부터 맺는다고 답했다. TCP 는 connection-oriented 이기 때문이다.[* 20:09–20:41. 그다음 단계는 "메인 바디, 트랜스퍼링 메시지", 마지막은 끝내기다. 교수는 "21 은 FTP" 처럼 유명한 서비스는 정해진 port 를 쓴다고 [[ephemeral port와 well-known port|well-known port]] 를 다시 짚었다(19:51).]
+# Connection establishment
+# Message transfer (`MAIL FROM`, `RCPT TO`, `DATA`)
+# Connection termination (`QUIT`)
+
+=== 세션 하나 따라가기 (p.10) ===
+[[img:L18-10.png|p.10 — S 220 mail.example.com ready / C HELO alice.example.org / S 250 OK / C MAIL FROM:<alice@example.org> / S 250 OK / C RCPT TO:<bob@example.com> / S 250 OK / C DATA / S 354 Start mail input / C …message lines… then a line with only "." / S 250 OK / C QUIT / S 221 closing|medium]]
+p.10 이 실제 세션이다. 왼쪽 칸이 S 면 server, C 면 client 가 보낸 줄이다.
+<pre class="txt">
+[Connection]
+S: 220 mail.example.com ready          ← TCP 연결 직후 server 가 먼저 "준비됐다"
+C: HELO alice.example.org              ← client 가 인사하고 자기 이름을 댄다
+S: 250 OK
+[Transfer]
+C: MAIL FROM:<alice@example.org>       ← 보내는 사람 주소
+S: 250 OK                              ← 보내는 사람 확인
+C: RCPT TO:<bob@example.com>           ← 받는 사람 주소
+S: 250 OK                              ← 받는 사람 확인
+C: DATA                                ← 이제 본문을 보내겠다
+S: 354 Start mail input                ← 본문을 보내라
+C: …message lines…                     ← header + body
+C: .                                   ← "." 한 줄 = 본문 끝
+S: 250 OK
+[Termination]
+C: QUIT
+S: 221 closing
+</pre>
+HELO 는 hello 에서 왔다. 누군가에게 처음 인사하는 것과 같다고 교수가 설명했다.[* 22:10–22:27. 교수는 철자가 hello 가 아니라 HELO 인 것을 짚으며 왜 그런지는 모르겠다고 했다. SMTP 의 초기 명령어는 HELO·MAIL·RCPT·DATA·QUIT 처럼 모두 네 글자로 맞춰져 있다(RFC 821). 슬라이드 밖 보충이다.]
+
+교수가 이 슬라이드에서 오래 이야기한 것은 '''한 번에 보내지 않는다'''는 점이다. 메일은 한 덩어리로 가는 것처럼 보이지만, 실제로는 보내는 사람 주소부터 확인을 받고, 받는 사람 주소를 확인받고, 그다음에 본문을 보낸다. 앞 단계에서 250 OK 가 안 오면 뒤는 보낼 필요가 없다.
+* 내 주소가 invalid 하면 server 가 "이런 메일 주소가 없습니다" 하고 거절한다.
+* 받는 사람 주소가 없는 주소면 `RCPT TO` 에서 OK 가 안 나온다.
+가끔 이상한 주소로 메일을 보냈다가 "받는 사람이 없다" 는 이상한 code 가 섞인 메일이 돌아오는 경험이 바로 이것이다.[* 24:06–25:46. "And please remember that transferring is not performed in chunks. Instead, it is one by one starting from the address of the sender." 이어서 한국어로 "메일 보내다가 갑자기 … 어? 이거 리시버가 못 받는데요? 아니면 리시버가 없는데요? 할 때 이상한 메일이 오잖아요? 그게 이겁니다. 여기서 OK 가 안 난 거예요." 이런 반송 메일을 흔히 bounce 메일이라고 부른다.] 교수는 이렇게 한 단계씩 확인하는 것이 효율적이라고 했다. 실패할 메일에 쓸데없는 전송을 하지 않기 때문이다(25:51).
+
+[[anim:smtp_session|p.10 의 13 줄이 한 줄씩 오간다. 왼쪽 단계 괄호 세 개를 확인한 뒤, 마지막 장면에서 빨간 상자로 표시한 RCPT TO 구간을 보자]]
+
+{mini}
+# `DATA` 명령 직후 server 가 보내는 code 와 그 뜻은?
+# 본문이 끝났다는 것을 client 는 어떻게 알리는가?
+# 받는 사람 주소가 없는 주소라면 p.10 의 어느 줄에서 세션이 달라지는가?
+# SMTP 의 세 단계를 순서대로 쓰고, 각 단계의 명령을 하나씩 쓰라.
+{/mini}
+{answer}
+# 354 Start mail input. 본문을 보내도 된다는 뜻이다.
+# "." 하나만 있는 줄을 보낸다.
+# `RCPT TO:<…>` 다음 줄. 250 OK 가 오지 않고 오류 code 가 온다. 그러면 DATA 로 넘어가지 않는다.
+# Connection establishment(HELO) → Message transfer(MAIL FROM, RCPT TO, DATA) → Connection termination(QUIT). 모두 TCP port 25 위에서.
+{/answer}
+
+== 꺼내 오는 protocol: POP3 와 IMAP4 (p.11) ==
+[[img:L18-11.png|p.11 — POP3(Post Office Protocol, ver. 3) vs IMAP4(Internet Message Access Protocol, ver. 4): Type Pull/Pull, TCP port 110/143, Features Simple·limited/More, After retrieval Delete mode or keep mode/Mail stays on the server, Check header first ✗/✓, Search·partial download ✗/✓, Mailbox folders on server ✗/✓|medium]]
+마지막 구간 ③ 에서 Bob 이 쓰는 MAA protocol 은 둘이다. 위 표를 위에서부터 읽자. → [[POP3와 IMAP4]]
+{|
+! || '''POP3''' || '''IMAP4'''
+|-
+| 이름 || Post Office Protocol, ver. 3 || Internet Message Access Protocol, ver. 4
+|-
+| 종류 || pull || pull
+|-
+| TCP port || '''110''' || '''143'''
+|-
+| 기능 || 단순하고 적다. 목록을 보고 하나씩 가져온다 || 기능이 많다
+|-
+| 가져간 뒤 || delete mode 또는 keep mode || '''메일이 server 에 남는다'''
+|-
+| header 먼저 보기 || ✗ || ✓
+|-
+| 검색·부분 다운로드 || ✗ || ✓
+|-
+| server 에 mailbox folder || ✗ || ✓
+|}
+POP3 는 이름대로 우체국(post office)이다. 우체국에서 편지를 찾아오듯 내 컴퓨터로 가져온다. IMAP4 는 메일을 server 에 둔 채로 접근(access)한다. 그래서 header 만 먼저 보고 열지 말지 정하거나, server 에서 검색하거나, server 에 folder 를 만들 수 있다. 교수는 우리가 매일 쓰는 e-mail 서비스가 IMAP4 를 쓴다고 했다(03:28).
+
+{exam}'''POP3 와 IMAP4 의 차이는 메일이 server 에 남느냐다''' (12/3 녹음 28:45–29:30). "POP3 never provides these services because in POP3 they delete messages, while IMAP4 preserves mails on the server … '''the key point is server, not the mailbox.''' IMAP4 preserves mails on the server. It is two key differences." 그리고 POP3 는 간단하고, 어려운 서비스를 주지 않는다고 기억하라고 했다.{/exam}
+
+{warn}헷갈리기 쉬운 곳: 교수는 "POP3 는 지운다" 고 단순하게 말했지만 슬라이드 표에는 POP3 에도 '''keep mode''' 가 있다. keep mode 는 가져간 뒤 server 에 사본을 남기는 것뿐이고, server 에서 folder 를 관리하거나 검색하는 기능은 여전히 없다. "POP3 는 server 에 절대 남길 수 없다" 는 문장이 OX 로 나오면 X 다. "메일을 server 에 두고 관리하는 것은 IMAP4" 는 O 다.{/warn}
+
+{mini}
+# POP3 와 IMAP4 의 TCP port 를 쓰라.
+# 폰과 노트북에서 같은 메일함을 똑같이 보고 싶다. 어느 protocol 이 맞고, 그 이유는?
+# 다음 중 IMAP4 에만 있는 기능을 모두 고르라. (a) pull (b) header 먼저 보기 (c) 검색 (d) server 의 folder (e) TCP 사용
+{/mini}
+{answer}
+# POP3 110, IMAP4 143.
+# IMAP4. 메일이 server 에 남아 있고 folder 도 server 에 있으니 어느 기기에서 접근해도 같은 상태가 보인다.
+# (b), (c), (d). pull 과 TCP 는 둘 다 쓴다.
+{/answer}
+
+== 글자만 나르는 SMTP 와 MIME (p.12–15) ==
+p.12 는 문제부터 말한다. '''SMTP 는 7-bit NVT ASCII 만 나를 수 있다.''' 즉 영어 글자 같은 text 만 된다. 그림, 동영상, 한글, 프랑스어 é 같은 것은 그대로 못 보낸다.
+
+'''[[MIME]]'''(Multipurpose Internet Mail Extensions)이 이것을 해결한다. 생각은 단순하다.
+* 보내는 쪽: non-ASCII data 를 NVT ASCII 로 '''encode''' 한다.
+* 받는 쪽: 원래 data 로 '''decode''' 한다.
+* 그러려면 정보가 필요하니 header 를 더한다: MIME version, content type, transfer encoding 등.
+교수는 "please note multipurpose" 라며, text 가 아닌 여러 종류의 data 를 보내려고 만든 것이라서 multipurpose 라고 했다.[* 30:33–31:25. "MIME … multipurpose internet mail extension. Please note multipurpose, which is for transferring various types of data other than text. And the idea is very simple. Just encode other types of data into ASCII code." header 에 대해서는 "I think they are less important" 라고 넘어갔다(31:35).]
+
+{exam}'''SMTP 의 문제는 ASCII(text)만 된다는 것이다 → 그래서 MIME''' (12/3 녹음 29:56–30:28). "SMTP 는 메일을 옮기기 위해 사용되지만, '''SMTP 의 중요한 문제는 아스키코드에서만 사용됩니다.''' 즉, 텍스트 메시지입니다. … 이미지, 비디오 등 다른 데이터에 대한 전송을 제공하지 못합니다." 앞 덱의 HTTP stateless → cookie 처럼, 한계 → 해결책 순서로 쓰면 된다.{/exam}
+
+[[img:L18-13.png|p.13 — Alice 의 UA → MIME → 7-bit NVT ASCII → E-mail System → 7-bit NVT ASCII → MIME → Bob 의 UA. 아래 표 Base64: Every 6 bits → one ASCII char (sent as 8 bits) / Quoted-printable: ASCII 는 그대로, non-ASCII byte → "=" + two hex digits (café → caf=C3=A9), é: 0xC3 0xA9 (UTF-8)|medium]]
+p.13 그림에서 MIME 의 자리를 보자. MIME 은 UA 와 e-mail system 사이에 있다. Alice 쪽 MIME 이 non-ASCII code 를 7-bit NVT ASCII 로 바꿔 e-mail system 에 넘긴다. 가운데 e-mail system(SMTP)은 ASCII 만 보게 된다. Bob 쪽 MIME 이 원래대로 되돌린다. 바꾸는 방법은 아래 표의 두 가지다. → [[Base64와 quoted-printable]]
+
+=== Base64: 6 bit 마다 문자 하나 (p.14) ===
+[[img:L18-14.png|p.14 — Non-ASCII data 11001100 10000001 00111001 → Combine and split → Four 6-bit chunks 110011 001000 000100 111001 (51, 8, 4, 57) → Base64 converter → z I E 5|medium]]
+Base64 는 data 를 6 bit 씩 자르고, 조각 하나를 ASCII 문자 하나로 바꾼다. 위 그림의 숫자를 그대로 따라가자.
+<pre class="txt">
+3 bytes          11001100 10000001 00111001          (24 bit)
+6 bit 씩 자르기   110011 | 001000 | 000100 | 111001
+값               51       8        4        57
+Base64 문자       z        I        E        5      (0–25 A–Z, 26–51 a–z, 52–61 0–9, 62 +, 63 /)
+보내는 bit        01111010 01001001 01000101 00110101  (문자마다 8 bit)
+크기              24 bit → 32 bit, (32 − 24) / 24 = 33% overhead
+</pre>
+6 bit 로는 $2^6 = 64$ 가지 값이 나오고, 그래서 이름이 Base64 다. 문자는 64 개만 골라 쓰니 모두 안전한 ASCII 다. 문제는 크기다. 6 bit 를 담으려고 8 bit 문자를 보내니 6 bit 마다 2 bit 가 덧붙는다. 3 bytes 가 4 문자가 되어 33% 무거워진다. 교수는 이것을 Base64 의 "key drawback" 이라고 했다.
+
+{exam}'''Base64 는 6 bit 마다 2 bit 를 더 보낸다 → 33% overhead''' (12/3 녹음 37:14–38:04). "왜냐하면 모든 6 비트에 '''추가적인 2 비트를 추가해야''' 합니다 … 이것은 key drawback 입니다. 하지만 사람들은 항상 이 기술을 사용합니다." 한국어로도 "bit 로 나타내진 걸 그냥 6 bit 씩 묶어서 … 어떤 데이터든 이렇게 하면 다 ASCII 로 나타낼 수 있겠죠" 라고 설명했다(35:49).{/exam}
+
+[[anim:base64_encode|p.14 의 3 bytes 가 6 bit 네 조각, 값 51·8·4·57, 문자 z I E 5 로 바뀐다. 마지막 장면의 32 bit 를 보고 33% 를 직접 계산해 보자]]
+
+=== Quoted-printable: 사람이 읽을 수 있게 (p.15) ===
+[[img:L18-15.png|p.15 — Mixed ASCII and non-ASCII data: & L 9D(non-ASCII) 9 K → Quoted-printable → ASCII data: & L = 9 D 9 K|medium]]
+Base64 로 바꾼 글은 사람이 못 읽는다. 다 bit 를 다시 묶은 것이라 decode 하기 전에는 뜻이 안 보인다. '''Quoted-printable''' 은 data 가 '''거의 ASCII''' 일 때 쓴다.
+* ASCII 문자는 그대로 보낸다.
+* non-ASCII byte 하나만 '''`=` + 16진수 두 자리''' 세 문자로 바꾼다.
+위 그림에서 `& L 9 K` 는 ASCII 라서 그대로 내려간다. 가운데 노란 칸 `1001 1101`(0x9D)만 ASCII 가 아니다. 그래서 `=`, `9`, `D` 세 문자가 된다. p.13 의 예 `café` 는 é 가 UTF-8 로 `0xC3 0xA9` 두 byte 라서 `caf=C3=A9` 가 된다.
+
+교수는 이 예로 이름의 뜻을 설명했다. `caf=C3=A9` 는 이상하게 생겼어도 "카페인가?" 하고 대충 읽을 수 있다. Base64 결과는 그게 안 된다. 그래서 printable 이다.[* 34:16–37:05. 한국어 설명 "이렇게 하면 비록 얘는 이상하게 생겼지만 … 어? 그래도 뭔가 카페에 그런 … 해서 읽을 수가 있죠. 그게 Quoted Printable 을 쓰는 이유입니다. 읽기 위해서." 슬라이드 표에도 "easy-to-read by human" 이라고 적혀 있다.] 대신 non-ASCII 가 많으면 byte 하나가 세 문자(24 bit)가 되니 Base64 보다 훨씬 커진다. 그래서 "mostly ASCII" 일 때만 쓴다.
+
+{mini}
+# 6 bytes 짜리 그림 data 를 Base64 로 바꾸면 몇 문자인가? 보내는 bit 수는?
+# Base64 의 overhead 가 33% 인 이유를 bit 로 설명하라.
+# `naïve` 를 quoted-printable 로 바꾸라. (ï 는 UTF-8 로 0xC3 0xAF)
+# 사진 파일을 메일에 붙일 때 Base64 와 quoted-printable 중 무엇이 맞는가? 이유는?
+{/mini}
+{answer}
+# 6 bytes = 48 bit → 6 bit 조각 8 개 → 8 문자. 문자마다 8 bit 라서 64 bit 를 보낸다.
+# 원래 data 6 bit 를 문자 하나(8 bit)로 보낸다. 6 bit 마다 2 bit 가 더 붙으니 2/6 = 1/3 ≈ 33% 늘어난다. 3 bytes(24 bit) → 4 문자(32 bit).
+# `na=C3=AFve`. ASCII 인 n, a, v, e 는 그대로, non-ASCII byte 두 개만 `=` + 16진수 두 자리로 바뀐다.
+# Base64. 사진은 거의 모든 byte 가 non-ASCII 라서, quoted-printable 로 바꾸면 byte 하나가 세 문자가 되어 크기가 3 배 가까이 된다. Base64 는 4/3 배로 끝난다.
+{/answer}
+
+== browser 로 쓰는 메일: web-based mail (p.16) ==
+[[img:L18-16.png|p.16 — Case 1: Only receiver uses HTTP (Alice 는 SMTP client → SMTP server ① ②, server 끼리 SMTP ③, Bob 은 HTTP client ↔ HTTP server ④). Case 2: Both sender and receiver use HTTP (양쪽 다 HTTP transactions, server 끼리만 SMTP ②)|medium]]
+우리가 실제로 쓰는 Gmail, Naver Mail 은 메일 프로그램이 아니라 browser 로 연다. 이것이 '''[[web-based mail]]''' 이다. browser 가 mail server 와 '''HTTP''' 로 이야기한다. 위 그림에 두 경우가 있다.
+* '''Case 1''' (위): 받는 사람만 HTTP 를 쓴다. Alice 는 원래대로 SMTP client 로 보내고, server 끼리도 SMTP 다(③). Bob 쪽 마지막 구간이 POP3·IMAP4 대신 '''HTTP''' 다(초록 굵은 선).
+* '''Case 2''' (아래): 보내는 사람과 받는 사람 둘 다 HTTP 를 쓴다. Alice 쪽 첫 구간도 HTTP 가 된다. '''SMTP 는 server 끼리만''' 남는다(②).
+교수는 원래 MAA 자리였던 곳에 HTTP 가 들어간 것을 기억하라고 했다.[* 39:43–40:04. "originally this was MAA … but in this case we see HTTP in Bob, because here Bob uses some web-based mail services such as Gmail. It actually uses HTTP for message transaction. Just remember this one." 전사에서 MAA 뒤에 "such as SNTP" 라고 나오는데, 맥락상 POP3·IMAP4 를 가리킨다.]
+
+{exam}'''web mail 은 HTTP 를 쓴다, 두 경우''' (12/3 녹음 38:47–39:16). "사실은 우리는 웹용 메일 서비스를 사용합니다. 예를 들어 '''Gmail, Naver Mail''' 등 … 웹에 있는 메일 서비스의 중요한 차이점은 '''HTTP''' … 두 가지 중요한 사례가 있습니다." Case 1 은 받는 쪽만 HTTP, Case 2 는 양쪽 다 HTTP 이고 SMTP 는 server 사이에만.{/exam}
+
+{mini}
+# Alice 와 Bob 이 둘 다 Gmail 을 browser 로 쓴다. 메일 한 통이 가는 동안 SMTP 는 어느 구간에서 쓰이는가?
+# Case 1 에서 POP3·IMAP4 를 대신하는 protocol 은?
+{/mini}
+{answer}
+# Alice 의 mail server 와 Bob 의 mail server 사이 한 구간뿐이다. 양 끝(사용자 ↔ server)은 HTTP 다. (Case 2)
+# HTTP. Bob 의 browser(HTTP client)가 Bob 의 mail server 안 HTTP server 에서 메일을 가져온다.
+{/answer}
+
+== DNS: 이름을 IP address 로 (p.17–18) ==
+p.17 은 4절 표지다. DNS 가 이름을 IP address 로 어떻게 바꾸는지 name space, server 와 zone, resolution, caching 순서로 본다고 예고한다.
+
+[[img:L18-18.png|p.18 — ① User 가 Host name 입력 → File transfer client → ② DNS client → ③ Query → DNS server → ④ Response → ⑤ IP address → ⑥ Network layer 로 IP address|medium]]
+'''[[DNS]]'''(Domain Name System)는 이름을 IP address 로 바꿔 준다. 우리는 이름만 알지만, IP packet 에는 IP address 를 넣어야 한다. p.18 그림이 그 순서다. 교수가 한국어로 다시 풀어 준 대로 읽어 보자.
+# 사용자가 file transfer client 에 상대의 host name 을 넣는다. IP 는 모른다.
+# file transfer client 가 같은 host 안의 '''DNS client''' 에게 "이 host 의 IP 좀 달라" 고 한다.
+# DNS client 가 DNS server 에 query 를 보낸다.
+# DNS server 가 IP address 를 response 로 답한다.
+# DNS client 가 그 IP 를 file transfer client 에 넘긴다.
+# 그제야 file transfer client 가 IP address 를 network layer 에 넘기고 packet 을 보낼 수 있다.
+교수는 "이거 덕분에 우리가 IP 를 외우고 다닐 필요가 없죠" 라고 했다(45:24). DNS 는 대부분 UDP 의 port 53 위에서 돈다([[CH10 응용 계층 (1)]] p.3). → [[UDP]]
+
+p.18 둘째 줄이 DNS 의 구조를 정한다. '''이름 ↔ 주소 mapping 은 DNS server 여러 대에 나뉘어 있고''', host 는 '''가장 가까운''' server 에 묻는다. 전 세계 이름을 server 한 대에 모으지 않는 이유를 교수는 single point of failure 로 설명했다. 한 대에 다 모으면 그 한 대가 죽을 때 DNS 전체가 멈춘다.
+
+{exam}'''DNS 의 mapping 은 한 node 에 모이지 않고 분산된다''' (12/3 녹음 41:07–42:11). "중요한 점은 맵핑이나 연결을 해결하기 위한 이름이 여러 곳에서 공개가 됩니다 … it is '''not concentrated on one node''', instead it is distributed … It is for avoiding some '''single point of failure''', where if one node fails, every DNS service would shut down." 그래서 host 는 가까운 server 부터 묻는다.{/exam}
+
+{analogy}🎭 DNS 는 전화번호 안내다. 우리는 "DGIST 행정팀" 이라는 이름만 안다. 전국 번호를 한 사람이 다 외우면 그 사람이 아플 때 아무도 전화를 못 건다. 그래서 동네마다 안내원이 있고, 모르면 위쪽 안내원에게 물어본다. 한 번 알려 준 번호는 수첩에 적어 둔다(caching).{/analogy}
+
+{mini}
+# p.18 에서 DNS client 와 DNS server 는 각각 어디에 있는가?
+# DNS 의 mapping 을 server 한 대에 모으지 않는 이유는?
+{/mini}
+{answer}
+# DNS client 는 사용자 host 안(file transfer client 옆, application layer)에 있고, DNS server 는 network 너머 따로 있다.
+# 한 대가 고장 나면 DNS 전체가 멈춘다(single point of failure). 부담도 한 곳에 몰린다. 그래서 여러 server 에 나누고 가까운 server 에 묻는다.
+{/answer}
+
+== 이름은 tree 로 짓는다 (p.19–20) ==
+[[img:L18-19.png|p.19 — 왼쪽 Root 아래 Top-level nodes(빨강)와 그 아래 tree. 오른쪽 aComputer → bDept → topUniversity → edu → Root 로 올라가며 Label 과 Domain name(aComputer.bDept.topUniversity.edu.)|large]]
+p.19 는 '''[[domain name space]]''' 다. 이름 공간은 '''계층(hierarchical)''' 이고 모양은 tree 다.
+* node 마다 '''label''' 이 있다. 길이는 63 문자 이하다. root 의 label 은 비어 있다.
+* 한 node 의 자식들은 label 이 서로 달라야 한다. 그래서 전체 이름이 겹치지 않는다(unique).
+위 그림 오른쪽을 아래에서 위로 읽자. aComputer 라는 node 에서 출발해 root 까지 올라가며 label 을 점으로 이으면 `aComputer.bDept.topUniversity.edu.` 가 된다. 한 칸 위 node 의 이름은 `bDept.topUniversity.edu.` 다. 교수는 같은 방식으로 `www.dgist.ac.kr` 을 칠판처럼 짚었다(47:12).
+
+[[img:L18-20.png|p.20 — www . dgist . ac . kr . (root) 다섯 칸, 아래 화살표 "read from the node up to the root"|medium]]
+p.20 이 정의를 정리한다.
+* '''domain name''': 한 node 에서 root 까지 올라가며 label 을 점으로 이은 것. `www.dgist.ac.kr.` 처럼 끝의 점이 빈 root label 이다.
+* '''[[FQDN과 PQDN|FQDN]]''' (Fully Qualified Domain Name): root 까지 다 적은 전체 이름. 예: `www.dgist.ac.kr.`
+* '''PQDN''' (Partially Qualified DN): 일부만 적은 이름. 같은 site 안에서 쓴다. 예: `www`
+* '''domain''': name space 의 subtree. 맨 위 node 의 이름으로 부른다. 예: `ac.kr`
+위 그림의 다섯 칸을 왼쪽에서 오른쪽으로 읽으면 node 에서 root 로 올라가는 방향이다. 맨 오른쪽 `(root)` 칸이 비어 있어서 실제로는 끝에 점 하나만 남는다.[* 평소 주소창에 `www.dgist.ac.kr` 을 칠 때는 끝 점을 생략하고, 프로그램이 알아서 root 까지 붙인다. 엄밀히 끝 점까지 쓴 것이 FQDN 이다(슬라이드 밖 보충).]
+
+교수는 domain 을 아주 단순하게 정했다. "If you choose a sub-tree then that is a domain, simple." 아무 node 를 골라 그 아래를 다 묶으면 domain 이다.[* 51:25–51:51. `ac.kr` domain 에는 `dgist.ac.kr`, `www.dgist.ac.kr` 등 ac.kr 로 끝나는 이름이 다 들어간다.]
+
+{mini}
+# `mail.dgist.ac.kr.` 에서 label 은 몇 개이고, 가장 위(root 쪽) label 은?
+# "PQDN 은 끝에 점이 붙은 이름이다." O/X.
+# `dgist.ac.kr` 은 domain 인가? 근거를 한 문장으로.
+{/mini}
+{answer}
+# 4 개(mail, dgist, ac, kr) + 빈 root label. 점 바로 앞의 kr 이 top-level 이고, 그 위는 빈 label 의 root 다.
+# X. 끝 점(root 까지)이 있는 것은 FQDN 이다. PQDN 은 `www` 처럼 일부만 적은 이름이다.
+# 그렇다. name space 에서 dgist node 아래 subtree 를 가리키므로 domain 이다.
+{/answer}
+
+== server 도 tree 를 따라 나눈다 (p.21) ==
+[[img:L18-21.png|p.21 — Root server 아래 edu server · com server · us server, 그 아래 fhda.edu · bk.edu · mcgraw.com · irwin.com|medium]]
+name space 가 tree 이니 server 도 tree 를 따라 나눈다. mapping 을 여러 server 에 퍼뜨리면 효율(efficiency)과 신뢰성(reliability)이 좋아진다. 위 그림에서
+* 맨 위 '''root server'''
+* 그 아래 '''top-level domain''' server(edu, com, us …)
+* 그 아래 server 들(fhda.edu, bk.edu, mcgraw.com …)
+순으로 내려간다. top-level domain 은 두 갈래다. '''generic'''(com, edu, org …)과 '''country'''(kr, us, fr …)다. `dgist.ac.kr` 은 country domain kr 아래에 있다.
+
+{mini}
+# `.org` 와 `.kr` 은 각각 어느 종류의 top-level domain 인가?
+# p.21 그림에서 fhda.edu 를 찾으려면 위에서부터 어느 server 를 거치는가?
+{/mini}
+{answer}
+# `.org` 는 generic, `.kr` 은 country.
+# root server → edu server → fhda.edu server.
+{/answer}
+
+== domain 과 zone 은 다르다 (p.22–23) ==
+[[img:L18-22.png|p.22 — com 아래 mhhe. 노란 타원(com 만) = Zone, 점선 전체 = Domain, 주황 삼각형(mhhe 아래) = Zone and domain. 오른쪽: com server 가 mhhe.com 을 다른 server 에 위임 → zone 은 domain 의 윗부분만 / mhhe.com server 는 위임 안 함 → zone = domain|large]]
+domain 은 이름들의 subtree 일 뿐이다. 그런데 server 마다 실제로 맡는 범위는 따로 있다. 그것이 '''zone''' 이다. → [[zone과 domain]]
+* '''domain''': 이름의 subtree. 예: mhhe.com 으로 끝나는 모든 이름
+* '''zone''': server 한 대가 '''실제로 정보를 가지고 있는''' 이름들. 그 server 의 '''zone file''' 에 저장된다.
+* subdomain 을 다른 server 에 '''위임(delegate)''' 하면, 그 부분은 pointer 만 남긴다. zone = domain − 위임한 부분.
+* 위임하지 않으면 zone = domain.
+
+위 그림으로 확인하자. com server 의 domain 은 점선 전체다. 그런데 com server 는 mhhe.com 을 다른 server 에 맡겼다. 그래서 com server 의 zone 은 노란 타원, 즉 com 꼭대기 부분뿐이다. mhhe.com server 는 아무것도 위임하지 않았다. 그래서 주황 삼각형이 zone 이자 domain 이다.
+
+p.22 셋째 줄은 극단적인 경우다. root server 의 domain 은 tree 전체다. 하지만 아래를 전부 top-level server 들에 위임했으니, root 의 zone 에는 top-level server 로 가는 pointer 만 있다.
+
+교수는 zone 을 "effective domain" 이라고 부르고, 한국어로 이렇게 풀었다. zone 은 "내가 실제로 담당하는 도메인, 즉 위임하지 않는" 부분이다. 내 아래에 남에게 맡긴 구역이 있으면 그건 "내 구역이 아니다".[* 51:59–56:32. "zone 은 실제 유효한 도메인 정도로 생각하시면 됩니다 … 자기가 직접 담당하고 있는 곳이 존입니다. 영향력 행사하는 곳이 … 내 구역이 아니라는 겁니다. 그게 존이에요." 전사에는 mhhe 가 "MHSE", "we만" 등으로 깨져 있다.]
+
+{exam}'''zone = 그 server 가 실제로 맡는 부분 = domain − 위임한 부분''' (12/3 녹음 54:04–56:32, 교수가 한국어로 길게 다시 설명한 곳). "그래서 존은 쉽게 말하면 '''내가 실제로 담당하는 도메인'''이라고 생각하시면 돼요. 내가 실제로 담당하는 도메인. 즉, '''위임하지 않는'''." 위임이 없으면 zone 과 domain 이 같다.{/exam}
+
+p.23 은 같은 zone 을 맡는 server 를 둘 이상 두는 방법이다. → [[primary server와 secondary server]]
+* '''primary server''': zone file 을 가지고 있고, 직접 만들고 고친다(create / update). 수정은 여기서만 한다.
+* '''secondary server''': zone file 을 다른 server 에서 '''복사'''해 온다(zone transfer). 절대 고치지 않는다(read only).
+* 하나가 고장 나도 다른 하나가 답한다. 둘 다 '''authoritative''' 다.
+* server 한 대가 어떤 zone 에서는 primary, 다른 zone 에서는 secondary 일 수 있다.
+교수는 secondary 를 backup server 라고 불렀다(57:35).
+
+{mini}
+# com server 가 mhhe.com 을 위임했다. com server 의 zone 에 mhhe.com 아래 host 들의 IP 가 들어 있는가?
+# root server 의 zone 에는 무엇이 들어 있는가?
+# "secondary server 의 답은 원본이 아니므로 authoritative 가 아니다." O/X.
+# zone file 을 고칠 수 있는 server 는?
+{/mini}
+{answer}
+# 없다. 위임한 부분은 mhhe.com server 로 가는 pointer 만 남긴다. 실제 정보는 mhhe.com server 의 zone file 에 있다.
+# top-level domain server 들로 가는 pointer 만. 아래는 전부 위임했다.
+# X. secondary 도 zone file 사본을 가진 authoritative server 다. "unauthoritative" 는 cache 에서 나온 답에 붙는 표시다(p.27).
+# primary server 뿐이다. secondary 는 zone transfer 로 복사만 한다.
+{/answer}
+
+== 모를 때 누가 대신 묻나: recursive 와 iterative (p.24–26) ==
+p.24 는 '''resolution''' 을 정의한다. 이름을 주소로 바꾸는 일이다. 교수는 해상도가 아니라 '''해석'''이라는 뜻이라고 짚었다(58:55). 이것도 client-server 다. host 는 '''resolver''' 라는 DNS client 를 부르고, resolver 는 가장 가까운 DNS server 에 묻는다.
+* 그 server 가 답을 알면 바로 답한다.
+* 모르면 두 가지 방법이 있다. 자기가 다른 server 에 대신 묻는 것이 '''recursive''', resolver 에게 다른 server 를 알려 주는 것이 '''iterative''' 다.
+→ [[recursive resolution과 iterative resolution]]
+
+예는 p.25·p.26 이 같다. `some.anet.com` 이 `engineering.mcgraw-hill.com` 의 IP 를 찾는다. 등장하는 server 는 Anet ISP 의 local server `dns.anet.com`, Root server, .com server, McGraw-Hill 쪽 local server `dns.mcgraw-hill.com` 이다.[* 두 슬라이드 모두 그림 제목이 "McGraw-Hill Nework" 로 오타가 나 있다. p.21 의 server 계층 그림은 fhda.edu 를 예로 들었지만 resolution 예는 mcgraw-hill.com 이다.]
+
+[[img:L18-25.png|p.25 — Recursive: ① Source → Local server(dns.anet.com) ② → Root ③ → .com Server ④ → dns.mcgraw-hill.com ⑤ → .com ⑥ → Root ⑦ → Local ⑧ → Source|medium]]
+'''recursive''' 는 각 server 가 '''다음 server 에 묻고, 최종 답을 돌려준다'''. 위 그림에서 검정 화살표 ①–④ 가 query 로 한 칸씩 내려가고, 빨간 화살표 ⑤–⑧ 이 답을 들고 같은 길을 거슬러 올라온다. Local server 는 root 에 한 번만 묻는다. 그다음은 root 가 .com 에, .com 이 dns.mcgraw-hill.com 에 대신 묻는다.
+
+[[img:L18-26.png|p.26 — Iterative: ① Source → Local ② Local → Root ③ Root → Local ④ Local → .com ⑤ .com → Local ⑥ Local → dns.mcgraw-hill.com ⑦ → Local ⑧ Local → Source|medium]]
+'''iterative''' 는 모르는 server 가 '''다음 server 의 주소'''만 답하고, 묻는 쪽이 직접 다시 묻는다. 위 그림에서 Root(③)와 .com(⑤)은 빨간 화살표로 Local server 에 "저기 물어보라" 고만 한다. 그래서 Local server 가 ②, ④, ⑥ 세 번 직접 묻는다. 여기서 "client" 는 Local server 다. ① 과 ⑧ 은 두 그림에 다 있는데, Source 는 Local 에게 한 번 묻고 최종 답을 받을 뿐이다.
+
+손으로 세어 보자.
+<pre class="txt">
+                          recursive (p.25)    iterative (p.26)
+전체 메시지                 8                   8
+query                      4 (①②③④)          4 (①②④⑥)
+Local server 가 보낸 query  1 (②)               3 (②④⑥)
+Root 가 보낸 query          1 (③)               0  (③ 은 주소 안내)
+최종 IP 를 아는 server       dns.mcgraw-hill.com (둘 다)
+</pre>
+메시지 수는 같다. 다른 것은 '''누가 다음 server 에 묻느냐'''다. recursive 에서는 물음을 받은 server 가, iterative 에서는 처음 물은 쪽(Local server)이 묻는다.
+
+[[sim:dns_resolution]]
+
+교수는 두 방식을 자료구조 수업의 그래프 탐색에 빗댔다. recursive 는 depth-first search 처럼 tree 를 깊이 파고들었다가 돌아오고, iterative 는 breadth-first search 와 비슷하다고 했다.[* 45:38–45:50 에서 먼저 예고하고, 59:52–63:13 에서 "It is kind of recursive and similar to depth-first search … the DNS server can just respond with I don't know and resolve yourself … It is kind of iterative, and it is similar to breadth-first search" 라고 했다. 중간(60:51)에 "breadth-first search, which is called recursive resolution" 이라고 한 번 바꿔 말했지만 바로 뒤(62:07)에 recursive = depth-first 로 다시 말했다. 실제로 iterative 도 root → .com → mcgraw-hill 한 길만 내려가니 엄밀한 BFS 는 아니다. 비유로만 받아들이자.]
+
+{exam}'''recursive vs iterative 는 "누가 다음 server 에 묻는가"''' (12/3 녹음 59:25–63:13). recursive: "this DNS server who does not know that information … can '''ask other servers itself''' … It tries to resolve that case on its own." iterative: "the DNS server can just respond with '''I don't know and resolve yourself''' … It is kind of iterative." 교수 비유: recursive ≈ depth-first, iterative ≈ breadth-first.{/exam}
+
+{tip}헷갈릴 때는 슬라이드 동사 두 개만 기억하자. p.24 의 recursive 는 '''Asks''' other servers itself, iterative 는 '''Refers''' the resolver to another server 다. 묻느냐(ask), 떠넘기느냐(refer).{/tip}
+
+{mini}
+# iterative resolution 에서 Root server 가 Local server 에 돌려주는 것은 무엇인가?
+# recursive 에서 dns.mcgraw-hill.com 이 보낸 답이 Source 에 닿을 때까지 몇 server 를 거치는가?
+# "recursive 와 iterative 는 Source 가 보내는 query 수가 다르다." O/X.
+# 다음 중 iterative 에서 Local server 가 직접 query 를 보내는 곳을 모두 고르라. (a) Root (b) .com server (c) dns.mcgraw-hill.com (d) Source
+{/mini}
+{answer}
+# IP address 가 아니라 다음에 물어볼 server(.com server)의 주소다(referral).
+# .com server → Root server → Local server(dns.anet.com) 를 거쳐 Source 에 온다(⑤⑥⑦⑧).
+# X. 두 그림 다 Source 는 Local server 에 한 번(①) 묻는다. 다른 것은 Local server 와 위쪽 server 들 사이다.
+# (a), (b), (c).
+{/answer}
+
+== 한 번 찾은 건 적어 둔다: caching 과 TTL (p.27) ==
+[[img:L18-27.png|p.27 — Resolver ↔ Local DNS (cache: TTL) ⇢ Authoritative (only on a miss). 위: caches each mapping, unauthoritative (= 원본출처가 아님), TTL (seconds the mapping may be cached), counts down and drops at 0|medium]]
+매번 root 부터 다시 찾으면 느리다. p.27 은 '''caching''' 이다. → [[DNS caching과 TTL]]
+* server 는 새로 알게 된 mapping 을 답하기 '''전에''' cache 에 넣는다.
+* 같은 요청이 또 오면 cache 로 답한다.
+* 이 답에는 '''unauthoritative''' 표시가 붙는다. 슬라이드 괄호 그대로 "원본 출처가 아님" 이다. authoritative server(primary·secondary)가 직접 준 답이 아니라는 뜻이다.
+위 그림처럼 Resolver 는 Local DNS 에 묻고, Local DNS 는 cache 에 없을 때(miss)만 점선을 따라 authoritative server 에 간다.
+
+cache 에는 문제가 하나 있다. mapping 이 바뀌면 cache 의 값이 낡는다(outdated). 그래서 authoritative server 가 mapping 에 '''TTL'''(Time-To-Live)을 붙인다. cache 해도 되는 시간을 '''초'''로 적은 것이다. server 마다 TTL 을 세다가 0 이 되면 mapping 을 버린다. 그다음 요청은 다시 authoritative server 까지 간다.
+
+{warn}헷갈리기 쉬운 곳: IPv4 header 의 [[TTL]] 은 '''hop 수'''다. 라우터를 지날 때마다 1 씩 줄고 0 이면 datagram 을 버린다. DNS 의 TTL 은 cache 에 둬도 되는 '''초'''다. 이름은 같지만 세는 단위가 다르다.{/warn}
+
+{exam}'''cache 답은 unauthoritative, 낡지 않게 TTL''' (12/3 녹음 63:37–65:30, 학기 마지막 슬라이드). "one server caches each mapping before reply, so if the same request are asked then it can answer with cached information … because it can be not fully updated … we mark it as '''unauthoritative''', which means '''원본 출처가 아니야'''." 이어서 authoritative server 가 TTL 을 붙이고, TTL 이 지나면 모든 server 가 그 정보를 지운다고 했다.{/exam}
+
+{mini}
+# Local DNS 의 cache 에 있는 mapping 으로 답했다. 이 답에 붙는 표시는?
+# TTL 을 붙이는 쪽은 누구이고, 단위는?
+# "DNS TTL 은 DNS message 가 지나간 라우터 수다." 틀린 곳을 고치라.
+{/mini}
+{answer}
+# unauthoritative (원본 출처가 아님).
+# authoritative server 가 붙인다. 단위는 초(seconds the mapping may be cached).
+# 라우터 수(hop)를 세는 것은 IPv4 header 의 TTL 이다. DNS TTL 은 mapping 을 cache 에 둘 수 있는 시간(초)이고, server 가 세다가 0 이 되면 mapping 을 버린다.
+{/answer}
+
+== 🎙 실제 수업 기록 ==
+=== 12/3 (목) — p.1–27 전부 + 기말 형식 공지, 녹음 70분 ===
+교수는 영어로 강의하면서 중요한 곳은 한국어로 다시 풀었다. 전사(`1203_컴네.txt`)는 faster-whisper 를 한국어(`language='ko'`)로 돌린 것이라 영어로 말한 부분이 한국어로 번역되어 남은 곳이 많다.[* 그래서 용어가 크게 깨졌다. 예: "아이전스" = agents, "M8A" = MAA, "유저 인테리어" = user interface, "간단한 여성 전환 프로젝트" = Simple Mail Transfer Protocol, "FNTP" = SMTP, "IMAX4"·"ipad4" = IMAP4, "cop3" = POP3, "AST-64"·"베이스드 64" = Base64, "codedPrintful"·"Code-Depretable" = quoted-printable, "TNKS" = DNS, "digit.ac.kr" = dgist.ac.kr, "MHSE"·"we만" = mhhe, "John"·"존" = zone, "Text-first search랑 Brace-first search" = depth-first·breadth-first, "원본 불초가 아야" = 원본 출처가 아니야. 한국어로 직접 말한 구간(03:36–04:01, 08:03–08:32, 24:23–25:46, 35:49–37:05, 44:17–45:50, 54:04–56:32, 67:01–70:22)은 비교적 정확하다.]
+{|
+! 시각 || 쪽 || 내용
+|-
+| 00:28–00:44 || p.2 || e-mail 서비스(Gmail 등)를 더 알아본다.
+|-
+| 00:46–04:01 || p.3 || 세 agent. UA 는 "그냥 프로그램", '''MTA·MAA 가 중요: push 와 pull 이 핵심 액션, protocol 과 사례를 연결해 기억'''. IMAP4 는 매일 쓰는 메일에.
+|-
+| 04:15–09:44 || p.4 || Alice 와 Bob(= 철수와 영희). 번호 따라가기, spool = queue(printer). '''"MTA 가 두 군데 나오죠 … 중요합니다"''', push 는 client 에서. 전체 outline "기억해 주시기 바랍니다".
+|-
+| 10:19–12:37 || p.5–6 || envelope + message(header + body), 우편 봉투 비유. 주소 = local part @ domain name, domain 은 DNS 에서.
+|-
+| 12:46–16:51 || p.7 || SMTP 이름 풀이("각 이름을 먼저 이해"). '''pipeline 두 번 "중요한 것"''', '''"push and pull … two key distinctions"''', "MTA 와 MAA 사이의 중요한 분류, 기억".
+|-
+| 16:56–20:45 || p.8–9 || command(client → server)·response(server → client, 250 OK), "아주 간단하고 자연스럽다". TCP port 25, 세 단계(연결부터).
+|-
+| 20:51–26:17 || p.10 || 세션 예. HELO 철자. '''"transferring is not performed in chunks … one by one"''', 반송 메일 경험, 한 단계씩 확인 = 효율.
+|-
+| 26:28–29:30 || p.11 || POP3(우체국) vs IMAP4. POP3 port 110, 단순. '''"the key point is server, not the mailbox" — server 에 보존하느냐가 key difference'''.
+|-
+| 29:46–31:35 || p.12 || '''SMTP 의 중요한 문제 = ASCII(text)만''' → MIME, "please note multipurpose", encode/decode.
+|-
+| 31:46–33:31 || p.13 || MIME 은 UA 와 e-mail system 사이. Base64, quoted-printable 두 가지.
+|-
+| 33:31–37:05 || p.13–15 || Base64 = 6 bit → 8 bit 문자. QP 는 ASCII 그대로, non-ASCII 는 `=` + hex. café 예, 한국어로 다시: QP 는 "읽기 위해서".
+|-
+| 37:14–38:33 || p.14–15 || '''Base64: 6 bit 마다 2 bit 추가, key drawback''', 그래도 널리 쓴다. QP 다시.
+|-
+| 38:47–40:27 || p.16 || '''web mail(Gmail, Naver Mail) 은 HTTP, 두 경우'''. 원래 MAA 자리에 HTTP "just remember this one".
+|-
+| 40:34–45:50 || p.17–18 || DNS = 이름 → IP. '''mapping 은 한 node 에 집중되지 않고 분산(single point of failure)'''. file transfer client 예를 한국어로 다시, "IP 를 외우고 다닐 필요가 없죠". 가까운 server 가 모르면 DFS·BFS 처럼.
+|-
+| 45:54–48:16 || p.19 || hierarchical name space, label, root 는 이름 없음. www.dgist.ac.kr 예.
+|-
+| 48:20–50:15 || p.20 || domain name, FQDN·PQDN(www), domain = subtree(ac.kr).
+|-
+| 50:18–51:17 || p.21 || server 계층(효율·신뢰성), root → TLD(com, edu, org, kr).
+|-
+| 51:20–56:32 || p.22 || domain 은 subtree "simple", zone = "effective domain". '''한국어로 길게: zone = 내가 실제로 담당하는(위임하지 않은) 도메인'''.
+|-
+| 56:36–58:38 || p.23 || primary(zone file 만들고 고침) vs secondary(복사, backup).
+|-
+| 58:50–60:51 || p.24 || resolution = 해석(해상도 아님). resolver, 가까운 server. '''두 컨셉: recursive ≈ depth-first, iterative ≈ breadth-first'''.
+|-
+| 60:51–63:13 || p.25–26 || recursive("digging deeper to a tree"), iterative(다음 server 연락처를 받아 계속).
+|-
+| 63:23–65:30 || p.27 || '''"the last slide of this course"'''. caching, '''unauthoritative = "원본 출처가 아니야"''', TTL, 지나면 지운다.
+|-
+| 65:38–69:34 || — || '''기말 형식 공지''' (맨 위 ⚠️ 절).
+|-
+| 69:37–70:22 || — || 한 학기 인사("한국어로 강의를 좀 더 많이 하고 싶었는데"), 다음 주 교수 부재, 부정행위 금지, 다음 학기 생성형 AI 학부 수업 안내.
+|}
+
+== 시험 직전 체크 ==
+* 세 agent: UA(write/read) · '''MTA = push = SMTP''' · '''MAA = pull = POP3/IMAP4'''. push·pull 모두 client 가 시작.
+* SMTP 는 '''두 번''': 보내는 사람 → 자기 mail server, server → server. 마지막 구간은 pull.
+* SMTP: TCP port 25, 세 단계(Connection → Transfer → Termination). HELO → MAIL FROM → RCPT TO → DATA(354) → "." → QUIT(221). 응답은 세 자리 code, 250 OK.
+* POP3(110, 단순, delete/keep) vs IMAP4(143, '''server 에 남김''', header 먼저·검색·folder).
+* SMTP 는 7-bit ASCII 만 → MIME. Base64: 6 bit → 8 bit 문자, 3 bytes → 4 문자, '''33%'''. QP: ASCII 그대로, non-ASCII byte → `=XX`(é → =C3=A9).
+* web mail: browser ↔ server 는 HTTP. Case 1 받는 쪽만, Case 2 양쪽(SMTP 는 server 끼리만).
+* DNS: 이름 → IP, mapping 분산, 가까운 server 부터. label ≤ 63, root label 은 빈칸. FQDN(root 까지, 끝 점) vs PQDN(www). domain = subtree.
+* zone = 실제로 맡는 부분 = domain − 위임. primary(만들고 고침) vs secondary(zone transfer 복사), 둘 다 authoritative.
+* recursive: server 가 대신 묻고 답을 돌려줌 / iterative: 다음 server 주소만 주고 Local server 가 직접 묻는다. 둘 다 메시지 8 개(p.25–26).
+* cache 답 = unauthoritative. TTL = cache 해도 되는 '''초''', 0 이면 버림(IP TTL 은 hop 수).
+
+== 관련 문서 ==
+* 앞: [[CH10 응용 계층 (1)]] · [[HTTP]] · [[status code]] · [[TCP]] · [[UDP]] · [[ephemeral port와 well-known port]] · [[TTL]]
+* e-mail: [[e-mail 세 agent]] · [[SMTP]] · [[POP3와 IMAP4]] · [[MIME]] · [[Base64와 quoted-printable]] · [[web-based mail]]
+* DNS: [[DNS]] · [[domain name space]] · [[FQDN과 PQDN]] · [[zone과 domain]] · [[primary server와 secondary server]] · [[recursive resolution과 iterative resolution]] · [[DNS caching과 TTL]]
+* 중간 위키: [[mid:application layer]]
+* 시험: [[시험 정보]] · [[PS1 풀이 가이드]] · [[PS2 풀이 가이드]]

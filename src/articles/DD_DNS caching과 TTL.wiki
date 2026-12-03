@@ -1,0 +1,39 @@
+key: DNS caching과 TTL
+title: DNS caching 과 TTL — cache 답은 unauthoritative, TTL 초가 지나면 버린다
+category: 13강 응용 계층 (2), 용어
+---
+DNS server 는 한 번 알아낸 mapping 을 cache 에 둔다. 같은 질문이 또 오면 cache 로 바로 답한다. cache 의 값이 낡지 않도록 authoritative server 가 '''TTL''' 을 붙인다. L18 p.27, 학기 마지막 슬라이드다.
+
+{def}"A server caches each mapping it learns before replying. Same request again → answered from the cache. Marked unauthoritative (= 원본출처가 아님) (not from the authoritative source). Authoritative server adds a TTL (seconds the mapping may be cached). Motivation: a cached mapping may become outdated. Each server counts down the TTL and drops the mapping at 0." (p.27)
+server 는 알게 된 mapping 을 답하기 전에 cache 에 넣는다. 같은 요청은 cache 로 답하고, 그 답에는 unauthoritative(원본 출처가 아님) 표시가 붙는다. authoritative server 는 mapping 에 TTL(cache 해도 되는 초)을 붙인다. cache 의 mapping 이 낡을 수 있어서다. 각 server 는 TTL 을 세다가 0 이 되면 mapping 을 버린다.{/def}
+
+[[img:L18-27.png|p.27 — Resolver ↔ Local DNS (cache: TTL) ⇢ Authoritative (only on a miss)|medium]]
+
+== 그림 읽기 ==
+Resolver 는 Local DNS 에만 묻는다. Local DNS 는 cache 에 있으면 바로 답하고, 없을 때(miss)만 점선을 따라 authoritative server 까지 간다. [[recursive resolution과 iterative resolution]] 의 8 개 메시지가 cache hit 이면 2 개로 준다.
+
+== unauthoritative ==
+authoritative server 는 zone file 을 가진 primary·secondary server 다([[primary server와 secondary server]]). cache 에서 나온 답은 그 원본에서 직접 온 것이 아니니 '''unauthoritative''' 로 표시한다. 슬라이드에 교수가 한국어 괄호 "원본 출처가 아님" 을 달아 두었다.
+
+== TTL ==
+이름 → IP mapping 은 바뀔 수 있다. cache 에 옛 IP 가 남아 있으면 엉뚱한 곳으로 간다. 그래서 authoritative server 가 "이 mapping 은 몇 초까지 cache 해도 된다" 는 TTL(Time-To-Live)을 붙인다. server 마다 TTL 을 세다가 0 이 되면 버리고, 다음 질문은 다시 authoritative server 까지 간다.
+
+{warn}IPv4 header 의 [[TTL]] 과 이름이 같지만 다르다. IP TTL 은 '''hop 수'''라서 라우터마다 1 씩 줄고 0 이면 datagram 을 버린다. DNS TTL 은 '''초'''라서 시간이 지나며 줄고 0 이면 cache 의 mapping 을 버린다. "버린다" 는 대상도 다르다(datagram vs mapping).{/warn}
+
+{exam}"we mark it as '''unauthoritative''', which means 원본 출처가 아니야." 이어서 authoritative server 가 TTL 을 붙이고 TTL 이 지나면 server 들이 그 정보를 지운다. (12/3 녹음 63:37–65:30, "the last slide of this course"){/exam}
+
+{analogy}🎭 DNS cache 는 휴대폰에 저장한 맛집 전화번호다. 매번 114 에 묻지 않아도 되지만, 가게가 번호를 바꿨으면 틀린 번호다. 그래서 "이 번호는 한 달만 믿어라" 는 유효 기간(TTL)을 같이 적어 두고, 기간이 지나면 지우고 다시 묻는다.{/analogy}
+
+{mini}
+# cache 에서 나온 답에 붙는 표시는?
+# TTL 을 정하는 쪽과 단위는?
+# TTL 이 0 이 된 mapping 을 가진 server 에 같은 질문이 오면 어떻게 되는가?
+{/mini}
+{answer}
+# unauthoritative.
+# authoritative server, 초(seconds).
+# mapping 을 이미 버렸으니 cache miss 다. 다시 authoritative server 까지 가서 새 mapping 을 받아 온다.
+{/answer}
+
+== 관련 문서 ==
+* [[CH10 응용 계층 (2)]] · [[DNS]] · [[recursive resolution과 iterative resolution]] · [[primary server와 secondary server]] · [[TTL]] · [[proxy server]]

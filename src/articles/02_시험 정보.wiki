@@ -8,9 +8,13 @@ category: 안내
 {|
 ! 항목 || 내용 || 출처
 |-
+| '''기말 형식 (12/3 공지)''' || '''시간 1시간 정도'''(65:52) · '''전체 문제 4개'''("전체 문제의 숫자는 4개입니다", 65:59) · '''형식은 중간고사와 같다'''(66:04–66:17, 67:06–67:30): '''객관식'''(하나만 고르기 · 여러 개 고르기 · 해당하는 것 '''모두 고르기''' — "모두 고르라고 하는 건 모두 고르세요, 많이 없을 거예요" 67:54–67:57), '''True/False''', '''subjective·descriptive(서술형)''' · '''출처: 과제''' — "Please well understand your problem sets. '''I've picked some problems among all two problem sets''', so please don't miss those ones."(66:24–66:52), 한국어로 "'''Problem set 1, 2 에서 다 문제가 나와요.''' 한 번씩 풀어 보시면 좋겠습니다"(69:27–69:34) → [[PS1 풀이 가이드]] · [[PS2 풀이 가이드]] · '''범위''': "Multiple choices and true or false problems '''cover all your final exam coverage'''"(68:10) · '''자료''': 강의 자료만 열심히 봐도 되고, 이해가 안 되면 책(Forouzan)을 보라. 책에 오류가 있어 그대로 썼다가 틀리면 '''claim 을 받아 준다'''(68:28–69:01). 이해를 돕는 데 chatbot 을 써도 된다(69:09) · '''감독''': 교수 부재, 조교 감독. 문제지만 읽고 풀 수 있게 구성(67:10). 부정행위 금지 당부(69:46–70:02) || 12/3 녹음 65:38–69:34 (영어 공지 뒤 한국어로 반복)
+|-
 | '''기말고사 일시·장소''' || '''12/8(화)'''. "on the next Tuesday, as you know, we will have final exam. So please prepare and please check the exam location and date, '''which is the same as our midterm'''." → 장소와 시간은 중간고사(10/13 화)와 같다. 감독은 TA(11/26 공지) || 12/1 녹음 00:00–00:26
 |-
-| '''범위 끝''' || application layer. 12/1 에 CH10 (1)(Web·HTTP·FTP), 12/3(목)에 "the last part of the application layer"(e-mail·DNS) || 12/1 녹음 60:32
+| '''범위 끝''' || application layer. 12/1 에 CH10 (1)(Web·HTTP·FTP), 12/3(목)에 CH10 (2)(e-mail·DNS). 12/3 p.27 이 "'''the last slide of this course'''" 다. → [[CH10 응용 계층 (2)]] || 12/1 녹음 60:32 · 12/3 녹음 63:23
+|-
+| 교수 강조 (CH10 e-mail·DNS, 12/3) || 세 agent "push 가 핵심 액션이고, pull 이 핵심 액션 … 사례들을 함께 연결해서 기억"(03:36–04:01, [[e-mail 세 agent]]) · "'''MTA 가 두 군데 나오죠 … 중요합니다'''"(08:03–08:27) · p.4 outline "기억해 주시기 바랍니다"(09:28–09:44) · SMTP pipeline 두 번 "중요한 것"(14:43–15:09), push vs pull "MTA 와 MAA 사이의 중요한 분류 … 기억"(16:34–16:51, [[SMTP]]) · POP3 vs IMAP4 "'''the key point is server, not the mailbox'''"(29:11–29:30, [[POP3와 IMAP4]]) · SMTP 의 중요한 문제 = ASCII 만 → MIME(29:56, [[MIME]]) · Base64 6 bit 마다 2 bit 추가 = drawback(37:14–37:50) · web mail = HTTP, Gmail·Naver Mail 두 경우(38:47–39:16, [[web-based mail]]) · DNS mapping 은 분산(41:07–41:40) · zone = 내가 실제로 담당하는 도메인(54:04–56:32, [[zone과 domain]]) · recursive ≈ depth-first, iterative ≈ breadth-first(59:25–63:13, [[recursive resolution과 iterative resolution]]) · caching unauthoritative = "원본 출처가 아님", TTL(63:23–65:30, [[DNS caching과 TTL]]) || 12/3 녹음
 |-
 | 교수 강조 (CH10 Web·HTTP·FTP, 12/1) || HTTP stateless "'''This one is very important''' … it tells us the motivation of using cookies … '''Please remember that'''"([[HTTP]]) · static/dynamic/active 는 프로그램이 도는 곳이 "key difference" · message format 은 자세히 안 보고 request line 과 status line 이 다르다는 것만 · "'''the key line is the status line''' … it contains status code"([[status code]]) · cookie 는 server 가 만들고 browser 는 해석하지 않는다 "one key important thing"([[cookie]]) · FTP control/data 분리는 효율 || 12/1 녹음 26:11–28:03 · 21:24–23:23 · 34:03 · 40:29 · 50:16 · 56:21
 |-
@@ -44,7 +48,7 @@ category: 안내
 |-
 | 교수 강조 (CH09 TCP, 11/24) || three-way handshake "this is very important"(10:04), passive open 이 먼저(11:00), SYN flooding 은 "crucial drawback"(15:00), flow control 은 push 구간에만 "Remember"(45:22), p.68 예제 "the key point is that window sizes should be synchronized between sender and receiver"(54:53 · 56:15) || 11/24 녹음
 |-
-| 형식(참고) || 중간고사는 필기(손으로 작성)였고 OX·객관식(4~5지선다)·계산/단답·서술 유형이 섞였다. 교수는 "교재에만 있는 문제는 내지 않는다 — 슬라이드 중심"이라고 했다 || 9/22·10/6·10/8 녹음
+| 형식(참고) || (기말 형식은 12/3 에 "중간과 같다" 고 확정 → 맨 위 행) 중간고사는 필기(손으로 작성)였고 OX·객관식(4~5지선다)·계산/단답·서술 유형이 섞였다. 교수는 "교재에만 있는 문제는 내지 않는다 — 슬라이드 중심"이라고 했다 || 9/22·10/6·10/8 녹음
 |}
 
 == 미확정 ==
@@ -53,11 +57,11 @@ category: 안내
 * 11/17 에 '''CH09 Transport Layer''' 를 시작했다. 교수: "we have the two main layers, transport and application layers. And I think we can finish those two during this semester"(11/17 00:00) → 기말 범위가 '''application layer''' 까지 갈 수 있다. 11/19 는 TCP header(p.54)에서 끝났고 다음 수업(11/24)은 TCP connection(p.55~)부터.
 * 11/17 복습 슬라이드(p.2)와 녹음(01:03)에 '''NAT''' 가 다시 언급됐다("CIDR … and NAT or something like that"). rev 덱에서 지운 NAT 가 범위인지는 여전히 미확인.
 * (12/1 해결) 기말 날짜는 12/8(화)이다.
-* 기말이 누적(중간 범위 포함)인지 여부
+* 기말이 누적(중간 범위 포함)인지 여부 — 12/3 공지는 "cover all your '''final exam coverage'''" 라고만 했다. 기말 범위(CH05–CH10)로 보는 것이 자연스럽지만 중간 범위 제외를 명시하지는 않았다
 * '''NAT 범위 여부''' — 11/4 에 올라온 개정판 덱(`CH07_Network Layer - Data Transfer (2) rev.pdf`, 68쪽)에서 '''NAT 슬라이드(구 덱 p.64–67)가 삭제'''됐다. p.2 목차에는 아직 "NAT" 가 남아 있다. 범위에서 빠졌을 가능성이 크지만 교수에게 확인 필요.
 
 {warn}
-위 형식 정보는 '''중간고사''' 기준이다. 기말도 같을 것이라고 가정하지 말고 공지를 확인한다.
+'''12/3 확정''': 기말 형식은 중간고사와 같다(객관식·모두 고르기·OX·서술, 4문제, 약 1시간). PS1·PS2 에서 문제를 골랐다고 했으니 두 과제를 다시 풀어 둔다.
 {/warn}
 
 == 수업 기록 ==
@@ -91,6 +95,8 @@ category: 안내
 | 11/26 (목) || '''CH09 p.69–85, CH09 끝''' — shrink, window shutdown·probing(deadlock), silly window(Nagle·Clark), error control(checksum·ACK·time-out, cumulative vs SACK), 재전송 두 사건(RTO·3 dup ACKs), ACK Rule 1–6, fast retransmission, cwnd·min(rwnd, cwnd), slow start·congestion avoidance, Tahoe vs Reno·fast recovery(+3 의 이유). '''한국어 수업.''' '''공지: 다음 주 화·목 application layer → 기말, 교수 부재·TA 감독, homework 1·2 와 비슷한 문제, 솔루션은 시험 전 업로드, CH09 슬라이드 업데이트 판''' || `녹음본/컴네 261126_090640.txt` (72분, 영어로 번역된 전사) + `녹음본/1126_컴네_한국어재전사.txt` (같은 녹음 한국어 재전사) || [[CH09 TCP]]
 |-
 | 12/1 (화) || '''CH10 Application Layer (1) p.1–35 전부''' — application layer 개요(server well-known port), WWW·hypertext, browser, URL(Uniform 의 뜻), static·dynamic·active, HTTP(stateless → cookie, TCP 80, HTTP/3 QUIC), nonpersistent vs persistent, request·response message, status code, GET 예, conditional request(304, Ctrl-F5), cookie, proxy, FTP(control 21 · data 20, 분리 = 효율, PORT 로 data connection 열기). '''공지: 다음 주 화요일(12/8) 기말, 장소·시간은 중간고사와 같음. 12/3 에 application layer 마지막 부분''' || `녹음본/1201_컴네.txt` (60분, faster-whisper) || [[CH10 응용 계층 (1)]]
+|-
+| 12/3 (목) || '''CH10 Application Layer (2) p.1–27 전부, 학기 마지막 수업''' — e-mail 세 agent(UA·MTA push·MAA pull), SMTP(두 번, port 25, 명령·응답·세 단계, 세션 예), POP3(110) vs IMAP4(143), MIME(Base64 33%·quoted-printable), web mail(HTTP), DNS(분산, name space·label, FQDN/PQDN, domain, server 계층, zone, primary/secondary, recursive/iterative, caching·TTL). '''공지(65:38–69:34): 기말 1시간 정도·4문제·중간과 같은 형식, PS1·PS2 에서 출제, 객관식·OX 는 전 범위, 책 오류 claim 가능, 조교 감독''' || `녹음본/1203_컴네.txt` (70분, faster-whisper `language='ko'` — 영어 강의 부분이 한국어로 번역돼 깨짐) || [[CH10 응용 계층 (2)]]
 |}
 
 {warn}
@@ -102,5 +108,5 @@ category: 안내
 {/analogy}
 
 == 관련 문서 ==
-* [[main]] · [[읽는 순서]] · [[PS1 풀이 가이드]] · [[공식 모음]] · [[자주 틀리는 함정 모음]]
+* [[main]] · [[읽는 순서]] · [[CH10 응용 계층 (2)]] · [[PS1 풀이 가이드]] · [[PS2 풀이 가이드]] · [[공식 모음]] · [[자주 틀리는 함정 모음]]
 * 중간고사 때의 정보: [[mid:시험 정보|시험 정보 (중간고사)]]

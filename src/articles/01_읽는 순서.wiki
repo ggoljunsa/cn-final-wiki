@@ -115,6 +115,15 @@ Web 과 HTTP 를 먼저, FTP 를 나중에 읽는다. 교수가 짚은 것은 st
 # 기억과 사본: '''[[cookie]]''' ⭐⭐⭐ → [[proxy server]]
 # FTP: [[FTP]] → [[FTP control connection과 data connection]] ⭐⭐ → '''[[FTP data connection 열기와 PORT command]]''' ⭐⭐
 
-== 13. 정리 ==
+== 13. '''[[CH10 응용 계층 (2)]]''' (L18 p.1–27, 12/3, 마지막 수업) ==
+e-mail 은 p.4 그림 한 장(push 두 번, pull 한 번)을 먼저 잡고, DNS 는 tree → zone → 찾는 법 → cache 순서로 읽는다. 메인 문서 맨 위에 '''기말 형식 공지'''가 있다.
+# e-mail: '''[[e-mail 세 agent]]''' ⭐⭐⭐ (anim email_push_pull) → '''[[SMTP]]''' ⭐⭐⭐ (두 번, anim smtp_session) → '''[[POP3와 IMAP4]]''' ⭐⭐⭐ (server 에 남느냐)
+# non-ASCII: '''[[MIME]]''' ⭐⭐ → [[Base64와 quoted-printable]] ⭐⭐ (33%, anim base64_encode) → [[web-based mail]] ⭐
+# DNS 이름: [[DNS]] ⭐⭐ → [[domain name space]] → [[FQDN과 PQDN]]
+# DNS server: '''[[zone과 domain]]''' ⭐⭐⭐ → [[primary server와 secondary server]] ⭐⭐
+# 찾기: '''[[recursive resolution과 iterative resolution]]''' ⭐⭐⭐ (sim dns_resolution) → '''[[DNS caching과 TTL]]''' ⭐⭐
+
+== 14. 정리 ==
 * [[셀룰러 세대 비교표]] → [[공식 모음]] → [[자주 틀리는 함정 모음]]
+* '''기말에 PS1·PS2 문제가 나온다 (12/3 공지)''': [[PS1 풀이 가이드]] · [[PS2 풀이 가이드]] 를 손으로 한 번씩 다시 푼다.
 * 과제: [[PS1 풀이 가이드|PS1 풀이·해설]] (마감 11/15). 소문항별로 읽을 강의 문서 절과 먼저 풀 새끼문제가 표로 있고, 소문항마다 풀이·해설이 있다
