@@ -12984,27 +12984,16 @@
       },
       {
        "id": "u10e-10",
-       "type": "match",
-       "q": "silly window syndrome 대책",
-       "pairs": [
-        [
-         "sender 가 원인",
-         "Nagle's algorithm"
-        ],
-        [
-         "receiver 가 원인",
-         "Clark's solution (full segment 나 buffer 절반이 빌 때까지 rwnd = 0)"
-        ],
-        [
-         "다른 receiver 대책",
-         "ACK 지연"
-        ],
-        [
-         "silly window syndrome",
-         "아주 작은 segment 가 오가는 문제"
-        ]
+       "type": "mc",
+       "q": "receiver 쪽 application 이 receive buffer 에서 data 를 1 byte 씩 천천히 가져가서, rwnd 가 1 byte 열릴 때마다 sender 가 1 byte segment 를 보내고 있다. 이 silly window syndrome 을 막는 방법으로 옳은 것은?",
+       "choices": [
+        "sender 에 Nagle’s algorithm 을 쓴다",
+        "Clark’s solution — full segment 크기나 buffer 절반이 빌 때까지 rwnd = 0 으로 알린다 (또는 ACK 를 늦춘다)",
+        "fast retransmission 으로 바로 다시 보낸다",
+        "cwnd 를 1 MSS 로 줄인다"
        ],
-       "explain": "p.71: sender 가 1 byte 씩 만들어 보내면 Nagle — 첫 조각은 보내고, 다음은 ACK 가 오거나 full segment 가 될 때까지 모은다. receiver 가 1 byte 씩 소비하면 Clark — full segment 나 buffer 절반이 빌 때까지 rwnd = 0, 또는 ACK 를 늦춘다(delayed ACK). 1 B data 에 header 40 B 면 overhead 97 %.",
+       "answer": 1,
+       "explain": "원인이 어느 쪽인지 먼저 본다. 여기서는 receiver 가 천천히 소비하는 것이 원인이라 receiver 쪽 대책이 맞다: Clark 은 공간이 충분히(full segment 나 buffer 절반) 생길 때까지 rwnd = 0 을 광고하고, 다른 방법은 delayed ACK 로 ACK 를 늦춰 그동안 buffer 가 더 비게 하는 것. Nagle 은 sender 의 application 이 1 byte 씩 만들어 내는 경우(sender 원인)의 대책이다. 1 B data 에 header 40 B 면 overhead 97 % (p.71).",
        "src": "CH09 p.71 · 🎙 11/26 수업",
        "prof": true,
        "wiki": "silly window syndrome",
