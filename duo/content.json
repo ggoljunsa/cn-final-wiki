@@ -15708,6 +15708,3383 @@
      ]
     }
    ]
+  },
+  {
+   "id": "u13",
+   "title": "📝 PS1·PS2 원문 풀기",
+   "desc": "과제 원문 그대로 — 계산·단답은 직접 타이핑, 서술은 써 보고 모범답안과 비교해 스스로 채점",
+   "lessons": [
+    {
+     "id": "u13a",
+     "title": "PS1 1. GSM · IS-95",
+     "items": [
+      {
+       "id": "u13a-01",
+       "type": "num",
+       "q": "In GSM, each time slot carries 156.25 bits, each TDMA frame has 8 slots, and a multiframe consists of 26 TDMA frames and lasts 120 ms. Each user is assigned one slot in every TDMA frame.\n(a) Find the channel bit rate. (kbps 단위 숫자, 소수 둘째 자리까지)",
+       "answer": 270.83,
+       "unit": "kbps",
+       "tol": 0.01,
+       "explain": "multiframe 하나의 비트 = 26 frames × 8 slots × 156.25 bits = **32,500 bits**. 이것이 120 ms 마다 지나가니 32,500 / 0.120 s = 270,833 bps ≈ **270.8 kbps**. control frame 2 개도 채널 위를 지나가는 비트라 channel rate 에는 26 frames 를 모두 넣는다.",
+       "src": "PS1 1(a)",
+       "wiki": "GSM channel bit rate",
+       "tags": [
+        "GSM channel bit rate"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13a-02",
+       "type": "num",
+       "q": "In GSM, each time slot carries 156.25 bits, each TDMA frame has 8 slots, and a multiframe consists of 26 TDMA frames and lasts 120 ms. Each user is assigned one slot in every TDMA frame.\n(b) Find the bit rate available to one user (before removing any overhead). (kbps 단위 숫자)",
+       "answer": 33.85,
+       "unit": "kbps",
+       "tol": 0.01,
+       "explain": "한 사용자는 frame 마다 slot 1 개 → multiframe 당 26 × 1 × 156.25 = 4,062.5 bits. 4,062.5 / 0.120 s = 33,854 bps ≈ **33.85 kbps**. 검산: channel rate 270.8 kbps 를 8 명이 시간으로 나눠 쓰니 270.8 / 8 = 33.85 ✓.",
+       "src": "PS1 1(b)",
+       "wiki": "GSM channel bit rate",
+       "tags": [
+        "GSM channel bit rate"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13a-03",
+       "type": "num",
+       "q": "In GSM, each time slot carries 156.25 bits, each TDMA frame has 8 slots, and a multiframe consists of 26 TDMA frames and lasts 120 ms. Each user is assigned one slot in every TDMA frame. In fact, only 65 of the 156.25 bits in a slot are user data (the rest are error control bits and TDMA control bits), and only 24 of the 26 frames in a multiframe are traffic frames (the other 2 are control frames).\n(c) Find the user data rate. (kbps 단위 숫자)",
+       "answer": 13,
+       "unit": "kbps",
+       "tol": 0.01,
+       "explain": "multiframe 하나에서 한 사용자의 user data = 24 traffic frames × 65 bits = **1,560 bits**. 1,560 / 0.120 s = 13,000 bps = **13 kbps**. GSM 음성 코덱 출력 13 kbps 와 같은 값이라 검산이 된다.",
+       "src": "PS1 1(c)",
+       "wiki": "GSM multiframe",
+       "tags": [
+        "GSM multiframe"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13a-04",
+       "type": "num",
+       "q": "In GSM, each time slot carries 156.25 bits, each TDMA frame has 8 slots, and a multiframe consists of 26 TDMA frames and lasts 120 ms. Each user is assigned one slot in every TDMA frame. In fact, only 65 of the 156.25 bits in a slot are user data (the rest are error control bits and TDMA control bits), and only 24 of the 26 frames in a multiframe are traffic frames (the other 2 are control frames).\n(c) Find the efficiency of the user data rate compared with the bit rate available to one user before removing any overhead (26 × 156.25 bits per 120 ms ≈ 33.85 kbps). (% 단위 숫자)",
+       "answer": 38.4,
+       "unit": "%",
+       "tol": 0.01,
+       "explain": "user data rate 13 kbps / 한 사용자 몫 33.854 kbps = 0.384 → **38.4 %**. 검산: (65 / 156.25) × (24 / 26) = 0.416 × 0.923 = 0.384 ✓. 나머지 61.6 % 는 error control bits, TDMA control bits, control frame.",
+       "src": "PS1 1(c)",
+       "wiki": "GSM multiframe",
+       "tags": [
+        "GSM multiframe"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13a-05",
+       "type": "essay",
+       "q": "AMPS uses a frequency reuse factor of 7, while IS-95 normally uses a reuse factor of 1.\n(d) Explain why neighboring cells in AMPS cannot use the same set of frequencies, and why IS-95 can.",
+       "answer": "**AMPS**: 사용자를 **주파수로 구분(FDMA, 30-kHz 채널)**. 이웃 cell 이 같은 주파수를 쓰면 cell **경계**의 사용자가 두 BS 의 같은 주파수를 비슷한 세기로 받아 **co-channel interference** → 같은 주파수는 충분히 떨어진 cell 에서만 재사용, 7 개 cell 묶음 = reuse factor 7.\n**IS-95**: 사용자를 **code 로 구분(CDMA·DSSS)**, 모두 같은 1.228-MHz band. 수신기는 자기 code 로 correlate 해서 원하는 신호를 꺼내고, 이웃 cell 신호는 despreading 뒤 낮은 noise 처럼 보일 뿐 → 이웃 cell 간섭이 전송에 영향을 못 줌 → 같은 band 를 써도 됨(reuse factor 1).",
+       "explain": "가르는 기준은 \"사용자를 무엇으로 구분하나\" 하나다. 주파수로 구분하면 같은 주파수가 겹칠 때 구분할 방법이 없고, code 로 구분하면 같은 주파수 위에 여러 신호가 있어도 자기 code 로 꺼낼 수 있다. \"간섭이 아예 없다\" 가 아니라 \"영향을 못 준다(cannot affect)\" 로 쓴다.",
+       "src": "PS1 1(d)",
+       "wiki": "IS-95 frequency reuse",
+       "tags": [
+        "IS-95 frequency reuse"
+       ],
+       "prof": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13a-06",
+       "type": "essay",
+       "q": "(e) Explain the difference between hard handoff and soft handoff.",
+       "answer": "**handoff** = 통화 중인 call 을 끊지 않고 한 BS 에서 다른 BS 로 넘기는 것(MSC 가 신호 세기를 감시하다 약해지면 채널을 바꿈).\n**Hard handoff**: MS 가 **한 번에 BS 1 개**와만 통신 → 옛 BS 채널을 놓은 뒤 새 BS 에 연결(break before make), 바꾸는 사이 잠깐 끊길 수 있음. 초기 시스템(AMPS, GSM).\n**Soft handoff**: MS 가 **BS 2 개와 동시에** 통신 → 옛 BS 를 놓기 전에 새 BS 에 연결(make before break), 끊기지 않음.",
+       "explain": "차이의 기준은 \"MS 가 동시에 통신하는 BS 수\" (1 개 vs 2 개). break-before-make / make-before-break 는 영어 별칭이라 써도 되고 안 써도 된다.",
+       "src": "PS1 1(e)",
+       "wiki": "soft handoff",
+       "tags": [
+        "soft handoff"
+       ],
+       "prof": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13a-07",
+       "type": "essay",
+       "q": "(e) In IS-95, what enables an MS to perform a soft handoff? Explain.",
+       "answer": "모든 IS-95 BS 가 **pilot channel** 로 신호를 계속 방송하고, MS 는 자기 cell 과 **이웃 cell 의 pilot 신호를 감지**할 수 있다. MS 는 pilot 들을 감시해 어느 이웃 BS 가 세지는지 알고, 지금 BS 에 붙어 있는 채로 새 BS 와도 통신을 시작한다. 이웃 cell 이 **같은 주파수 band(reuse factor 1)** 를 쓰니 새 BS 와 통신하려고 주파수를 바꿀 필요도 없다.",
+       "explain": "핵심 두 문장: ① 모든 BS 가 pilot channel 을 방송 ② MS 가 이웃 cell 의 pilot 을 감지. reuse factor 1 과의 연결은 (d) 와 이어지는 보충이다.",
+       "src": "PS1 1(e)",
+       "wiki": "IS-95 soft handoff",
+       "tags": [
+        "IS-95 soft handoff"
+       ],
+       "prof": true,
+       "introCard": 1
+      }
+     ],
+     "intro": [
+      {
+       "title": "GSM bit rate 세 단계",
+       "body": "channel rate = multiframe 의 모든 비트 / 120 ms = 26 × 8 × 156.25 / 0.12 ≈ **270.8 kbps**. 한 사용자 몫 = frame 마다 slot 1 개 → 26 × 156.25 / 0.12 ≈ **33.85 kbps** (= 270.8 / 8). user data = 24 traffic frames × 65 bits / 0.12 = **13 kbps**, 효율 13 / 33.85 = 38.4 %.",
+       "src": "PS1 1(a)–(c) · CH05(1) GSM"
+      },
+      {
+       "title": "reuse factor 와 handoff",
+       "body": "AMPS 는 **주파수(FDMA)** 로 사용자를 나눠 이웃 cell 이 같은 주파수면 경계에서 co-channel interference → reuse 7. IS-95 는 **code(CDMA·DSSS)** 로 나눠 이웃 cell 신호가 noise 처럼 보일 뿐 → reuse 1. hard = BS 1 개와만, soft = BS 2 개와 동시에. IS-95 soft handoff 는 **pilot channel** (모든 BS 가 방송, MS 가 이웃 pilot 감지) 덕분.",
+       "src": "PS1 1(d)(e) · CH05(1)"
+      }
+     ]
+    },
+    {
+     "id": "u13b",
+     "title": "PS1 2. 위성 궤도와 delay",
+     "items": [
+      {
+       "id": "u13b-01",
+       "type": "num",
+       "q": "Use Kepler's law, Period (s) = C × distance^1.5 with C ≈ 1/100, where the distance (km) is measured from the center of the Earth. Assume the radius of the Earth is 6,378 km and the speed of light is 3 × 10^8 m/s.\n(a) A Starlink satellite orbits at an altitude of 550 km above the surface of the Earth. Find its period in minutes. (분 단위 숫자, 소수 첫째 자리)",
+       "answer": 96.1,
+       "unit": "min",
+       "tol": 0.01,
+       "explain": "distance 는 지구 **중심**에서 잰다: d = 550 + 6,378 = **6,928 km**. √6,928 ≈ 83.235 → 6,928^1.5 ≈ 576,649. Period = 576,649 / 100 ≈ 5,766.5 s → / 60 ≈ **96.1 min** (LEO 주기 90–120 min 안). 6,378 을 빼먹으면 129 s 가 나오는데 2 분 궤도는 있을 수 없으니 바로 틀린 줄 안다.",
+       "src": "PS1 2(a)",
+       "wiki": "Kepler's law",
+       "tags": [
+        "Kepler's law"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13b-02",
+       "type": "num",
+       "q": "Use Kepler's law, Period (s) = C × distance^1.5 with C ≈ 1/100, where the distance (km) is measured from the center of the Earth. Assume the radius of the Earth is 6,378 km and the speed of light is 3 × 10^8 m/s.\n(b) A GEO satellite must have the same period as the rotation of the Earth (24 hours). Find its altitude above the surface of the Earth. (km 단위 정수)",
+       "answer": 35728,
+       "unit": "km",
+       "tol": 0.001,
+       "explain": "Period = 24 × 3,600 = 86,400 s = (1/100) × d^1.5 → d^1.5 = 8,640,000 → d = 8,640,000^(2/3) ≈ (205.197)² ≈ **42,106 km**. 고도 h = 42,106 − 6,378 ≈ **35,728 km**. 흔히 아는 35,786 km 와 58 km(0.16 %) 차이는 C ≈ 1/100 근사 때문이다 — 답안에 한 줄 적는다.",
+       "src": "PS1 2(b)",
+       "wiki": "Example 5.2 정지궤도 주기",
+       "tags": [
+        "Example 5.2 정지궤도 주기"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13b-03",
+       "type": "num",
+       "q": "Two ground stations communicate through one satellite located directly above them (Earth → satellite → Earth). Ignoring all delays other than propagation (speed of light 3 × 10^8 m/s), find the one-way delay for (i) the LEO satellite at an altitude of 550 km. (ms 단위 숫자, 소수 둘째 자리)",
+       "answer": 3.67,
+       "unit": "ms",
+       "tol": 0.01,
+       "explain": "위성이 바로 위에 있으니 지상–위성 거리 = 고도 h (여기선 지구 반지름을 더하지 않는다). one-way = 올라가기 + 내려오기 = 2h = 1,100 km = 1.1 × 10^6 m. 1.1 × 10^6 / (3 × 10^8) = 3.67 × 10^-3 s ≈ **3.67 ms**.",
+       "src": "PS1 2(c)(i)",
+       "wiki": "LEO",
+       "tags": [
+        "LEO"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13b-04",
+       "type": "num",
+       "q": "Two ground stations communicate through one satellite located directly above them (Earth → satellite → Earth). Ignoring all delays other than propagation (speed of light 3 × 10^8 m/s), find the one-way delay for (ii) a GEO satellite at 35,786 km. (ms 단위 숫자, 소수 첫째 자리)",
+       "answer": 238.6,
+       "unit": "ms",
+       "tol": 0.01,
+       "explain": "2 × 35,786 km = 71,572 km = 7.1572 × 10^7 m. 7.1572 × 10^7 / (3 × 10^8) = 0.2386 s ≈ **238.6 ms**. 검산: LEO 3.67 ms 와의 비 ≈ 65 = 35,786 / 550 ✓.",
+       "src": "PS1 2(c)(ii)",
+       "wiki": "GEO",
+       "tags": [
+        "GEO"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13b-05",
+       "type": "sa",
+       "q": "Two ground stations communicate through one satellite located directly above them. The one-way propagation delay (Earth → satellite → Earth) is about 3.67 ms through a LEO satellite at 550 km and about 238.6 ms through a GEO satellite at 35,786 km. Which one is more suitable for interactive applications such as video calls? (LEO 또는 GEO)",
+       "answer": "LEO",
+       "alts": [
+        "LEO satellite",
+        "the LEO satellite",
+        "the LEO",
+        "LEO (i)",
+        "저궤도",
+        "저궤도 위성"
+       ],
+       "explain": "**LEO**. GEO 는 propagation 만으로 one-way 약 239 ms(왕복 약 477 ms)가 더해져 대화에서 서로 말이 겹친다. LEO 는 몇 ms 라 느껴지지 않는다. (참고: ITU-T G.114 의 대화 기준 one-way 150 ms — 슬라이드 밖 보충)",
+       "src": "PS1 2(c)",
+       "wiki": "LEO",
+       "tags": [
+        "LEO"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13b-06",
+       "type": "sa",
+       "q": "A LEO satellite at an altitude of 550 km has a period of about 96 minutes, so it moves quickly relative to the ground and stays in view of a user for only a few minutes.\n(d) Which operation in cellular telephony is needed for a LEO system to provide continuous service?",
+       "answer": "handoff",
+       "alts": [
+        "handover",
+        "hand off",
+        "hand over",
+        "handoff (handover)",
+        "handover (handoff)",
+        "핸드오프",
+        "핸드오버"
+       ],
+       "explain": "**handoff**. frequency reuse(주파수 나눠 쓰기)·발신/수신(paging, 통화 시작)·roaming(다른 사업자 망)은 \"통화 중에 연결을 옮기는\" 일이 아니다. \"moves quickly\" + \"continuous service\" 가 가리키는 것은 handoff 하나.",
+       "src": "PS1 2(d)",
+       "wiki": "handoff",
+       "tags": [
+        "handoff"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13b-07",
+       "type": "essay",
+       "q": "A LEO satellite at an altitude of 550 km has a period of about 96 minutes, so it moves quickly relative to the ground and stays in view of a user for only a few minutes. A LEO system needs the cellular operation called handoff to provide continuous service.\n(d) Briefly explain why.",
+       "answer": "셀룰러의 handoff 는 사용자가 cell 을 옮길 때 통화를 **끊지 않고 BS 를 바꿔 주는** 동작이다. LEO 는 역할이 뒤집혀 **위성(BS 역할)과 footprint(cell 역할)가 움직인다** — 주기 약 96 분이라 사용자가 가만히 있어도 한 위성이 몇 분만 보인다. 통화·세션을 이어 가려면 **떠나는 위성에서 새로 보이는 다음 위성으로(그리고 위성의 beam 사이에서) 연결을 넘겨야** 하므로 handoff 가 필요하다.",
+       "explain": "셀룰러: MS 가 움직이고 BS 는 고정 / LEO: 위성과 footprint 가 움직인다 — 이 차이를 한 문장 넣으면 좋다.",
+       "src": "PS1 2(d)",
+       "wiki": "footprint",
+       "tags": [
+        "footprint"
+       ],
+       "prof": true,
+       "introCard": 1
+      }
+     ],
+     "intro": [
+      {
+       "title": "Kepler 식은 지구 중심부터",
+       "body": "Period (s) = (1/100) × d^1.5, **d = 고도 + 6,378 km**. LEO 550 km → d = 6,928 → 약 96 min. GEO 는 Period = 86,400 s 에서 거꾸로 d = 8,640,000^(2/3) ≈ 42,106 → 고도 ≈ 35,728 km (C 근사 때문에 35,786 과 조금 다름).",
+       "src": "PS1 2(a)(b) · CH05(2)"
+      },
+      {
+       "title": "위성 delay 와 handoff",
+       "body": "위성이 바로 위면 지상–위성 거리 = **고도** (반지름 안 더함). one-way = 2h / c: LEO 550 km ≈ 3.67 ms, GEO 35,786 km ≈ 238.6 ms → interactive 는 LEO. LEO 는 위성·footprint 가 움직여 몇 분만 보이니 다음 위성으로 넘기는 **handoff** 가 필요.",
+       "src": "PS1 2(c)(d) · CH05(2)"
+      }
+     ]
+    },
+    {
+     "id": "u13c",
+     "title": "PS1 3. delay · packet switching · IP 서비스",
+     "items": [
+      {
+       "id": "u13c-01",
+       "type": "num",
+       "q": "A 1,500-byte packet travels from a source to a destination through 3 routers. Every link has a length of 200 km, and the propagation speed is 2 × 10^8 m/s. The processing delay is 50 µs at each router and at the destination, and the queuing delay is 0.5 ms at each router. Every link has a transmission rate of 10 Mbps.\n(a) Find the total delay. (ms 단위 숫자)",
+       "answer": 10.5,
+       "unit": "ms",
+       "tol": 0,
+       "explain": "n = 3 routers → n + 1 = **4 links**. L = 1,500 × 8 = 12,000 bits.\nDelay_tr = 12,000 / 10^7 = **1.2 ms**, Delay_pg = 200 × 10^3 / (2 × 10^8) = **1.0 ms**, Delay_pr = **0.05 ms** (3 routers + destination = 4 번), Delay_qu = **0.5 ms** (routers 에서만 3 번).\nTotal = (n + 1)(tr + pg + pr) + n × qu = 4 × (1.2 + 1.0 + 0.05) + 3 × 0.5 = 9.0 + 1.5 = **10.5 ms**. queuing 을 4 번 곱하면 11.0 ms (틀림).",
+       "src": "PS1 3(a)",
+       "wiki": "total delay 공식",
+       "tags": [
+        "total delay 공식"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13c-02",
+       "type": "num",
+       "q": "A 1,500-byte packet travels from a source to a destination through 3 routers. Every link has a length of 200 km, and the propagation speed is 2 × 10^8 m/s. The processing delay is 50 µs at each router and at the destination, and the queuing delay is 0.5 ms at each router. The transmission rate of every link is 100 Mbps.\n(b) Find the total delay. (ms 단위 숫자)",
+       "answer": 6.18,
+       "unit": "ms",
+       "tol": 0,
+       "explain": "transmission delay 만 바뀐다: 12,000 / 10^8 = **0.12 ms**. Total = 4 × (0.12 + 1.0 + 0.05) + 3 × 0.5 = 4.68 + 1.5 = **6.18 ms**. 검산: 10 Mbps 일 때 10.5 ms − 6.18 = 4.32 = 4 × (1.2 − 0.12) ✓.",
+       "src": "PS1 3(b)",
+       "wiki": "total delay 공식",
+       "tags": [
+        "total delay 공식"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13c-03",
+       "type": "sa",
+       "q": "A 1,500-byte packet travels from a source to a destination through 3 routers. Every link has a length of 200 km, and the propagation speed is 2 × 10^8 m/s. The processing delay is 50 µs at each router and at the destination, and the queuing delay is 0.5 ms at each router. The transmission rate of every link is 100 Mbps (total delay 6.18 ms).\n(b) Which delay component now contributes the most? (영어 이름)",
+       "answer": "propagation delay",
+       "alts": [
+        "propagation",
+        "propagation delay (4 ms)",
+        "propagation delay (4.0 ms)",
+        "the propagation delay",
+        "전파 지연",
+        "Delay_pg",
+        "propagation time"
+       ],
+       "explain": "성분: transmission 4 × 0.12 = 0.48 ms, **propagation 4 × 1.0 = 4.0 ms (약 65 %)**, processing 4 × 0.05 = 0.2 ms, queuing 3 × 0.5 = 1.5 ms. 10 Mbps 일 때는 transmission 4.8 ms 가 가장 컸지만 rate 를 10 배 올리니 줄었다. propagation 은 거리와 전파 속도로만 정해져 rate 와 무관하다.",
+       "src": "PS1 3(b)",
+       "wiki": "propagation delay",
+       "tags": [
+        "propagation delay"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13c-04",
+       "type": "num",
+       "q": "A path consists of three links with rates of 10 Mbps, 2 Mbps, and 5 Mbps.\n(c) What is the throughput of the path? (Mbps 단위 숫자)",
+       "answer": 2,
+       "unit": "Mbps",
+       "tol": 0,
+       "explain": "throughput = min(10, 2, 5) = **2 Mbps**. 가장 가는 관(2-Mbps link, bottleneck)이 전체 흐름을 정한다.",
+       "src": "PS1 3(c)",
+       "wiki": "bottleneck",
+       "tags": [
+        "bottleneck"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13c-05",
+       "type": "num",
+       "q": "A path consists of three links with rates of 10 Mbps, 2 Mbps, and 5 Mbps.\n(c) How long does it take to send a 5-MB file (1 MB = 10^6 bytes)? Ignore all delays other than this. (초 단위 숫자)",
+       "answer": 20,
+       "unit": "s",
+       "tol": 0,
+       "explain": "throughput = bottleneck 2 Mbps. 5 MB = 5 × 10^6 × 8 = 4 × 10^7 bits. 4 × 10^7 / (2 × 10^6) = **20 s**.",
+       "src": "PS1 3(c)",
+       "wiki": "throughput",
+       "tags": [
+        "throughput"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13c-06",
+       "type": "essay",
+       "q": "A message is divided into 4 packets. While the packets are in transit, one router on the path fails.\n(d) Compare what happens to the remaining packets under the datagram approach and under the virtual-circuit approach.",
+       "answer": "두 방식 공통: 이미 고장 router 를 지난 packet 은 도착, **고장 router 안에 있던 packet 은 잃어버림**.\n**Datagram**: packet 마다 독립적으로 목적지 주소로 next hop 을 고른다 → routing table 이 고장을 피하도록 갱신되면 **남은 packet 은 다른 경로로 그냥 간다** (setup 불필요). 잃은 packet 은 IP 가 복구하지 않음(best effort) → TCP 등 상위 계층이 재전송.\n**Virtual circuit**: 모든 packet 이 미리 setup 한 한 경로를 **VCI** 로 따라간다 → 고장으로 **circuit 이 끊겨** 남은 packet 은 못 간다. 다른 경로의 router 에는 이 VCI 항목이 없으니 바로 돌아갈 수도 없고, **새 VC 를 setup** 한 뒤에야 보낼 수 있다.",
+       "explain": "고장 router 안의 packet 은 두 방식 모두 잃는다는 점을 빼먹으면 한쪽이 완벽한 것처럼 써진다. 진짜 차이는 \"남은 packet\" — datagram 은 바로 우회, VC 는 setup 부터 다시.",
+       "src": "PS1 3(d)",
+       "wiki": "datagram approach",
+       "tags": [
+        "datagram approach"
+       ],
+       "prof": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13c-07",
+       "type": "essay",
+       "q": "A message is divided into 4 packets and sent through a packet-switched network.\n(d) Explain why packets may arrive out of order only in the datagram approach (not in the virtual-circuit approach).",
+       "answer": "**Datagram**: 같은 message 의 packet 이라도 **packet 마다 경로가 다를 수 있고**, 경로마다 hop 수·queuing delay 가 달라 **나중에 보낸 packet 이 먼저 도착**할 수 있다 (router 고장 뒤 우회한 packet 도 앞서거나 뒤처질 수 있음).\n**Virtual circuit**: 모든 packet 이 **같은 경로·같은 router·같은 queue** 를 보낸 순서대로 지나가므로 순서대로 도착한다.",
+       "explain": "비교표의 \"Path of packets: may differ per packet\" 줄과 \"Arrival order\" 줄을 이어 쓰면 된다.",
+       "src": "PS1 3(d)",
+       "wiki": "virtual-circuit approach",
+       "tags": [
+        "virtual-circuit approach"
+       ],
+       "prof": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13c-08",
+       "type": "essay",
+       "q": "An IPv4 router receives a datagram whose payload was corrupted on the previous link, but whose header is intact.\n(e) Will IP detect this error? Explain.",
+       "answer": "**못 찾는다.** IPv4 **header checksum 은 header 만** 덮고 payload 는 안 덮는다. router 는 header checksum 을 다시 계산해 header 가 맞으니 손상된 payload 그대로 forward 한다. header 만 검사하는 이유: header 는 router 마다 바뀌어(**TTL 감소**, fragmentation 필드) hop 마다 checksum 을 다시 계산해야 하므로 20–60 byte header 만 빨리 본다. 또 IP 는 **best effort** — header 오류도 찾아서 버릴 뿐(ICMP 보고) 복구하지 않는다.",
+       "explain": "IP 의 error control 그림: header 는 \"checked\", payload 는 \"not checked by IP\". 이유는 \"Recalculated at every router (e.g., TTL changes)\".",
+       "src": "PS1 3(e)",
+       "wiki": "header checksum",
+       "tags": [
+        "header checksum"
+       ],
+       "prof": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13c-09",
+       "type": "sa",
+       "q": "An IPv4 router receives a datagram whose payload was corrupted on the previous link, but whose header is intact. IP does not detect this error.\n(e) State which layer is responsible for detecting it (end to end).",
+       "answer": "transport layer",
+       "alts": [
+        "transport",
+        "the transport layer",
+        "transport layer (TCP/UDP checksum)",
+        "transport (TCP/UDP)",
+        "전송 계층",
+        "전송계층",
+        "layer 4",
+        "L4",
+        "TCP"
+       ],
+       "explain": "**transport layer** — TCP/UDP checksum 이 segment 전체(header + data)를 덮으니 목적지 host 가 손상을 찾고, TCP 는 재전송으로 복구한다. ⚠️ 해설의 가정: \"corrupted on the previous link\" 라서 hop 단위로는 **data-link layer CRC** 도 frame 을 버릴 수 있다. 하지만 이미 IP 까지 올라온 datagram 이라면 남는 검사는 목적지의 transport layer 뿐 → 답은 transport, data-link 는 괄호로 덧붙인다.",
+       "src": "PS1 3(e)",
+       "wiki": "IP의 error control",
+       "tags": [
+        "IP의 error control"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      }
+     ],
+     "intro": [
+      {
+       "title": "total delay 공식",
+       "body": "n 개 router → n + 1 link. Total = (n + 1)(tr + pg + pr) + n × qu. tr = L / rate, pg = 거리 / 전파 속도. **queuing 은 router 에서만(n 번)**, processing 은 router + destination (n + 1 번). rate 를 올리면 tr 만 줄고 pg 는 그대로. throughput = **가장 느린 link** (bottleneck).",
+       "src": "PS1 3(a)–(c) · CH07(1)"
+      },
+      {
+       "title": "datagram vs VC, IP checksum",
+       "body": "datagram: packet 마다 경로 선택 → 고장 시 남은 packet 은 우회, 순서가 바뀔 수 있음. VC: 미리 정한 경로(VCI) → 고장 시 circuit 이 끊겨 새로 setup, 순서 유지. 두 방식 모두 고장 router 안의 packet 은 잃음. IPv4 **header checksum 은 header 만** → payload 오류는 **transport layer** 가 찾는다.",
+       "src": "PS1 3(d)(e) · CH07(1)"
+      }
+     ]
+    },
+    {
+     "id": "u13d",
+     "title": "PS1 4. CIDR · subnetting · aggregation",
+     "items": [
+      {
+       "id": "u13d-01",
+       "type": "sa",
+       "q": "An address in a block is given as 205.16.37.39/28.\n(a)(i) Find the address mask in dotted-decimal notation.",
+       "answer": "255.255.255.240",
+       "explain": "/28 → 1 이 28 개, 0 이 4 개: 11111111.11111111.11111111.1111**0000** = **255.255.255.240**.",
+       "src": "PS1 4(a)(i)",
+       "wiki": "address mask",
+       "tags": [
+        "address mask"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13d-02",
+       "type": "num",
+       "q": "An address in a block is given as 205.16.37.39/28.\n(a)(ii) Find the number of addresses in the block.",
+       "answer": 16,
+       "tol": 0,
+       "explain": "N = 2^(32 − 28) = 2^4 = **16**.",
+       "src": "PS1 4(a)(ii)",
+       "wiki": "block의 세 가지 정보",
+       "tags": [
+        "block의 세 가지 정보"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13d-03",
+       "type": "sa",
+       "q": "An address in a block is given as 205.16.37.39/28.\n(a)(iii) Find the first address. (dotted-decimal 로 입력)",
+       "answer": "205.16.37.32",
+       "alts": [
+        "205.16.37.32/28"
+       ],
+       "explain": "first = address AND mask. 앞 세 byte 는 mask 255 라 그대로. 마지막 byte: 39 = 0010 0111, mask 1111 0000 → AND = 0010 0000 = **32** → **205.16.37.32**. 검산: 32 ÷ 16 = 2 ✓.",
+       "src": "PS1 4(a)(iii)",
+       "wiki": "block의 세 가지 정보",
+       "tags": [
+        "block의 세 가지 정보"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13d-04",
+       "type": "sa",
+       "q": "An address in a block is given as 205.16.37.39/28.\n(a)(iv) Find the last address. (dotted-decimal 로 입력)",
+       "answer": "205.16.37.47",
+       "alts": [
+        "205.16.37.47/28"
+       ],
+       "explain": "last = address OR (NOT mask). 마지막 byte: 39 = 0010 0111, NOT mask = 0000 1111 → OR = 0010 1111 = **47** → **205.16.37.47**. 검산: 47 − 32 + 1 = 16 = N ✓.",
+       "src": "PS1 4(a)(iv)",
+       "wiki": "block의 세 가지 정보",
+       "tags": [
+        "block의 세 가지 정보"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13d-05",
+       "type": "sa",
+       "q": "(b) Which of the following can be the first address of a CIDR block?\n① 200.1.4.0/22\n② 200.1.6.0/22\n③ 150.20.33.96/27\n④ 150.20.33.80/27\n(가능한 번호를 쉼표로, 예: 1, 2)",
+       "answer": "1, 3",
+       "alts": [
+        "①, ③",
+        "①③",
+        "1 and 3",
+        "① and ③",
+        "3, 1",
+        "③, ①",
+        "1 3",
+        "1·3",
+        "①·③",
+        "(1), (3)"
+       ],
+       "explain": "first address = **host 비트(32 − n 개)가 모두 0**.\n① /22, host 10 bits = 셋째 byte 아래 2 bits + 넷째 byte. 4 = 0000 01|00, 0 → 모두 0 → 가능.\n② 6 = 0000 01|**10** → host bit 1 → 불가.\n③ /27, host 5 bits. 96 = 011|0 0000 → 가능 (96 ÷ 32 = 3).\n④ 80 = 010|**1** 0000 → 불가 (80 ÷ 32 = 2.5).\n→ **① 과 ③**.",
+       "src": "PS1 4(b)",
+       "wiki": "CIDR",
+       "tags": [
+        "CIDR"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13d-06",
+       "type": "essay",
+       "q": "(b) Among ① 200.1.4.0/22, ② 200.1.6.0/22, ③ 150.20.33.96/27, ④ 150.20.33.80/27, only ① and ③ can be the first address of a CIDR block. For each invalid one (② and ④), explain why (show the binary).",
+       "answer": "first address 는 **host 비트가 모두 0** 이어야 한다.\n② 200.1.6.0/22: host 비트 = 셋째 byte 아래 2 bits + 넷째 byte. 6 = 0000 01**10** → host 비트에 1 → 불가. (6 AND 1111 1100 = 4 → 이 주소는 block **200.1.4.0/22** 안에 있다; /22 block 크기 1,024 = 셋째 byte 4 칸인데 6 은 4 의 배수가 아님)\n④ 150.20.33.80/27: host 비트 = 넷째 byte 아래 5 bits. 80 = 010**1 0000** → host 비트에 1 → 불가. (80 AND 1110 0000 = 64 → block **150.20.33.64/27** 안; 80 은 block 크기 32 로 나누어떨어지지 않음)",
+       "explain": "이유(\"host bits are not all 0\")와 2진수를 같이 적는다.",
+       "src": "PS1 4(b)",
+       "wiki": "CIDR",
+       "tags": [
+        "CIDR"
+       ],
+       "prof": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13d-07",
+       "type": "num",
+       "q": "An organization is granted the block 130.56.16.0/22. It needs four subblocks with 300, 200, 100, and 50 addresses. Design the subblocks: round each need up to a power of 2 and allocate the largest first, contiguously from the start of the block. (network·broadcast 주소를 빼지 않고 센다.)\nSubblock 1 needs 300 addresses. How many addresses are allocated to it?",
+       "answer": 512,
+       "tol": 0,
+       "explain": "300 을 2 의 거듭제곱으로 올림 → 2^9 = **512**.",
+       "src": "PS1 4(c)",
+       "wiki": "subnetting",
+       "tags": [
+        "subnetting"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13d-08",
+       "type": "num",
+       "q": "An organization is granted the block 130.56.16.0/22. It needs four subblocks with 300, 200, 100, and 50 addresses. Design the subblocks: round each need up to a power of 2 and allocate the largest first, contiguously from the start of the block. (network·broadcast 주소를 빼지 않고 센다.)\nSubblock 1 needs 300 addresses. What is its prefix length n (/n)? (숫자만)",
+       "answer": 23,
+       "tol": 0,
+       "explain": "512 = 2^9 → prefix = 32 − 9 = **/23**.",
+       "src": "PS1 4(c)",
+       "wiki": "subnetting",
+       "tags": [
+        "subnetting"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13d-09",
+       "type": "sa",
+       "q": "An organization is granted the block 130.56.16.0/22. It needs four subblocks with 300, 200, 100, and 50 addresses. Design the subblocks: round each need up to a power of 2 and allocate the largest first, contiguously from the start of the block. (network·broadcast 주소를 빼지 않고 센다.)\nSubblock 1 needs 300 addresses. Find its first address. (dotted-decimal)",
+       "answer": "130.56.16.0",
+       "alts": [
+        "130.56.16.0/23"
+       ],
+       "explain": "가장 큰 것부터 block 처음에: **130.56.16.0/23**. 정렬 검산: 뒤 두 byte 를 한 수로 16 × 256 + 0 = 4,096, 4,096 ÷ 512 = 8 ✓.",
+       "src": "PS1 4(c)",
+       "wiki": "Example 7.5 subnet 설계",
+       "tags": [
+        "Example 7.5 subnet 설계"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13d-10",
+       "type": "sa",
+       "q": "An organization is granted the block 130.56.16.0/22. It needs four subblocks with 300, 200, 100, and 50 addresses. Design the subblocks: round each need up to a power of 2 and allocate the largest first, contiguously from the start of the block. (network·broadcast 주소를 빼지 않고 센다.)\nSubblock 1 needs 300 addresses. Find its last address. (dotted-decimal)",
+       "answer": "130.56.17.255",
+       "alts": [
+        "130.56.17.255/23"
+       ],
+       "explain": "last = first + 512 − 1: 16.0 + 511 → 16.255 다음 17.0 … **130.56.17.255**.",
+       "src": "PS1 4(c)",
+       "wiki": "Example 7.5 subnet 설계",
+       "tags": [
+        "Example 7.5 subnet 설계"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13d-11",
+       "type": "num",
+       "q": "An organization is granted the block 130.56.16.0/22. It needs four subblocks with 300, 200, 100, and 50 addresses. Design the subblocks: round each need up to a power of 2 and allocate the largest first, contiguously from the start of the block. (network·broadcast 주소를 빼지 않고 센다.)\nSubblock 2 needs 200 addresses. How many addresses are allocated to it?",
+       "answer": 256,
+       "tol": 0,
+       "explain": "200 → 2^8 = **256**.",
+       "src": "PS1 4(c)",
+       "wiki": "subnetting",
+       "tags": [
+        "subnetting"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13d-12",
+       "type": "num",
+       "q": "An organization is granted the block 130.56.16.0/22. It needs four subblocks with 300, 200, 100, and 50 addresses. Design the subblocks: round each need up to a power of 2 and allocate the largest first, contiguously from the start of the block. (network·broadcast 주소를 빼지 않고 센다.)\nSubblock 2 needs 200 addresses. What is its prefix length n (/n)? (숫자만)",
+       "answer": 24,
+       "tol": 0,
+       "explain": "256 = 2^8 → 32 − 8 = **/24**.",
+       "src": "PS1 4(c)",
+       "wiki": "subnetting",
+       "tags": [
+        "subnetting"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13d-13",
+       "type": "sa",
+       "q": "An organization is granted the block 130.56.16.0/22. It needs four subblocks with 300, 200, 100, and 50 addresses. Design the subblocks: round each need up to a power of 2 and allocate the largest first, contiguously from the start of the block. (network·broadcast 주소를 빼지 않고 센다.)\nSubblock 1 (300 addresses) = 130.56.16.0/23 (130.56.16.0 – 130.56.17.255).\nFind the first address of subblock 2 (200 addresses). (dotted-decimal)",
+       "answer": "130.56.18.0",
+       "alts": [
+        "130.56.18.0/24"
+       ],
+       "explain": "subblock 1 이 17.255 에서 끝나니 다음 주소 **130.56.18.0**. 정렬: 18 × 256 = 4,608 ÷ 256 = 18 ✓.",
+       "src": "PS1 4(c)",
+       "wiki": "Example 7.5 subnet 설계",
+       "tags": [
+        "Example 7.5 subnet 설계"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13d-14",
+       "type": "sa",
+       "q": "An organization is granted the block 130.56.16.0/22. It needs four subblocks with 300, 200, 100, and 50 addresses. Design the subblocks: round each need up to a power of 2 and allocate the largest first, contiguously from the start of the block. (network·broadcast 주소를 빼지 않고 센다.)\nSubblock 1 (300 addresses) = 130.56.16.0/23 (130.56.16.0 – 130.56.17.255).\nFind the last address of subblock 2 (200 addresses). (dotted-decimal)",
+       "answer": "130.56.18.255",
+       "alts": [
+        "130.56.18.255/24"
+       ],
+       "explain": "subblock 2 = 256 개 /24, first 130.56.18.0 → last = 18.0 + 255 = **130.56.18.255**.",
+       "src": "PS1 4(c)",
+       "wiki": "Example 7.5 subnet 설계",
+       "tags": [
+        "Example 7.5 subnet 설계"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13d-15",
+       "type": "num",
+       "q": "An organization is granted the block 130.56.16.0/22. It needs four subblocks with 300, 200, 100, and 50 addresses. Design the subblocks: round each need up to a power of 2 and allocate the largest first, contiguously from the start of the block. (network·broadcast 주소를 빼지 않고 센다.)\nSubblock 3 needs 100 addresses. How many addresses are allocated to it?",
+       "answer": 128,
+       "tol": 0,
+       "explain": "100 → 2^7 = **128**.",
+       "src": "PS1 4(c)",
+       "wiki": "subnetting",
+       "tags": [
+        "subnetting"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13d-16",
+       "type": "num",
+       "q": "An organization is granted the block 130.56.16.0/22. It needs four subblocks with 300, 200, 100, and 50 addresses. Design the subblocks: round each need up to a power of 2 and allocate the largest first, contiguously from the start of the block. (network·broadcast 주소를 빼지 않고 센다.)\nSubblock 3 needs 100 addresses. What is its prefix length n (/n)? (숫자만)",
+       "answer": 25,
+       "tol": 0,
+       "explain": "128 = 2^7 → 32 − 7 = **/25**.",
+       "src": "PS1 4(c)",
+       "wiki": "subnetting",
+       "tags": [
+        "subnetting"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13d-17",
+       "type": "sa",
+       "q": "An organization is granted the block 130.56.16.0/22. It needs four subblocks with 300, 200, 100, and 50 addresses. Design the subblocks: round each need up to a power of 2 and allocate the largest first, contiguously from the start of the block. (network·broadcast 주소를 빼지 않고 센다.)\nSubblock 1 (300 addresses) = 130.56.16.0/23 (130.56.16.0 – 130.56.17.255).\nSubblock 2 (200 addresses) = 130.56.18.0/24 (130.56.18.0 – 130.56.18.255).\nFind the first address of subblock 3 (100 addresses). (dotted-decimal)",
+       "answer": "130.56.19.0",
+       "alts": [
+        "130.56.19.0/25"
+       ],
+       "explain": "subblock 2 가 18.255 에서 끝나니 **130.56.19.0**. 정렬: 19 × 256 = 4,864 ÷ 128 = 38 ✓.",
+       "src": "PS1 4(c)",
+       "wiki": "Example 7.5 subnet 설계",
+       "tags": [
+        "Example 7.5 subnet 설계"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13d-18",
+       "type": "sa",
+       "q": "An organization is granted the block 130.56.16.0/22. It needs four subblocks with 300, 200, 100, and 50 addresses. Design the subblocks: round each need up to a power of 2 and allocate the largest first, contiguously from the start of the block. (network·broadcast 주소를 빼지 않고 센다.)\nSubblock 1 (300 addresses) = 130.56.16.0/23 (130.56.16.0 – 130.56.17.255).\nSubblock 2 (200 addresses) = 130.56.18.0/24 (130.56.18.0 – 130.56.18.255).\nFind the last address of subblock 3 (100 addresses). (dotted-decimal)",
+       "answer": "130.56.19.127",
+       "alts": [
+        "130.56.19.127/25"
+       ],
+       "explain": "subblock 3 = 128 개 /25, first 130.56.19.0 → 19.0 + 127 = **130.56.19.127**.",
+       "src": "PS1 4(c)",
+       "wiki": "Example 7.5 subnet 설계",
+       "tags": [
+        "Example 7.5 subnet 설계"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13d-19",
+       "type": "num",
+       "q": "An organization is granted the block 130.56.16.0/22. It needs four subblocks with 300, 200, 100, and 50 addresses. Design the subblocks: round each need up to a power of 2 and allocate the largest first, contiguously from the start of the block. (network·broadcast 주소를 빼지 않고 센다.)\nSubblock 4 needs 50 addresses. How many addresses are allocated to it?",
+       "answer": 64,
+       "tol": 0,
+       "explain": "50 → 2^6 = **64**.",
+       "src": "PS1 4(c)",
+       "wiki": "subnetting",
+       "tags": [
+        "subnetting"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13d-20",
+       "type": "num",
+       "q": "An organization is granted the block 130.56.16.0/22. It needs four subblocks with 300, 200, 100, and 50 addresses. Design the subblocks: round each need up to a power of 2 and allocate the largest first, contiguously from the start of the block. (network·broadcast 주소를 빼지 않고 센다.)\nSubblock 4 needs 50 addresses. What is its prefix length n (/n)? (숫자만)",
+       "answer": 26,
+       "tol": 0,
+       "explain": "64 = 2^6 → 32 − 6 = **/26**.",
+       "src": "PS1 4(c)",
+       "wiki": "subnetting",
+       "tags": [
+        "subnetting"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13d-21",
+       "type": "sa",
+       "q": "An organization is granted the block 130.56.16.0/22. It needs four subblocks with 300, 200, 100, and 50 addresses. Design the subblocks: round each need up to a power of 2 and allocate the largest first, contiguously from the start of the block. (network·broadcast 주소를 빼지 않고 센다.)\nSubblock 1 (300 addresses) = 130.56.16.0/23 (130.56.16.0 – 130.56.17.255).\nSubblock 2 (200 addresses) = 130.56.18.0/24 (130.56.18.0 – 130.56.18.255).\nSubblock 3 (100 addresses) = 130.56.19.0/25 (130.56.19.0 – 130.56.19.127).\nFind the first address of subblock 4 (50 addresses). (dotted-decimal)",
+       "answer": "130.56.19.128",
+       "alts": [
+        "130.56.19.128/26"
+       ],
+       "explain": "subblock 3 이 19.127 에서 끝나니 **130.56.19.128**. 정렬: 19 × 256 + 128 = 4,992 ÷ 64 = 78 ✓.",
+       "src": "PS1 4(c)",
+       "wiki": "Example 7.5 subnet 설계",
+       "tags": [
+        "Example 7.5 subnet 설계"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13d-22",
+       "type": "sa",
+       "q": "An organization is granted the block 130.56.16.0/22. It needs four subblocks with 300, 200, 100, and 50 addresses. Design the subblocks: round each need up to a power of 2 and allocate the largest first, contiguously from the start of the block. (network·broadcast 주소를 빼지 않고 센다.)\nSubblock 1 (300 addresses) = 130.56.16.0/23 (130.56.16.0 – 130.56.17.255).\nSubblock 2 (200 addresses) = 130.56.18.0/24 (130.56.18.0 – 130.56.18.255).\nSubblock 3 (100 addresses) = 130.56.19.0/25 (130.56.19.0 – 130.56.19.127).\nFind the last address of subblock 4 (50 addresses). (dotted-decimal)",
+       "answer": "130.56.19.191",
+       "alts": [
+        "130.56.19.191/26"
+       ],
+       "explain": "subblock 4 = 64 개 /26, first 130.56.19.128 → 128 + 63 = **130.56.19.191**.",
+       "src": "PS1 4(c)",
+       "wiki": "Example 7.5 subnet 설계",
+       "tags": [
+        "Example 7.5 subnet 설계"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13d-23",
+       "type": "num",
+       "q": "An organization is granted the block 130.56.16.0/22. It needs four subblocks with 300, 200, 100, and 50 addresses. Design the subblocks: round each need up to a power of 2 and allocate the largest first, contiguously from the start of the block. (network·broadcast 주소를 빼지 않고 센다.)\nSubblock 1 (300 addresses) = 130.56.16.0/23 (130.56.16.0 – 130.56.17.255).\nSubblock 2 (200 addresses) = 130.56.18.0/24 (130.56.18.0 – 130.56.18.255).\nSubblock 3 (100 addresses) = 130.56.19.0/25 (130.56.19.0 – 130.56.19.127).\nSubblock 4 (50 addresses) = 130.56.19.128/26 (130.56.19.128 – 130.56.19.191).\nHow many addresses of the block are left?",
+       "answer": 64,
+       "tol": 0,
+       "explain": "/22 block = 2^10 = 1,024. 쓴 것 512 + 256 + 128 + 64 = 960. 남은 것 1,024 − 960 = **64** (130.56.19.192 – 130.56.19.255).",
+       "src": "PS1 4(c)",
+       "wiki": "subnetting",
+       "tags": [
+        "subnetting"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13d-24",
+       "type": "sa",
+       "q": "An organization is granted the block 130.56.16.0/22. It needs four subblocks with 300, 200, 100, and 50 addresses. Design the subblocks: round each need up to a power of 2 and allocate the largest first, contiguously from the start of the block. (network·broadcast 주소를 빼지 않고 센다.)\nSubblock 1 (300 addresses) = 130.56.16.0/23 (130.56.16.0 – 130.56.17.255).\nSubblock 2 (200 addresses) = 130.56.18.0/24 (130.56.18.0 – 130.56.18.255).\nSubblock 3 (100 addresses) = 130.56.19.0/25 (130.56.19.0 – 130.56.19.127).\nSubblock 4 (50 addresses) = 130.56.19.128/26 (130.56.19.128 – 130.56.19.191).\nThe 64 remaining addresses are 130.56.19.192 – 130.56.19.255. Can they form a single CIDR block? If yes, write it in slash notation (불가능하면 no).",
+       "answer": "130.56.19.192/26",
+       "alts": [
+        "yes, 130.56.19.192/26",
+        "yes 130.56.19.192/26",
+        "yes: 130.56.19.192/26",
+        "o, 130.56.19.192/26",
+        "예, 130.56.19.192/26"
+       ],
+       "explain": "**가능 → 130.56.19.192/26**. 조건 두 개: ① 개수 64 = 2^6 (2 의 거듭제곱) ✓ ② 시작 주소가 64 로 나누어떨어짐: 19 × 256 + 192 = 5,056 ÷ 64 = 79 ✓ (192 = 1100 0000, 아래 6 bits 모두 0). Ex 7.5 에서는 남은 48 개가 2 의 거듭제곱이 아니라 block 이 못 됐다.",
+       "src": "PS1 4(c)",
+       "wiki": "subnetting",
+       "tags": [
+        "subnetting"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13d-25",
+       "type": "sa",
+       "q": "An ISP owns 140.24.7.0/26, 140.24.7.64/26, 140.24.7.128/26, and 140.24.7.192/26.\n(d)(i) Find the single block the ISP can advertise to the rest of the Internet. (slash notation)",
+       "answer": "140.24.7.0/24",
+       "explain": "4 × 64 = 256 = 2^8 개, 140.24.7.0 부터 연속. 넷째 byte 0 = **00**00 0000, 64 = **01**00 0000, 128 = **10**00 0000, 192 = **11**00 0000 → 앞 24 bits 가 공통 → prefix /24, 0 ÷ 256 ✓ → **140.24.7.0/24**.",
+       "src": "PS1 4(d)(i)",
+       "wiki": "address aggregation",
+       "tags": [
+        "address aggregation"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13d-26",
+       "type": "sa",
+       "q": "An ISP owned 140.24.7.0/26, 140.24.7.64/26, 140.24.7.128/26, and 140.24.7.192/26, but 140.24.7.192/26 now belongs to a different ISP. The remaining three blocks are 140.24.7.0/26, 140.24.7.64/26, and 140.24.7.128/26.\n(d)(ii) Can the remaining three blocks be advertised as one block? (yes / no)",
+       "answer": "no",
+       "alts": [
+        "no",
+        "No",
+        "아니오",
+        "아니요",
+        "아님",
+        "불가",
+        "불가능",
+        "cannot",
+        "can't",
+        "x",
+        "false"
+       ],
+       "explain": "**No.** 3 × 64 = 192 개, 192 는 2 의 거듭제곱이 아니라 CIDR block 하나가 될 수 없다. 140.24.7.0/24 로 광고하면 다른 ISP 의 140.24.7.192/26 까지 덮는다.",
+       "src": "PS1 4(d)(ii)",
+       "wiki": "address aggregation",
+       "tags": [
+        "address aggregation"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13d-27",
+       "type": "sa",
+       "q": "An ISP owned 140.24.7.0/26, 140.24.7.64/26, 140.24.7.128/26, and 140.24.7.192/26, but 140.24.7.192/26 now belongs to a different ISP. The remaining three blocks are 140.24.7.0/26, 140.24.7.64/26, and 140.24.7.128/26. They cannot be advertised as one block.\n(d)(ii) Give the smallest set of CIDR blocks that covers exactly these three. (쉼표로 구분)",
+       "answer": "140.24.7.0/25, 140.24.7.128/26",
+       "alts": [
+        "140.24.7.0/25, 140.24.7.128/26",
+        "140.24.7.128/26, 140.24.7.0/25",
+        "{140.24.7.0/25, 140.24.7.128/26}",
+        "140.24.7.0/25 and 140.24.7.128/26",
+        "140.24.7.0/25 + 140.24.7.128/26",
+        "140.24.7.0/25 140.24.7.128/26",
+        "{140.24.7.128/26, 140.24.7.0/25}",
+        "140.24.7.128/26 and 140.24.7.0/25"
+       ],
+       "explain": ".0/26 + .64/26 → 128 개, 시작 0 ÷ 128 ✓ → **140.24.7.0/25**. .128/26 은 .0/25 와 합치려면 /24 가 필요(남의 .192 까지 덮음) → 그대로 **140.24.7.128/26**. 검산 128 + 64 = 192 ✓. ⚠️ \"exactly\" = 주소가 남거나 모자라지 않게 덮는 가장 적은 개수로 읽었다 (실제 Internet 은 /24 + 다른 ISP 의 /26 도 longest mask matching 으로 동작하지만 exactly 조건에 안 맞음).",
+       "src": "PS1 4(d)(ii)",
+       "wiki": "address aggregation",
+       "tags": [
+        "address aggregation"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      }
+     ],
+     "intro": [
+      {
+       "title": "block 세 정보",
+       "body": "/n → mask = 1 이 n 개. N = 2^(32 − n). **first = address AND mask**, **last = address OR (NOT mask)** — 마지막 byte 를 2진수로. first address 가 되려면 **host 비트가 모두 0** (= 시작이 N 으로 나누어떨어짐).",
+       "src": "PS1 4(a)(b) · CH07(2)"
+      },
+      {
+       "title": "subnetting 과 aggregation",
+       "body": "필요 수를 2 의 거듭제곱으로 올리고 **큰 것부터** block 처음에 붙인다 (prefix = 32 − log2 N). 남은 주소가 2 의 거듭제곱이고 시작이 그 크기로 나누어떨어지면 block 하나. aggregation: 연속이고 합이 2^k 이며 시작이 정렬돼야 한 block — 아니면 가장 적은 block 조합으로.",
+       "src": "PS1 4(c)(d) · CH07(2)"
+      }
+     ]
+    },
+    {
+     "id": "u13e",
+     "title": "PS1 5. IPv4 header · fragmentation",
+     "items": [
+      {
+       "id": "u13e-01",
+       "type": "num",
+       "q": "The first 10 bytes of an IPv4 datagram are (in hexadecimal):\n45 00 00 54 1C 46 40 00 40 06\n(a)(i) Find the header length in bytes.",
+       "answer": 20,
+       "unit": "bytes",
+       "tol": 0,
+       "explain": "byte 1 = 0x45 = 0100 0101 → VER = 4, HLEN = 5 → header = 5 × 4 = **20 bytes**.",
+       "src": "PS1 5(a)(i)",
+       "wiki": "HLEN",
+       "tags": [
+        "HLEN"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13e-02",
+       "type": "num",
+       "q": "The first 10 bytes of an IPv4 datagram are (in hexadecimal):\n45 00 00 54 1C 46 40 00 40 06\n(a)(ii) Find the length of the data in bytes.",
+       "answer": 64,
+       "unit": "bytes",
+       "tol": 0,
+       "explain": "byte 3–4 = 0x0054 = 5 × 16 + 4 = 84 = total length. HLEN 5 → header 20 bytes. data = 84 − 20 = **64 bytes**.",
+       "src": "PS1 5(a)(ii)",
+       "wiki": "total length",
+       "tags": [
+        "total length"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13e-03",
+       "type": "num",
+       "q": "The first 10 bytes of an IPv4 datagram are (in hexadecimal):\n45 00 00 54 1C 46 40 00 40 06\n(a)(iii) Find the value of the D bit.",
+       "answer": 1,
+       "tol": 0,
+       "explain": "byte 7–8 = 0x4000 = 0100 0000 0000 0000 = reserved 0 | **D 1** | M 0 | offset 0 0000 0000 0000. D = **1** (do not fragment).",
+       "src": "PS1 5(a)(iii)",
+       "wiki": "flags D와 M",
+       "tags": [
+        "flags D와 M"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13e-04",
+       "type": "num",
+       "q": "The first 10 bytes of an IPv4 datagram are (in hexadecimal):\n45 00 00 54 1C 46 40 00 40 06\n(a)(iii) Find the value of the M bit.",
+       "answer": 0,
+       "tol": 0,
+       "explain": "0x4000 = 0 | 1 | **0** | 0 0000 0000 0000 → M = **0** (more fragments 없음).",
+       "src": "PS1 5(a)(iii)",
+       "wiki": "flags D와 M",
+       "tags": [
+        "flags D와 M"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13e-05",
+       "type": "num",
+       "q": "The first 10 bytes of an IPv4 datagram are (in hexadecimal):\n45 00 00 54 1C 46 40 00 40 06\n(a)(iii) Find the fragmentation offset.",
+       "answer": 0,
+       "tol": 0,
+       "explain": "0x4000 의 아래 13 bits = 0 0000 0000 0000 → offset = **0**.",
+       "src": "PS1 5(a)(iii)",
+       "wiki": "fragmentation offset",
+       "tags": [
+        "fragmentation offset"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13e-06",
+       "type": "sa",
+       "q": "The first 10 bytes of an IPv4 datagram are (in hexadecimal):\n45 00 00 54 1C 46 40 00 40 06\n(a)(iii) Is this datagram a fragment? (yes / no)",
+       "answer": "no",
+       "alts": [
+        "no",
+        "No",
+        "아니오",
+        "아니요",
+        "아님",
+        "불가",
+        "불가능",
+        "cannot",
+        "can't",
+        "x",
+        "false",
+        "not a fragment",
+        "no, not a fragment",
+        "no fragment"
+       ],
+       "explain": "D = 1, M = 0, offset = 0. fragment 인지는 **M 과 offset** 으로 판정: M = 0 이고 offset = 0 → **fragment 아님**. D = 1 은 \"쪼개지 말라\"는 뜻이지 fragment 라는 뜻이 아니다.",
+       "src": "PS1 5(a)(iii)",
+       "wiki": "flags D와 M",
+       "tags": [
+        "flags D와 M"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13e-07",
+       "type": "num",
+       "q": "The first 10 bytes of an IPv4 datagram are (in hexadecimal):\n45 00 00 54 1C 46 40 00 40 06\n(a)(iv) Find the number of hops it can still travel.",
+       "answer": 64,
+       "unit": "hops",
+       "tol": 0,
+       "explain": "byte 9 = 0x40 = 4 × 16 = 64 = TTL → **64 hops**. ⚠️ Example 7.10 이 TTL 01 을 \"only 1 hop\" 으로 읽은 관례를 따랐다 (router 를 무사히 통과하는 횟수로 세면 63 — 답안에 관례 한 줄).",
+       "src": "PS1 5(a)(iv)",
+       "wiki": "TTL",
+       "tags": [
+        "TTL"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13e-08",
+       "type": "sa",
+       "q": "The first 10 bytes of an IPv4 datagram are (in hexadecimal):\n45 00 00 54 1C 46 40 00 40 06\n(a)(v) Find the upper-layer protocol.",
+       "answer": "TCP",
+       "alts": [
+        "TCP (6)",
+        "TCP(6)",
+        "6",
+        "tcp, 6",
+        "transmission control protocol"
+       ],
+       "explain": "byte 10 = 0x06 = 6 → protocol **TCP** (1 = ICMP, 17 = UDP).",
+       "src": "PS1 5(a)(v)",
+       "wiki": "protocol field",
+       "tags": [
+        "protocol field"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13e-09",
+       "type": "sa",
+       "q": "A fragment arrives with M = 1, fragmentation offset = 185, HLEN = 5, and total length = 1,020.\n(b) Is it the first, a middle, or the last fragment?",
+       "answer": "middle",
+       "alts": [
+        "middle fragment",
+        "a middle fragment",
+        "the middle fragment",
+        "middle one",
+        "중간",
+        "중간 fragment"
+       ],
+       "explain": "M = 1 → 뒤에 더 있다 → last 아님. offset = 185 ≠ 0 → first 아님. → **middle fragment**.",
+       "src": "PS1 5(b)",
+       "wiki": "Example 7.14 fragment 위치 판정",
+       "tags": [
+        "Example 7.14 fragment 위치 판정"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13e-10",
+       "type": "num",
+       "q": "A fragment arrives with M = 1, fragmentation offset = 185, HLEN = 5, and total length = 1,020.\n(b) Find the number of the first byte of its data in the original datagram.",
+       "answer": 1480,
+       "tol": 0,
+       "explain": "first byte = offset × 8 = 185 × 8 = **1,480**.",
+       "src": "PS1 5(b)",
+       "wiki": "fragmentation offset",
+       "tags": [
+        "fragmentation offset"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13e-11",
+       "type": "num",
+       "q": "A fragment arrives with M = 1, fragmentation offset = 185, HLEN = 5, and total length = 1,020.\n(b) Find the number of the last byte of its data in the original datagram.",
+       "answer": 2479,
+       "tol": 0,
+       "explain": "header = 5 × 4 = 20 → data = 1,020 − 20 = 1,000 bytes. first = 185 × 8 = 1,480 → last = 1,480 + 1,000 − 1 = **2,479** (0 부터 세니 1 을 뺀다). 검산: M = 1 이면 data 는 8 의 배수 1,000 ÷ 8 = 125 ✓, 다음 fragment offset = 2,480 / 8 = 310.",
+       "src": "PS1 5(b)",
+       "wiki": "Example 7.16 첫·마지막 바이트",
+       "tags": [
+        "Example 7.16 첫·마지막 바이트"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      }
+     ],
+     "intro": [
+      {
+       "title": "header 10 bytes 읽기",
+       "body": "byte 1 = VER·HLEN (HLEN × 4 = header bytes) · byte 3–4 = total length (data = total − header) · byte 7–8 = 0 | D | M | offset 13 bits · byte 9 = TTL · byte 10 = protocol (1 ICMP, 6 TCP, 17 UDP). fragment 판정은 **M 과 offset** 으로 (D 아님).",
+       "src": "PS1 5(a) · CH07(2)"
+      },
+      {
+       "title": "fragment 위치와 byte 번호",
+       "body": "M = 1 → last 아님, offset ≠ 0 → first 아님. 둘 다면 middle. first byte = **offset × 8**, last byte = first + (total − HLEN × 4) − 1.",
+       "src": "PS1 5(b) · CH07(2)"
+      }
+     ]
+    },
+    {
+     "id": "u13f",
+     "title": "PS2 1. forwarding · ICMPv4",
+     "items": [
+      {
+       "id": "u13f-01",
+       "type": "sa",
+       "q": "Router R1 has the following forwarding table. A dash (−) in the next-hop column means that the destination network is directly connected to R1. Apply the masks in order (top to bottom).\n| Network address / mask | Next hop | Interface |\n|---|---|---|\n| 145.80.7.128/26 | − | m1 |\n| 145.80.7.192/26 | − | m2 |\n| 145.80.7.0/25 | − | m0 |\n| 145.80.6.0/24 | 145.80.7.200 | m2 |\n| 145.80.4.0/22 | 145.80.7.10 | m0 |\n| Default (0.0.0.0/0) | 145.80.7.130 | m1 |\n(a)(i) Destination 145.80.7.150: find the next-hop address (if any) and the interface. (next hop, interface 로 입력. 예: 145.80.7.200, m2 / 직접 연결이면 direct, m1)",
+       "answer": "direct, m1",
+       "alts": [
+        "m1",
+        "direct, m1",
+        "direct m1",
+        "direct/m1",
+        "direct; m1",
+        "(direct, m1)",
+        "m1, direct",
+        "m1 direct",
+        "none, m1",
+        "none m1",
+        "none/m1",
+        "none; m1",
+        "(none, m1)",
+        "m1, none",
+        "m1 none",
+        "no next hop, m1",
+        "no next hop m1",
+        "no next hop/m1",
+        "no next hop; m1",
+        "(no next hop, m1)",
+        "m1, no next hop",
+        "m1 no next hop",
+        "directly connected, m1",
+        "directly connected m1",
+        "directly connected/m1",
+        "directly connected; m1",
+        "(directly connected, m1)",
+        "m1, directly connected",
+        "m1 directly connected",
+        "direct delivery, m1",
+        "direct delivery m1",
+        "direct delivery/m1",
+        "direct delivery; m1",
+        "(direct delivery, m1)",
+        "m1, direct delivery",
+        "m1 direct delivery",
+        "−, m1",
+        "− m1",
+        "−/m1",
+        "−; m1",
+        "(−, m1)",
+        "m1, −",
+        "m1 −",
+        "없음, m1",
+        "없음 m1",
+        "없음/m1",
+        "없음; m1",
+        "(없음, m1)",
+        "m1, 없음",
+        "m1 없음",
+        "직접, m1",
+        "직접 m1",
+        "직접/m1",
+        "직접; m1",
+        "(직접, m1)",
+        "m1, 직접",
+        "m1 직접",
+        "직접 연결, m1",
+        "직접 연결 m1",
+        "직접 연결/m1",
+        "직접 연결; m1",
+        "(직접 연결, m1)",
+        "m1, 직접 연결",
+        "m1 직접 연결"
+       ],
+       "explain": "150 = 1001 0110. 첫 행 /26 (mask .192 = 1100 0000): 150 AND 192 = 128 → 145.80.7.128 = row 1 ✓ → next hop \"−\" (직접 연결) → **next hop 없음, 목적지로 바로, interface m1**.",
+       "src": "PS2 1(a)(i)",
+       "wiki": "Example 7.19–7.21 R1 포워딩",
+       "tags": [
+        "Example 7.19–7.21 R1 포워딩"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13f-02",
+       "type": "sa",
+       "q": "Router R1 has the following forwarding table. A dash (−) in the next-hop column means that the destination network is directly connected to R1. Apply the masks in order (top to bottom).\n| Network address / mask | Next hop | Interface |\n|---|---|---|\n| 145.80.7.128/26 | − | m1 |\n| 145.80.7.192/26 | − | m2 |\n| 145.80.7.0/25 | − | m0 |\n| 145.80.6.0/24 | 145.80.7.200 | m2 |\n| 145.80.4.0/22 | 145.80.7.10 | m0 |\n| Default (0.0.0.0/0) | 145.80.7.130 | m1 |\n(a)(ii) Destination 145.80.6.77: find the next-hop address (if any) and the interface. (next hop, interface 로 입력. 예: 145.80.7.200, m2 / 직접 연결이면 direct, m1)",
+       "answer": "145.80.7.200, m2",
+       "alts": [
+        "145.80.7.200, m2",
+        "145.80.7.200 m2",
+        "145.80.7.200/m2",
+        "145.80.7.200; m2",
+        "(145.80.7.200, m2)",
+        "m2, 145.80.7.200",
+        "m2 145.80.7.200"
+       ],
+       "explain": "/26: 145.80.6.77 AND .192 = 145.80.6.64 ✗ (두 /26 행 모두). /25: AND .128 = 145.80.6.0 ≠ 145.80.7.0 ✗. /24: AND 255.255.255.0 = 145.80.6.0 ✓ → **145.80.7.200, m2**.",
+       "src": "PS2 1(a)(ii)",
+       "wiki": "longest mask matching",
+       "tags": [
+        "longest mask matching"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13f-03",
+       "type": "sa",
+       "q": "Router R1 has the following forwarding table. A dash (−) in the next-hop column means that the destination network is directly connected to R1. Apply the masks in order (top to bottom).\n| Network address / mask | Next hop | Interface |\n|---|---|---|\n| 145.80.7.128/26 | − | m1 |\n| 145.80.7.192/26 | − | m2 |\n| 145.80.7.0/25 | − | m0 |\n| 145.80.6.0/24 | 145.80.7.200 | m2 |\n| 145.80.4.0/22 | 145.80.7.10 | m0 |\n| Default (0.0.0.0/0) | 145.80.7.130 | m1 |\n(a)(iii) Destination 145.80.5.9: find the next-hop address (if any) and the interface. (next hop, interface 로 입력. 예: 145.80.7.200, m2 / 직접 연결이면 direct, m1)",
+       "answer": "145.80.7.10, m0",
+       "alts": [
+        "145.80.7.10, m0",
+        "145.80.7.10 m0",
+        "145.80.7.10/m0",
+        "145.80.7.10; m0",
+        "(145.80.7.10, m0)",
+        "m0, 145.80.7.10",
+        "m0 145.80.7.10"
+       ],
+       "explain": "/26: 145.80.5.0 ✗, /25: 145.80.5.0 ✗, /24: 145.80.5.0 ≠ 145.80.6.0 ✗. /22: 셋째 byte 5 = 0000 0101 AND 1111 1100 = 0000 0100 = 4 → 145.80.4.0 ✓ → **145.80.7.10, m0**.",
+       "src": "PS2 1(a)(iii)",
+       "wiki": "longest mask matching",
+       "tags": [
+        "longest mask matching"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13f-04",
+       "type": "sa",
+       "q": "Router R1 has the following forwarding table. A dash (−) in the next-hop column means that the destination network is directly connected to R1. Apply the masks in order (top to bottom).\n| Network address / mask | Next hop | Interface |\n|---|---|---|\n| 145.80.7.128/26 | − | m1 |\n| 145.80.7.192/26 | − | m2 |\n| 145.80.7.0/25 | − | m0 |\n| 145.80.6.0/24 | 145.80.7.200 | m2 |\n| 145.80.4.0/22 | 145.80.7.10 | m0 |\n| Default (0.0.0.0/0) | 145.80.7.130 | m1 |\n(a)(iv) Destination 8.8.8.8: find the next-hop address (if any) and the interface. (next hop, interface 로 입력. 예: 145.80.7.200, m2 / 직접 연결이면 direct, m1)",
+       "answer": "145.80.7.130, m1",
+       "alts": [
+        "145.80.7.130, m1",
+        "145.80.7.130 m1",
+        "145.80.7.130/m1",
+        "145.80.7.130; m1",
+        "(145.80.7.130, m1)",
+        "m1, 145.80.7.130",
+        "m1 145.80.7.130"
+       ],
+       "explain": "/26·/25·/24·/22 행은 모두 145.80.x.x 라 ✗ → default 0.0.0.0/0 (모든 주소와 맞음) → **145.80.7.130, m1**. 검산: next hop 들은 연결된 network 안에 있다 — 145.80.7.130 ∈ .128/26 (m1).",
+       "src": "PS2 1(a)(iv)",
+       "wiki": "forwarding table",
+       "tags": [
+        "forwarding table"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13f-05",
+       "type": "essay",
+       "q": "Router R1 has the following forwarding table. A dash (−) in the next-hop column means that the destination network is directly connected to R1. Apply the masks in order (top to bottom).\n| Network address / mask | Next hop | Interface |\n|---|---|---|\n| 145.80.7.128/26 | − | m1 |\n| 145.80.7.192/26 | − | m2 |\n| 145.80.7.0/25 | − | m0 |\n| 145.80.6.0/24 | 145.80.7.200 | m2 |\n| 145.80.4.0/22 | 145.80.7.10 | m0 |\n| Default (0.0.0.0/0) | 145.80.7.130 | m1 |\n(b) The rows are sorted from the longest prefix to the shortest. Using destination 145.80.6.77, explain what would go wrong if the /22 row were checked before the /24 row.",
+       "answer": "145.80.4.0/22 는 145.80.4.0 – 145.80.7.255 를 덮어 **/24 block 을 포함**한다. /22 를 먼저 보면 145.80.6.77 AND 255.255.252.0 = 145.80.4.0 (6 = 0000 0110 AND 1111 1100 = 4) 이 **이미 맞아서** 거기서 멈추고 **145.80.7.10, m0** 으로 잘못 보낸다. 더 구체적인 맞는 경로 /24 → **145.80.7.200, m2** 는 보지도 못한다. 그래서 가장 긴(구체적인) prefix 부터 검사 = **longest mask matching**.",
+       "explain": "긴 prefix = 더 좁은 주소 범위. 덧붙이면 /22 는 145.80.7.x 직접 연결 network 들까지 덮어서 /26·/25 보다 먼저 오면 (i) 도 틀린다.",
+       "src": "PS2 1(b)",
+       "wiki": "longest mask matching",
+       "tags": [
+        "longest mask matching"
+       ],
+       "prof": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13f-06",
+       "type": "sa",
+       "q": "A host sends a datagram with TTL = 3 to a destination that is 5 routers away (R1, R2, …, R5 in order).\n(c)(i) Which router discards the datagram?",
+       "answer": "R3",
+       "alts": [
+        "router R3",
+        "R 3",
+        "the third router",
+        "3"
+       ],
+       "explain": "Host → R1: TTL 3 → 2, R1 → R2: 2 → 1, R2 → R3: 1 → **0** → **R3** 가 버린다 (R4, R5 는 못 본다).",
+       "src": "PS2 1(c)(i)",
+       "wiki": "TTL",
+       "tags": [
+        "TTL"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13f-07",
+       "type": "sa",
+       "q": "A host sends a datagram with TTL = 3 to a destination that is 5 routers away (R1, R2, …, R5 in order).\n(c)(i) Show the TTL value after R1, R2, and R3, in order. (쉼표로, 예: 5, 4, 3)",
+       "answer": "2, 1, 0",
+       "alts": [
+        "2, 1, 0",
+        "2 1 0",
+        "2,1,0",
+        "2 → 1 → 0",
+        "2→1→0",
+        "2 -> 1 -> 0",
+        "2/1/0"
+       ],
+       "explain": "각 router 는 받으면 TTL 을 1 줄이고 0 이 되면 버린다: R1 **2**, R2 **1**, R3 **0** → 버림.",
+       "src": "PS2 1(c)(i)",
+       "wiki": "TTL",
+       "tags": [
+        "TTL"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13f-08",
+       "type": "sa",
+       "q": "A host sends a datagram with TTL = 3 to a destination that is 5 routers away (R1, R2, …, R5 in order). The datagram is discarded at R3 (TTL 3 → 2 → 1 → 0).\n(c)(ii) Which ICMP message is sent? (메시지 이름)",
+       "answer": "time exceeded",
+       "alts": [
+        "time-exceeded",
+        "time exceeded message",
+        "time exceeded (type 11)",
+        "time exceeded type 11",
+        "time exceeded, type 11",
+        "ICMP time exceeded",
+        "time exceeded (11)",
+        "시간 초과"
+       ],
+       "explain": "TTL 이 0 이 되어 버린 router 는 ICMPv4 **time exceeded** (type 11) 를 보낸다.",
+       "src": "PS2 1(c)(ii)",
+       "wiki": "time exceeded와 traceroute",
+       "tags": [
+        "time exceeded와 traceroute"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13f-09",
+       "type": "num",
+       "q": "A host sends a datagram with TTL = 3 to a destination that is 5 routers away (R1, R2, …, R5 in order). The datagram is discarded at R3 (TTL 3 → 2 → 1 → 0), and R3 sends an ICMPv4 time-exceeded message.\n(c)(ii) What is the type number of this ICMP message?",
+       "answer": 11,
+       "tol": 0,
+       "explain": "time exceeded = **type 11**. (참고: destination unreachable 3, echo request 8 / reply 0)",
+       "src": "PS2 1(c)(ii)",
+       "wiki": "ICMPv4",
+       "tags": [
+        "ICMPv4"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13f-10",
+       "type": "sa",
+       "q": "A host sends a datagram with TTL = 3 to a destination that is 5 routers away (R1, R2, …, R5 in order). The datagram is discarded at R3, which sends an ICMPv4 time-exceeded message (type 11).\n(c)(ii) To whom is it sent?",
+       "answer": "the original source host",
+       "alts": [
+        "source",
+        "source host",
+        "the source",
+        "the source host",
+        "original source",
+        "the original source",
+        "original source host",
+        "the sending host",
+        "sender",
+        "the host",
+        "host",
+        "원래 source",
+        "source host (송신 host)",
+        "송신 host",
+        "출발지"
+       ],
+       "explain": "ICMP error message 는 언제나 **원래 source host** 로 간다 — datagram 에 들어 있는 주소는 source 와 destination 뿐이라 중간 router 들을 알 수 없다.",
+       "src": "PS2 1(c)(ii)",
+       "wiki": "ICMP error-reporting message",
+       "tags": [
+        "ICMP error-reporting message"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13f-11",
+       "type": "essay",
+       "q": "A host sends a datagram with TTL = 3 to a destination that is 5 routers away (R1, R2, …, R5 in order). The datagram is discarded at R3, which sends an ICMPv4 time-exceeded message (type 11) to the original source host.\n(c)(iii) What does the data section of this ICMP message contain? Why is this information included?",
+       "answer": "**원래 datagram 의 IP header + data 의 처음 8 bytes**. 처음 8 bytes 에는 transport-layer **port 번호**(TCP 면 sequence number 도)가 들어 있어서, source 가 **어느 datagram, 어느 process** 가 오류를 일으켰는지 정확히 찾을 수 있다.",
+       "explain": "\"Data section: original IP header + first 8 bytes of its data (port numbers) … information for finding the original packet having the error\".",
+       "src": "PS2 1(c)(iii)",
+       "wiki": "ICMP error-reporting message",
+       "tags": [
+        "ICMP error-reporting message"
+       ],
+       "prof": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13f-12",
+       "type": "sa",
+       "q": "(c)(iv) The ping program uses ICMP echo request and echo reply messages. Are these error-reporting messages or query messages?",
+       "answer": "query",
+       "alts": [
+        "query messages",
+        "query message",
+        "queries",
+        "query 메시지",
+        "쿼리"
+       ],
+       "explain": "echo request / reply 는 **query** 메시지 (error-reporting 은 destination unreachable, time exceeded, parameter problem, redirection 등).",
+       "src": "PS2 1(c)(iv)",
+       "wiki": "echo request와 ping",
+       "tags": [
+        "echo request와 ping"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13f-13",
+       "type": "essay",
+       "q": "(c)(iv) The ping program uses ICMP echo request and echo reply messages. What does ping tell the user?",
+       "answer": "ping 은 echo request 를 보내고 echo reply 를 기다린다 → 목적지 host/router 가 **살아 있는지(reachable)** 와 **round-trip time (RTT)** 을 알려 준다.",
+       "explain": "\"Is that host or router alive?\" → \"B is alive, RTT measured\". (echo request type 8, reply type 0 은 Forouzan 보충)",
+       "src": "PS2 1(c)(iv)",
+       "wiki": "echo request와 ping",
+       "tags": [
+        "echo request와 ping"
+       ],
+       "prof": true,
+       "introCard": 1
+      }
+     ],
+     "intro": [
+      {
+       "title": "forwarding table 찾기",
+       "body": "위(긴 prefix)부터 **destination AND mask** 를 그 줄의 network address 와 비교, 처음 맞는 줄에서 멈춘다. \"−\" = 직접 연결(목적지로 바로), default 0.0.0.0/0 은 모두와 맞음. 짧은 /22 를 먼저 보면 그 안의 /24 주소가 틀린 길로 간다 = longest mask matching 이 필요한 이유.",
+       "src": "PS2 1(a)(b) · CH07(2)"
+      },
+      {
+       "title": "TTL 과 ICMP",
+       "body": "router 마다 TTL −1, 0 이 되면 버리고 원래 **source host** 로 **time exceeded (type 11)**. data section = 원래 IP header + data 처음 8 bytes (port). echo request / reply 는 **query** — ping 은 살아 있는지와 RTT.",
+       "src": "PS2 1(c) · CH07(2)"
+      }
+     ]
+    },
+    {
+     "id": "u13g",
+     "title": "PS2 2. IPv6 주소 · autoconfiguration",
+     "items": [
+      {
+       "id": "u13g-01",
+       "type": "sa",
+       "q": "(a) Write the shortest form of 2001:0DB8:0000:0000:00A0:0000:0000:0001.",
+       "answer": "2001:DB8::A0:0:0:1",
+       "alts": [
+        "2001:DB8:0:0:A0::1"
+       ],
+       "explain": "① 각 section 앞의 0 지우기: 2001:DB8:0:0:A0:0:0:1 ② 연속 0 줄: section 3–4 (길이 2), 6–7 (길이 2) → 길이가 같으면 관례(RFC 5952)대로 **앞쪽**을 :: 로 → **2001:DB8::A0:0:0:1**. ⚠️ 2001:DB8:0:0:A0::1 도 길이가 같은 유효한 주소라 정답으로 받는다 (슬라이드에는 동률 규칙 없음 — 답안에 \"same length; by convention the first run is compressed\" 한 줄).",
+       "src": "PS2 2(a)",
+       "wiki": "zero compression",
+       "tags": [
+        "zero compression"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13g-02",
+       "type": "essay",
+       "q": "(a) Explain why 2001:DB8::A0::1 is not a valid IPv6 address.",
+       "answer": ":: (zero compression) 는 주소 하나에 **한 번만** 쓸 수 있다. 보이는 section 은 2001, DB8, A0, 1 = 4 개라 숨은 0 section 은 4 개인데, :: 가 두 개면 그 4 개를 두 :: 가 **몇 개씩 나눠 가졌는지 알 수 없다** (1 + 3, 2 + 2, 3 + 1 … 모두 8 section 이 됨).",
+       "explain": "보이는 section: 2001, DB8, A0, 1 = 4 개 → 숨은 0 = 4 개. 두 곳에 나누는 방법이 여러 개라 주소가 하나로 정해지지 않는다.",
+       "src": "PS2 2(a)",
+       "wiki": "zero compression",
+       "tags": [
+        "zero compression"
+       ],
+       "prof": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13g-03",
+       "type": "sa",
+       "q": "(a) Write FE80::4:1A in full (without any abbreviation).",
+       "answer": "FE80:0000:0000:0000:0000:0000:0004:001A",
+       "explain": "보이는 section FE80, 4, 1A = 3 개 → :: 가 8 − 3 = **5 개**의 0000. 각 section 을 4 자리로: **FE80:0000:0000:0000:0000:0000:0004:001A**.",
+       "src": "PS2 2(a)",
+       "wiki": "colon hexadecimal notation",
+       "tags": [
+        "colon hexadecimal notation"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13g-04",
+       "type": "sa",
+       "q": "A host with Ethernet address 4C-0A-7B-11-3D-E8 joins a network. Its router advertises the global prefix 2401:4C20:1A0F and the subnet ID 0034.\n(b) To build the interface ID, flip the U/L bit of the first byte 4C. Write the first byte after the flip in binary (8 bits).",
+       "answer": "01001110",
+       "alts": [
+        "0100 1110",
+        "4E",
+        "0x4E",
+        "01001110 (4E)",
+        "0100 1110 = 4E"
+       ],
+       "explain": "4C = 0100 1100 → 왼쪽에서 **7 번째 bit** (U/L bit) 를 뒤집음 → 0100 11**1**0 = **4E**. 함정: 맨 오른쪽(8 번째) bit 를 뒤집으면 4D (틀림).",
+       "src": "PS2 2(b)",
+       "wiki": "EUI-64",
+       "tags": [
+        "EUI-64"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13g-05",
+       "type": "sa",
+       "q": "A host with Ethernet address 4C-0A-7B-11-3D-E8 joins a network. Its router advertises the global prefix 2401:4C20:1A0F and the subnet ID 0034.\n(b)(i) Find the interface ID of the host. (colon hex, 예: 1234:56FF:FE78:9ABC)",
+       "answer": "4E0A:7BFF:FE11:3DE8",
+       "alts": [
+        "4E0A7BFFFE113DE8",
+        "4E:0A:7B:FF:FE:11:3D:E8",
+        "::4E0A:7BFF:FE11:3DE8"
+       ],
+       "explain": "EUI-64: ① 첫 byte 4C = 0100 1100 → 7 번째 bit 뒤집기 → 0100 1110 = 4E ② 48-bit 가운데에 FFFE 삽입: 4E 0A 7B | **FF FE** | 11 3D E8 → **4E0A:7BFF:FE11:3DE8**.",
+       "src": "PS2 2(b)(i)",
+       "wiki": "interface ID",
+       "tags": [
+        "interface ID"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13g-06",
+       "type": "sa",
+       "q": "A host with Ethernet address 4C-0A-7B-11-3D-E8 joins a network. Its router advertises the global prefix 2401:4C20:1A0F and the subnet ID 0034. The interface ID of the host is 4E0A:7BFF:FE11:3DE8.\n(b)(ii) Find its link-local address.",
+       "answer": "FE80::4E0A:7BFF:FE11:3DE8",
+       "alts": [
+        "FE80:0:0:0:4E0A:7BFF:FE11:3DE8",
+        "FE80:0000:0000:0000:4E0A:7BFF:FE11:3DE8"
+       ],
+       "explain": "link-local = FE80::/10 + 0 들 + 64-bit IID → **FE80::4E0A:7BFF:FE11:3DE8**.",
+       "src": "PS2 2(b)(ii)",
+       "wiki": "link-local address",
+       "tags": [
+        "link-local address"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13g-07",
+       "type": "sa",
+       "q": "A host with Ethernet address 4C-0A-7B-11-3D-E8 joins a network. Its router advertises the global prefix 2401:4C20:1A0F and the subnet ID 0034. The interface ID of the host is 4E0A:7BFF:FE11:3DE8.\n(b)(iii) Find its global unicast address.",
+       "answer": "2401:4C20:1A0F:34:4E0A:7BFF:FE11:3DE8",
+       "alts": [
+        "2401:4C20:1A0F:0034:4E0A:7BFF:FE11:3DE8"
+       ],
+       "explain": "global = global prefix (48) + subnet ID (16) + interface ID (64) = 2401:4C20:1A0F : 0034 : 4E0A:7BFF:FE11:3DE8 → **2401:4C20:1A0F:34:4E0A:7BFF:FE11:3DE8**.",
+       "src": "PS2 2(b)(iii)",
+       "wiki": "global unicast address",
+       "tags": [
+        "global unicast address"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13g-08",
+       "type": "essay",
+       "q": "(c)(i) An IPv6 router receives a datagram larger than the MTU of the next network. What does the router do? How is this different from IPv4?",
+       "answer": "IPv6 router 는 **fragment 하지 않고 datagram 을 버린다** (그리고 ICMPv6 **packet-too-big** 으로 source 에 알려 source 가 쪼개게 한다). IPv6 에서는 **source 만** fragment 하고, IPv4 에서는 **source 또는 중간 router 누구나** fragment 할 수 있다.",
+       "explain": "\"packet too big\" 이름은 Forouzan 보충 — 표에는 \"Drops it\" 까지. 교수 11/10: \"key difference … may be asked in exams\".",
+       "src": "PS2 2(c)(i)",
+       "wiki": "IPv6 fragmentation",
+       "tags": [
+        "IPv6 fragmentation"
+       ],
+       "prof": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13g-09",
+       "type": "sa",
+       "q": "(c)(ii) Which field of the IPv6 base header plays the role of TTL in IPv4?",
+       "answer": "hop limit",
+       "alts": [
+        "hop limit field",
+        "the hop limit",
+        "hop-limit",
+        "hop limit (8 bits)"
+       ],
+       "explain": "**hop limit** (8 bits) — \"Same as TTL in IPv4\".",
+       "src": "PS2 2(c)(ii)",
+       "wiki": "IPv6 base header",
+       "tags": [
+        "IPv6 base header"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13g-10",
+       "type": "sa",
+       "q": "(c)(iii) In ICMPv6, which messages take over the job of ARP in version 4?",
+       "answer": "neighbor discovery",
+       "alts": [
+        "ND",
+        "neighbor discovery (ND)",
+        "neighbour discovery",
+        "neighbor discovery protocol",
+        "NDP",
+        "neighbor solicitation and advertisement",
+        "neighbor solicitation/advertisement"
+       ],
+       "explain": "ARP → **Neighbor Discovery (ND)** (neighbor solicitation / advertisement). IGMP → MLD.",
+       "src": "PS2 2(c)(iii)",
+       "wiki": "neighbor discovery",
+       "tags": [
+        "neighbor discovery"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13g-11",
+       "type": "sa",
+       "q": "(c)(iii) In ICMPv6, which messages take over the job of IGMP in version 4?",
+       "answer": "MLD",
+       "alts": [
+        "multicast listener discovery",
+        "multicast listener discovery (MLD)",
+        "MLD (multicast listener discovery)"
+       ],
+       "explain": "IGMP → **MLD (Multicast Listener Discovery)**. ARP → ND.",
+       "src": "PS2 2(c)(iii)",
+       "wiki": "MLD",
+       "tags": [
+        "MLD"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13g-12",
+       "type": "sa",
+       "q": "(c)(iv) Two IPv6 sites are connected only through an ISP whose routers support IPv4 only. Which transition strategy should be used?",
+       "answer": "tunneling",
+       "alts": [
+        "tunnelling",
+        "tunnel",
+        "tunneling strategy",
+        "터널링"
+       ],
+       "explain": "**tunneling**. dual stack 은 한 장치가 IPv4·IPv6 를 둘 다 돌리는 것, header translation 은 한쪽이 IPv4 만 이해할 때 — 둘 다 이 상황(IPv6 끼리 IPv4 구간을 건넘)의 답이 아니다.",
+       "src": "PS2 2(c)(iv)",
+       "wiki": "tunneling",
+       "tags": [
+        "tunneling"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13g-13",
+       "type": "essay",
+       "q": "(c)(iv) Two IPv6 sites are connected only through an ISP whose routers support IPv4 only, so tunneling is used. Briefly explain how it works.",
+       "answer": "IPv6 packet 이 IPv4 구간에 들어갈 때 **IPv4 datagram 안에 encapsulate** 한다 (IPv6 packet 전체 = IPv4 datagram 의 payload). IPv4 router 들은 이것을 보통 IPv4 로 forward 하고, 구간 **출구에서 decapsulate** 해 다시 IPv6 packet 으로 계속 간다.",
+       "explain": "터널 입구 = encapsulation, 출구 = decapsulation. (IPv4 header 의 protocol 값 41 은 보충)",
+       "src": "PS2 2(c)(iv)",
+       "wiki": "tunneling",
+       "tags": [
+        "tunneling"
+       ],
+       "prof": true,
+       "introCard": 1
+      }
+     ],
+     "intro": [
+      {
+       "title": "줄이기·펴기와 EUI-64",
+       "body": "앞 0 지우고 가장 긴 0 줄 하나만 ::(동률이면 앞쪽), :: 는 한 번만. 펼 때 0000 을 8 − 보이는 section 수만큼. EUI-64: 첫 byte 의 **왼쪽 7 번째 bit** 를 뒤집고 가운데 **FFFE**. link-local = FE80:: + IID, global = prefix 48 + subnet 16 + IID 64.",
+       "src": "PS2 2(a)(b) · CH07(3)"
+      },
+      {
+       "title": "IPv6 가 IPv4 와 다른 점",
+       "body": "라우터는 큰 datagram 을 **버린다** (fragment 는 source 만). TTL → **hop limit**. ARP → **ND**, IGMP → **MLD**. IPv4 만 되는 구간을 건너는 IPv6 끼리는 **tunneling** (IPv4 에 encapsulate → 출구에서 decapsulate).",
+       "src": "PS2 2(c) · CH07(3)"
+      }
+     ]
+    },
+    {
+     "id": "u13h",
+     "title": "PS2 3. Dijkstra · DV · RIP · OSPF · BGP",
+     "items": [
+      {
+       "id": "u13h-01",
+       "type": "sa",
+       "q": "Consider a network of six routers A to F with the following links (all links are bidirectional with the same cost in both directions).\n| Link | A–B | A–C | A–D | B–C | B–D | C–E | D–E | D–F | E–F |\n|---|---|---|---|---|---|---|---|---|---|\n| Cost | 4 | 1 | 5 | 2 | 3 | 5 | 2 | 4 | 5 |\n(a) Using the Dijkstra algorithm, find the least-cost tree rooted at A. In what order are the nodes added to the tree? (쉼표로, 예: A, B, C, …)",
+       "answer": "A, C, B, D, E, F",
+       "alts": [
+        "A, C, B, D, E, F",
+        "A C B D E F",
+        "A,C,B,D,E,F",
+        "A → C → B → D → E → F",
+        "A→C→B→D→E→F",
+        "A -> C -> B -> D -> E -> F",
+        "A/C/B/D/E/F"
+       ],
+       "explain": "Init: A 0, B 4(A), C 1(A), D 5(A), E ∞, F ∞.\n+C(1): B 1+2 = 3 < 4 → 3(C), E 1+5 = 6(C).\n+B(3): D 3+3 = 6 > 5 그대로.\n+D(5): E 5+2 = 7 > 6 그대로, F 5+4 = 9(D).\n+E(6): F 6+5 = 11 > 9 그대로.\n+F(9). 순서 **A, C, B, D, E, F**.",
+       "src": "PS2 3(a)",
+       "wiki": "Dijkstra algorithm",
+       "tags": [
+        "Dijkstra algorithm"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13h-02",
+       "type": "num",
+       "q": "Consider a network of six routers A to F with the following links (all links are bidirectional with the same cost in both directions).\n| Link | A–B | A–C | A–D | B–C | B–D | C–E | D–E | D–F | E–F |\n|---|---|---|---|---|---|---|---|---|---|\n| Cost | 4 | 1 | 5 | 2 | 3 | 5 | 2 | 4 | 5 |\n(a) Using the Dijkstra algorithm (root A), find the least cost from A to B.",
+       "answer": 3,
+       "tol": 0,
+       "explain": "Dijkstra 추가 순서 A(0), C(1), B(3), D(5), E(6), F(9). 핵심: B 는 직접 4 보다 A→C→B = 1 + 2 = 3 이 싸고, E 는 A→C→E = 6 (A→D→E = 7), F 는 A→D→F = 9 (A→C→E→F = 11). → A 에서 B 까지 **3**.",
+       "src": "PS2 3(a)",
+       "wiki": "least-cost tree",
+       "tags": [
+        "least-cost tree"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13h-03",
+       "type": "num",
+       "q": "Consider a network of six routers A to F with the following links (all links are bidirectional with the same cost in both directions).\n| Link | A–B | A–C | A–D | B–C | B–D | C–E | D–E | D–F | E–F |\n|---|---|---|---|---|---|---|---|---|---|\n| Cost | 4 | 1 | 5 | 2 | 3 | 5 | 2 | 4 | 5 |\n(a) Using the Dijkstra algorithm (root A), find the least cost from A to C.",
+       "answer": 1,
+       "tol": 0,
+       "explain": "Dijkstra 추가 순서 A(0), C(1), B(3), D(5), E(6), F(9). 핵심: B 는 직접 4 보다 A→C→B = 1 + 2 = 3 이 싸고, E 는 A→C→E = 6 (A→D→E = 7), F 는 A→D→F = 9 (A→C→E→F = 11). → A 에서 C 까지 **1**.",
+       "src": "PS2 3(a)",
+       "wiki": "least-cost tree",
+       "tags": [
+        "least-cost tree"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13h-04",
+       "type": "num",
+       "q": "Consider a network of six routers A to F with the following links (all links are bidirectional with the same cost in both directions).\n| Link | A–B | A–C | A–D | B–C | B–D | C–E | D–E | D–F | E–F |\n|---|---|---|---|---|---|---|---|---|---|\n| Cost | 4 | 1 | 5 | 2 | 3 | 5 | 2 | 4 | 5 |\n(a) Using the Dijkstra algorithm (root A), find the least cost from A to D.",
+       "answer": 5,
+       "tol": 0,
+       "explain": "Dijkstra 추가 순서 A(0), C(1), B(3), D(5), E(6), F(9). 핵심: B 는 직접 4 보다 A→C→B = 1 + 2 = 3 이 싸고, E 는 A→C→E = 6 (A→D→E = 7), F 는 A→D→F = 9 (A→C→E→F = 11). → A 에서 D 까지 **5**.",
+       "src": "PS2 3(a)",
+       "wiki": "least-cost tree",
+       "tags": [
+        "least-cost tree"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13h-05",
+       "type": "num",
+       "q": "Consider a network of six routers A to F with the following links (all links are bidirectional with the same cost in both directions).\n| Link | A–B | A–C | A–D | B–C | B–D | C–E | D–E | D–F | E–F |\n|---|---|---|---|---|---|---|---|---|---|\n| Cost | 4 | 1 | 5 | 2 | 3 | 5 | 2 | 4 | 5 |\n(a) Using the Dijkstra algorithm (root A), find the least cost from A to E.",
+       "answer": 6,
+       "tol": 0,
+       "explain": "Dijkstra 추가 순서 A(0), C(1), B(3), D(5), E(6), F(9). 핵심: B 는 직접 4 보다 A→C→B = 1 + 2 = 3 이 싸고, E 는 A→C→E = 6 (A→D→E = 7), F 는 A→D→F = 9 (A→C→E→F = 11). → A 에서 E 까지 **6**.",
+       "src": "PS2 3(a)",
+       "wiki": "least-cost tree",
+       "tags": [
+        "least-cost tree"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13h-06",
+       "type": "num",
+       "q": "Consider a network of six routers A to F with the following links (all links are bidirectional with the same cost in both directions).\n| Link | A–B | A–C | A–D | B–C | B–D | C–E | D–E | D–F | E–F |\n|---|---|---|---|---|---|---|---|---|---|\n| Cost | 4 | 1 | 5 | 2 | 3 | 5 | 2 | 4 | 5 |\n(a) Using the Dijkstra algorithm (root A), find the least cost from A to F.",
+       "answer": 9,
+       "tol": 0,
+       "explain": "Dijkstra 추가 순서 A(0), C(1), B(3), D(5), E(6), F(9). 핵심: B 는 직접 4 보다 A→C→B = 1 + 2 = 3 이 싸고, E 는 A→C→E = 6 (A→D→E = 7), F 는 A→D→F = 9 (A→C→E→F = 11). → A 에서 F 까지 **9**.",
+       "src": "PS2 3(a)",
+       "wiki": "least-cost tree",
+       "tags": [
+        "least-cost tree"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13h-07",
+       "type": "sa",
+       "q": "Consider a network of six routers A to F with the following links (all links are bidirectional with the same cost in both directions).\n| Link | A–B | A–C | A–D | B–C | B–D | C–E | D–E | D–F | E–F |\n|---|---|---|---|---|---|---|---|---|---|\n| Cost | 4 | 1 | 5 | 2 | 3 | 5 | 2 | 4 | 5 |\n(a) In the least-cost tree rooted at A (Dijkstra), which node is the previous node (parent) of B?",
+       "answer": "C",
+       "explain": "tree edges: A–C, C–B, A–D, C–E, D–F. → B 의 previous node = **C** (최종 cost 3). 표의 칸은 \"cost (previous)\" 로 적는다.",
+       "src": "PS2 3(a)",
+       "wiki": "least-cost tree",
+       "tags": [
+        "least-cost tree"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13h-08",
+       "type": "sa",
+       "q": "Consider a network of six routers A to F with the following links (all links are bidirectional with the same cost in both directions).\n| Link | A–B | A–C | A–D | B–C | B–D | C–E | D–E | D–F | E–F |\n|---|---|---|---|---|---|---|---|---|---|\n| Cost | 4 | 1 | 5 | 2 | 3 | 5 | 2 | 4 | 5 |\n(a) In the least-cost tree rooted at A (Dijkstra), which node is the previous node (parent) of C?",
+       "answer": "A",
+       "explain": "tree edges: A–C, C–B, A–D, C–E, D–F. → C 의 previous node = **A** (최종 cost 1). 표의 칸은 \"cost (previous)\" 로 적는다.",
+       "src": "PS2 3(a)",
+       "wiki": "least-cost tree",
+       "tags": [
+        "least-cost tree"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13h-09",
+       "type": "sa",
+       "q": "Consider a network of six routers A to F with the following links (all links are bidirectional with the same cost in both directions).\n| Link | A–B | A–C | A–D | B–C | B–D | C–E | D–E | D–F | E–F |\n|---|---|---|---|---|---|---|---|---|---|\n| Cost | 4 | 1 | 5 | 2 | 3 | 5 | 2 | 4 | 5 |\n(a) In the least-cost tree rooted at A (Dijkstra), which node is the previous node (parent) of D?",
+       "answer": "A",
+       "explain": "tree edges: A–C, C–B, A–D, C–E, D–F. → D 의 previous node = **A** (최종 cost 5). 표의 칸은 \"cost (previous)\" 로 적는다.",
+       "src": "PS2 3(a)",
+       "wiki": "least-cost tree",
+       "tags": [
+        "least-cost tree"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13h-10",
+       "type": "sa",
+       "q": "Consider a network of six routers A to F with the following links (all links are bidirectional with the same cost in both directions).\n| Link | A–B | A–C | A–D | B–C | B–D | C–E | D–E | D–F | E–F |\n|---|---|---|---|---|---|---|---|---|---|\n| Cost | 4 | 1 | 5 | 2 | 3 | 5 | 2 | 4 | 5 |\n(a) In the least-cost tree rooted at A (Dijkstra), which node is the previous node (parent) of E?",
+       "answer": "C",
+       "explain": "tree edges: A–C, C–B, A–D, C–E, D–F. → E 의 previous node = **C** (최종 cost 6). 표의 칸은 \"cost (previous)\" 로 적는다.",
+       "src": "PS2 3(a)",
+       "wiki": "least-cost tree",
+       "tags": [
+        "least-cost tree"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13h-11",
+       "type": "sa",
+       "q": "Consider a network of six routers A to F with the following links (all links are bidirectional with the same cost in both directions).\n| Link | A–B | A–C | A–D | B–C | B–D | C–E | D–E | D–F | E–F |\n|---|---|---|---|---|---|---|---|---|---|\n| Cost | 4 | 1 | 5 | 2 | 3 | 5 | 2 | 4 | 5 |\n(a) In the least-cost tree rooted at A (Dijkstra), which node is the previous node (parent) of F?",
+       "answer": "D",
+       "explain": "tree edges: A–C, C–B, A–D, C–E, D–F. → F 의 previous node = **D** (최종 cost 9). 표의 칸은 \"cost (previous)\" 로 적는다.",
+       "src": "PS2 3(a)",
+       "wiki": "least-cost tree",
+       "tags": [
+        "least-cost tree"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13h-12",
+       "type": "sa",
+       "q": "Consider a network of six routers A to F with the following links (all links are bidirectional with the same cost in both directions).\n| Link | A–B | A–C | A–D | B–C | B–D | C–E | D–E | D–F | E–F |\n|---|---|---|---|---|---|---|---|---|---|\n| Cost | 4 | 1 | 5 | 2 | 3 | 5 | 2 | 4 | 5 |\n(a) Write the forwarding table of A from its least-cost tree (Dijkstra). What is the next hop from A to B?",
+       "answer": "C",
+       "explain": "next hop = tree 에서 A **바로 다음** node. tree: A–C, C–B, A–D, C–E, D–F → B 까지 경로의 첫 node = **C** (cost 3). A 의 표: B–C–3, C–C–1, D–D–5, E–C–6, F–D–9. B 는 직접 link 가 있어도 A→C→B 라 next hop C 인 점 주의.",
+       "src": "PS2 3(a)",
+       "wiki": "forwarding table",
+       "tags": [
+        "forwarding table"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13h-13",
+       "type": "sa",
+       "q": "Consider a network of six routers A to F with the following links (all links are bidirectional with the same cost in both directions).\n| Link | A–B | A–C | A–D | B–C | B–D | C–E | D–E | D–F | E–F |\n|---|---|---|---|---|---|---|---|---|---|\n| Cost | 4 | 1 | 5 | 2 | 3 | 5 | 2 | 4 | 5 |\n(a) Write the forwarding table of A from its least-cost tree (Dijkstra). What is the next hop from A to C?",
+       "answer": "C",
+       "explain": "next hop = tree 에서 A **바로 다음** node. tree: A–C, C–B, A–D, C–E, D–F → C 까지 경로의 첫 node = **C** (cost 1). A 의 표: B–C–3, C–C–1, D–D–5, E–C–6, F–D–9. B 는 직접 link 가 있어도 A→C→B 라 next hop C 인 점 주의.",
+       "src": "PS2 3(a)",
+       "wiki": "forwarding table",
+       "tags": [
+        "forwarding table"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13h-14",
+       "type": "sa",
+       "q": "Consider a network of six routers A to F with the following links (all links are bidirectional with the same cost in both directions).\n| Link | A–B | A–C | A–D | B–C | B–D | C–E | D–E | D–F | E–F |\n|---|---|---|---|---|---|---|---|---|---|\n| Cost | 4 | 1 | 5 | 2 | 3 | 5 | 2 | 4 | 5 |\n(a) Write the forwarding table of A from its least-cost tree (Dijkstra). What is the next hop from A to D?",
+       "answer": "D",
+       "explain": "next hop = tree 에서 A **바로 다음** node. tree: A–C, C–B, A–D, C–E, D–F → D 까지 경로의 첫 node = **D** (cost 5). A 의 표: B–C–3, C–C–1, D–D–5, E–C–6, F–D–9. B 는 직접 link 가 있어도 A→C→B 라 next hop C 인 점 주의.",
+       "src": "PS2 3(a)",
+       "wiki": "forwarding table",
+       "tags": [
+        "forwarding table"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13h-15",
+       "type": "sa",
+       "q": "Consider a network of six routers A to F with the following links (all links are bidirectional with the same cost in both directions).\n| Link | A–B | A–C | A–D | B–C | B–D | C–E | D–E | D–F | E–F |\n|---|---|---|---|---|---|---|---|---|---|\n| Cost | 4 | 1 | 5 | 2 | 3 | 5 | 2 | 4 | 5 |\n(a) Write the forwarding table of A from its least-cost tree (Dijkstra). What is the next hop from A to E?",
+       "answer": "C",
+       "explain": "next hop = tree 에서 A **바로 다음** node. tree: A–C, C–B, A–D, C–E, D–F → E 까지 경로의 첫 node = **C** (cost 6). A 의 표: B–C–3, C–C–1, D–D–5, E–C–6, F–D–9. B 는 직접 link 가 있어도 A→C→B 라 next hop C 인 점 주의.",
+       "src": "PS2 3(a)",
+       "wiki": "forwarding table",
+       "tags": [
+        "forwarding table"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13h-16",
+       "type": "sa",
+       "q": "Consider a network of six routers A to F with the following links (all links are bidirectional with the same cost in both directions).\n| Link | A–B | A–C | A–D | B–C | B–D | C–E | D–E | D–F | E–F |\n|---|---|---|---|---|---|---|---|---|---|\n| Cost | 4 | 1 | 5 | 2 | 3 | 5 | 2 | 4 | 5 |\n(a) Write the forwarding table of A from its least-cost tree (Dijkstra). What is the next hop from A to F?",
+       "answer": "D",
+       "explain": "next hop = tree 에서 A **바로 다음** node. tree: A–C, C–B, A–D, C–E, D–F → F 까지 경로의 첫 node = **D** (cost 9). A 의 표: B–C–3, C–C–1, D–D–5, E–C–6, F–D–9. B 는 직접 link 가 있어도 A→C→B 라 next hop C 인 점 주의.",
+       "src": "PS2 3(a)",
+       "wiki": "forwarding table",
+       "tags": [
+        "forwarding table"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13h-17",
+       "type": "num",
+       "q": "Distance-vector routing. Router A has links A–B cost 4, A–C cost 1, A–D cost 5. A receives the following (already stable) distance vectors from its neighbors B, C, and D.\n| Vector of | A | B | C | D | E | F |\n|---|---|---|---|---|---|---|\n| B | 3 | 0 | 2 | 3 | 5 | 7 |\n| C | 1 | 2 | 0 | 5 | 5 | 9 |\n| D | 5 | 3 | 5 | 0 | 2 | 4 |\nUsing the Bellman-Ford equation, compute the distance vector of A.\n(b) What is A's least cost to B?",
+       "answer": 3,
+       "tol": 0,
+       "explain": "$D_A(B) = \\min\\{c_{AB} + D_B(B),\\ c_{AC} + D_C(B),\\ c_{AD} + D_D(B)\\}$ = min{4 + 0, 1 + 2, 5 + 3} = **3**. A 의 vector [0, 3, 1, 5, 6, 9] — Dijkstra 결과와 같다.",
+       "src": "PS2 3(b)",
+       "wiki": "Bellman-Ford equation",
+       "tags": [
+        "Bellman-Ford equation"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13h-18",
+       "type": "num",
+       "q": "Distance-vector routing. Router A has links A–B cost 4, A–C cost 1, A–D cost 5. A receives the following (already stable) distance vectors from its neighbors B, C, and D.\n| Vector of | A | B | C | D | E | F |\n|---|---|---|---|---|---|---|\n| B | 3 | 0 | 2 | 3 | 5 | 7 |\n| C | 1 | 2 | 0 | 5 | 5 | 9 |\n| D | 5 | 3 | 5 | 0 | 2 | 4 |\nUsing the Bellman-Ford equation, compute the distance vector of A.\n(b) What is A's least cost to C?",
+       "answer": 1,
+       "tol": 0,
+       "explain": "$D_A(C) = \\min\\{c_{AB} + D_B(C),\\ c_{AC} + D_C(C),\\ c_{AD} + D_D(C)\\}$ = min{4 + 2, 1 + 0, 5 + 5} = **1**. A 의 vector [0, 3, 1, 5, 6, 9] — Dijkstra 결과와 같다.",
+       "src": "PS2 3(b)",
+       "wiki": "Bellman-Ford equation",
+       "tags": [
+        "Bellman-Ford equation"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13h-19",
+       "type": "num",
+       "q": "Distance-vector routing. Router A has links A–B cost 4, A–C cost 1, A–D cost 5. A receives the following (already stable) distance vectors from its neighbors B, C, and D.\n| Vector of | A | B | C | D | E | F |\n|---|---|---|---|---|---|---|\n| B | 3 | 0 | 2 | 3 | 5 | 7 |\n| C | 1 | 2 | 0 | 5 | 5 | 9 |\n| D | 5 | 3 | 5 | 0 | 2 | 4 |\nUsing the Bellman-Ford equation, compute the distance vector of A.\n(b) What is A's least cost to D?",
+       "answer": 5,
+       "tol": 0,
+       "explain": "$D_A(D) = \\min\\{c_{AB} + D_B(D),\\ c_{AC} + D_C(D),\\ c_{AD} + D_D(D)\\}$ = min{4 + 3, 1 + 5, 5 + 0} = **5**. A 의 vector [0, 3, 1, 5, 6, 9] — Dijkstra 결과와 같다.",
+       "src": "PS2 3(b)",
+       "wiki": "Bellman-Ford equation",
+       "tags": [
+        "Bellman-Ford equation"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13h-20",
+       "type": "num",
+       "q": "Distance-vector routing. Router A has links A–B cost 4, A–C cost 1, A–D cost 5. A receives the following (already stable) distance vectors from its neighbors B, C, and D.\n| Vector of | A | B | C | D | E | F |\n|---|---|---|---|---|---|---|\n| B | 3 | 0 | 2 | 3 | 5 | 7 |\n| C | 1 | 2 | 0 | 5 | 5 | 9 |\n| D | 5 | 3 | 5 | 0 | 2 | 4 |\nUsing the Bellman-Ford equation, compute the distance vector of A.\n(b) What is A's least cost to E?",
+       "answer": 6,
+       "tol": 0,
+       "explain": "$D_A(E) = \\min\\{c_{AB} + D_B(E),\\ c_{AC} + D_C(E),\\ c_{AD} + D_D(E)\\}$ = min{4 + 5, 1 + 5, 5 + 2} = **6**. A 의 vector [0, 3, 1, 5, 6, 9] — Dijkstra 결과와 같다.",
+       "src": "PS2 3(b)",
+       "wiki": "Bellman-Ford equation",
+       "tags": [
+        "Bellman-Ford equation"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13h-21",
+       "type": "num",
+       "q": "Distance-vector routing. Router A has links A–B cost 4, A–C cost 1, A–D cost 5. A receives the following (already stable) distance vectors from its neighbors B, C, and D.\n| Vector of | A | B | C | D | E | F |\n|---|---|---|---|---|---|---|\n| B | 3 | 0 | 2 | 3 | 5 | 7 |\n| C | 1 | 2 | 0 | 5 | 5 | 9 |\n| D | 5 | 3 | 5 | 0 | 2 | 4 |\nUsing the Bellman-Ford equation, compute the distance vector of A.\n(b) What is A's least cost to F?",
+       "answer": 9,
+       "tol": 0,
+       "explain": "$D_A(F) = \\min\\{c_{AB} + D_B(F),\\ c_{AC} + D_C(F),\\ c_{AD} + D_D(F)\\}$ = min{4 + 7, 1 + 9, 5 + 4} = **9**. A 의 vector [0, 3, 1, 5, 6, 9] — Dijkstra 결과와 같다.",
+       "src": "PS2 3(b)",
+       "wiki": "Bellman-Ford equation",
+       "tags": [
+        "Bellman-Ford equation"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13h-22",
+       "type": "sa",
+       "q": "Distance-vector routing. Router A has links A–B cost 4, A–C cost 1, A–D cost 5. A receives the following (already stable) distance vectors from its neighbors B, C, and D.\n| Vector of | A | B | C | D | E | F |\n|---|---|---|---|---|---|---|\n| B | 3 | 0 | 2 | 3 | 5 | 7 |\n| C | 1 | 2 | 0 | 5 | 5 | 9 |\n| D | 5 | 3 | 5 | 0 | 2 | 4 |\nUsing the Bellman-Ford equation, compute the distance vector of A.\n(b) What is A's next hop to B?",
+       "answer": "C",
+       "explain": "via B 4 + 0 = 4, via C 1 + 2 = 3, via D 5 + 3 = 8 → 최소가 나오는 이웃 **C** (cost 3). next hop: B·C·E → C, D·F → D.",
+       "src": "PS2 3(b)",
+       "wiki": "distance vector routing",
+       "tags": [
+        "distance vector routing"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13h-23",
+       "type": "sa",
+       "q": "Distance-vector routing. Router A has links A–B cost 4, A–C cost 1, A–D cost 5. A receives the following (already stable) distance vectors from its neighbors B, C, and D.\n| Vector of | A | B | C | D | E | F |\n|---|---|---|---|---|---|---|\n| B | 3 | 0 | 2 | 3 | 5 | 7 |\n| C | 1 | 2 | 0 | 5 | 5 | 9 |\n| D | 5 | 3 | 5 | 0 | 2 | 4 |\nUsing the Bellman-Ford equation, compute the distance vector of A.\n(b) What is A's next hop to C?",
+       "answer": "C",
+       "explain": "via B 4 + 2 = 6, via C 1 + 0 = 1, via D 5 + 5 = 10 → 최소가 나오는 이웃 **C** (cost 1). next hop: B·C·E → C, D·F → D.",
+       "src": "PS2 3(b)",
+       "wiki": "distance vector routing",
+       "tags": [
+        "distance vector routing"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13h-24",
+       "type": "sa",
+       "q": "Distance-vector routing. Router A has links A–B cost 4, A–C cost 1, A–D cost 5. A receives the following (already stable) distance vectors from its neighbors B, C, and D.\n| Vector of | A | B | C | D | E | F |\n|---|---|---|---|---|---|---|\n| B | 3 | 0 | 2 | 3 | 5 | 7 |\n| C | 1 | 2 | 0 | 5 | 5 | 9 |\n| D | 5 | 3 | 5 | 0 | 2 | 4 |\nUsing the Bellman-Ford equation, compute the distance vector of A.\n(b) What is A's next hop to D?",
+       "answer": "D",
+       "explain": "via B 4 + 3 = 7, via C 1 + 5 = 6, via D 5 + 0 = 5 → 최소가 나오는 이웃 **D** (cost 5). next hop: B·C·E → C, D·F → D.",
+       "src": "PS2 3(b)",
+       "wiki": "distance vector routing",
+       "tags": [
+        "distance vector routing"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13h-25",
+       "type": "sa",
+       "q": "Distance-vector routing. Router A has links A–B cost 4, A–C cost 1, A–D cost 5. A receives the following (already stable) distance vectors from its neighbors B, C, and D.\n| Vector of | A | B | C | D | E | F |\n|---|---|---|---|---|---|---|\n| B | 3 | 0 | 2 | 3 | 5 | 7 |\n| C | 1 | 2 | 0 | 5 | 5 | 9 |\n| D | 5 | 3 | 5 | 0 | 2 | 4 |\nUsing the Bellman-Ford equation, compute the distance vector of A.\n(b) What is A's next hop to E?",
+       "answer": "C",
+       "explain": "via B 4 + 5 = 9, via C 1 + 5 = 6, via D 5 + 2 = 7 → 최소가 나오는 이웃 **C** (cost 6). next hop: B·C·E → C, D·F → D.",
+       "src": "PS2 3(b)",
+       "wiki": "distance vector routing",
+       "tags": [
+        "distance vector routing"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13h-26",
+       "type": "sa",
+       "q": "Distance-vector routing. Router A has links A–B cost 4, A–C cost 1, A–D cost 5. A receives the following (already stable) distance vectors from its neighbors B, C, and D.\n| Vector of | A | B | C | D | E | F |\n|---|---|---|---|---|---|---|\n| B | 3 | 0 | 2 | 3 | 5 | 7 |\n| C | 1 | 2 | 0 | 5 | 5 | 9 |\n| D | 5 | 3 | 5 | 0 | 2 | 4 |\nUsing the Bellman-Ford equation, compute the distance vector of A.\n(b) What is A's next hop to F?",
+       "answer": "D",
+       "explain": "via B 4 + 7 = 11, via C 1 + 9 = 10, via D 5 + 4 = 9 → 최소가 나오는 이웃 **D** (cost 9). next hop: B·C·E → C, D·F → D.",
+       "src": "PS2 3(b)",
+       "wiki": "distance vector routing",
+       "tags": [
+        "distance vector routing"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13h-27",
+       "type": "essay",
+       "q": "Consider three nodes X, A, and B in a line (X–A cost 2, A–B cost 1), using distance-vector routing. Initially A reaches X at cost 2 (direct) and B reaches X at cost 3 (via A). The link X–A breaks.\n(c)(i) Explain, with the costs to X, how A and B can form a loop and count up toward infinity.",
+       "answer": "X–A 가 끊기면 A 는 X 를 ∞ 로 한다. 그런데 A 의 갱신이 B 에 닿기 전에 B 의 **옛(stale) vector \"X = 3\"** 이 A 에 오면, A 는 B 를 거쳐 X 에 갈 수 있다고 믿어 1 + 3 = **4**. A 가 4 를 알리면 (X 경로가 A 경유인) B 는 4 + 1 = **5**, 다시 A 6, B 7, … 교환마다 link cost 1 씩 올라 **∞ (RIP 16)** 까지 센다 (A 4, B 5, A 6, …, 16 — update 14 번). 그동안 X 로 가는 packet 은 A 와 B 사이를 오간다 (**two-node loop**).",
+       "explain": "숫자를 꼭 적는다: 2 → (끊김) → A 4 → B 5 → A 6 → … → 16.",
+       "src": "PS2 3(c)(i)",
+       "wiki": "count to infinity와 two-node loop",
+       "tags": [
+        "count to infinity와 two-node loop"
+       ],
+       "prof": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13h-28",
+       "type": "essay",
+       "q": "Consider three nodes X, A, and B in a line (X–A cost 2, A–B cost 1), using distance-vector routing. Initially A reaches X at cost 2 (direct) and B reaches X at cost 3 (via A). The link X–A breaks.\n(c)(ii) Explain how split horizon prevents the loop in which A and B count up toward infinity.",
+       "answer": "**Split horizon**: B 는 X 로 가는 경로를 **A 에게서 배웠으므로 X 정보를 A 에게 다시 알리지 않는다**. 그래서 A 는 B 의 옛 값 \"X = 3\" 을 듣지 못해 X = ∞ 를 유지하고, B 는 A 의 다음 update 로 ∞ 를 배운다 → loop 이 생기지 않는다.",
+       "explain": "\"배운 쪽으로는 되돌려 알리지 않는다\". (3 노드 이상 loop 은 이것으로 근본 해결이 안 됨 — 보충)",
+       "src": "PS2 3(c)(ii)",
+       "wiki": "split horizon",
+       "tags": [
+        "split horizon"
+       ],
+       "prof": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13h-29",
+       "type": "essay",
+       "q": "Consider three nodes X, A, and B in a line (X–A cost 2, A–B cost 1), using distance-vector routing. Initially A reaches X at cost 2 (direct) and B reaches X at cost 3 (via A). The link X–A breaks.\n(c)(ii) Explain how poison reverse prevents the loop in which A and B count up toward infinity.",
+       "answer": "**Poison reverse**: B 는 X 를 A 에게 알리긴 하지만 cost 를 **∞** 로 알린다 (\"X 에 가려면 나를 쓰지 마라\"). A 는 B 경유 X = ∞ 로 듣기 때문에 옛 값에 속지 않고 loop 이 생기지 않는다.",
+       "explain": "split horizon 은 \"안 알림\", poison reverse 는 \"∞ 로 알림\" — timer 로 정보가 사라지는 것과 \"경로가 없다\" 를 구별할 수 있다.",
+       "src": "PS2 3(c)(ii)",
+       "wiki": "poison reverse",
+       "tags": [
+        "poison reverse"
+       ],
+       "prof": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13h-30",
+       "type": "sa",
+       "q": "A RIP router R has the forwarding table below (left). It receives the table of its neighbor C (right).\n| Destination | Next router | Cost |\n|---|---|---|\n| N1 | − | 1 |\n| N2 | C | 3 |\n| N3 | B | 4 |\n| N4 | C | 5 |\nReceived from C:\n| Destination | Cost |\n|---|---|\n| N1 | 2 |\n| N2 | 4 |\n| N3 | 1 |\n| N4 | 15 |\n| N5 | 6 |\n(d) Find the updated row for N1 in R's table. (next router, cost 로 입력. 예: C, 5 / 직접 연결이면 direct, 1)",
+       "answer": "direct, 1",
+       "alts": [
+        "direct, 1",
+        "direct 1",
+        "direct/1",
+        "direct; 1",
+        "(direct, 1)",
+        "1, direct",
+        "1 direct",
+        "none, 1",
+        "none 1",
+        "none/1",
+        "none; 1",
+        "(none, 1)",
+        "1, none",
+        "1 none",
+        "no next hop, 1",
+        "no next hop 1",
+        "no next hop/1",
+        "no next hop; 1",
+        "(no next hop, 1)",
+        "1, no next hop",
+        "1 no next hop",
+        "directly connected, 1",
+        "directly connected 1",
+        "directly connected/1",
+        "directly connected; 1",
+        "(directly connected, 1)",
+        "1, directly connected",
+        "1 directly connected",
+        "direct delivery, 1",
+        "direct delivery 1",
+        "direct delivery/1",
+        "direct delivery; 1",
+        "(direct delivery, 1)",
+        "1, direct delivery",
+        "1 direct delivery",
+        "−, 1",
+        "− 1",
+        "−/1",
+        "−; 1",
+        "(−, 1)",
+        "1, −",
+        "1 −",
+        "없음, 1",
+        "없음 1",
+        "없음/1",
+        "없음; 1",
+        "(없음, 1)",
+        "1, 없음",
+        "1 없음",
+        "직접, 1",
+        "직접 1",
+        "직접/1",
+        "직접; 1",
+        "(직접, 1)",
+        "1, 직접",
+        "1 직접",
+        "직접 연결, 1",
+        "직접 연결 1",
+        "직접 연결/1",
+        "직접 연결; 1",
+        "(직접 연결, 1)",
+        "1, 직접 연결",
+        "1 직접 연결"
+       ],
+       "explain": "RIP: 받은 cost + 1, next router = 보낸 이웃 C. C 경유 2 + 1 = 3 > 1 이고 next router 도 다름(직접) → **바꾸지 않음**: N1 − 1.",
+       "src": "PS2 3(d)",
+       "wiki": "RIP",
+       "tags": [
+        "RIP"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13h-31",
+       "type": "num",
+       "q": "A RIP router R has the forwarding table below (left). It receives the table of its neighbor C (right).\n| Destination | Next router | Cost |\n|---|---|---|\n| N1 | − | 1 |\n| N2 | C | 3 |\n| N3 | B | 4 |\n| N4 | C | 5 |\nReceived from C:\n| Destination | Cost |\n|---|---|\n| N1 | 2 |\n| N2 | 4 |\n| N3 | 1 |\n| N4 | 15 |\n| N5 | 6 |\n(d) After R updates its table, which update rule did you apply to the row for N1? (1 = new destination 추가, 2 = 더 낮은 cost 로 교체, 3 = 같은 next router 라 교체, 0 = 바꾸지 않음 — 숫자로 입력)",
+       "answer": 0,
+       "tol": 0,
+       "explain": "C 경유 2 + 1 = 3 > 1 이고 next router 도 다름(직접) → **바꾸지 않음**: N1 − 1. 규칙: ① 새 목적지 → 추가 ② 새 cost 가 더 낮음 → 교체 ③ 더 높아도 같은 next router 에서 옴 → 교체 (그 밖엔 유지).",
+       "src": "PS2 3(d)",
+       "wiki": "RIP",
+       "tags": [
+        "RIP"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13h-32",
+       "type": "sa",
+       "q": "A RIP router R has the forwarding table below (left). It receives the table of its neighbor C (right).\n| Destination | Next router | Cost |\n|---|---|---|\n| N1 | − | 1 |\n| N2 | C | 3 |\n| N3 | B | 4 |\n| N4 | C | 5 |\nReceived from C:\n| Destination | Cost |\n|---|---|\n| N1 | 2 |\n| N2 | 4 |\n| N3 | 1 |\n| N4 | 15 |\n| N5 | 6 |\n(d) Find the updated row for N2 in R's table. (next router, cost 로 입력. 예: C, 5 / 직접 연결이면 direct, 1)",
+       "answer": "C, 5",
+       "alts": [
+        "C, 5",
+        "C 5",
+        "C/5",
+        "C; 5",
+        "(C, 5)",
+        "5, C",
+        "5 C"
+       ],
+       "explain": "RIP: 받은 cost + 1, next router = 보낸 이웃 C. C 경유 4 + 1 = 5 > 3 이지만 **같은 next router C** 에서 왔다 → 규칙 ③ 교체: N2 C 5.",
+       "src": "PS2 3(d)",
+       "wiki": "RIP",
+       "tags": [
+        "RIP"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13h-33",
+       "type": "num",
+       "q": "A RIP router R has the forwarding table below (left). It receives the table of its neighbor C (right).\n| Destination | Next router | Cost |\n|---|---|---|\n| N1 | − | 1 |\n| N2 | C | 3 |\n| N3 | B | 4 |\n| N4 | C | 5 |\nReceived from C:\n| Destination | Cost |\n|---|---|\n| N1 | 2 |\n| N2 | 4 |\n| N3 | 1 |\n| N4 | 15 |\n| N5 | 6 |\n(d) After R updates its table, which update rule did you apply to the row for N2? (1 = new destination 추가, 2 = 더 낮은 cost 로 교체, 3 = 같은 next router 라 교체, 0 = 바꾸지 않음 — 숫자로 입력)",
+       "answer": 3,
+       "tol": 0,
+       "explain": "C 경유 4 + 1 = 5 > 3 이지만 **같은 next router C** 에서 왔다 → 규칙 ③ 교체: N2 C 5. 규칙: ① 새 목적지 → 추가 ② 새 cost 가 더 낮음 → 교체 ③ 더 높아도 같은 next router 에서 옴 → 교체 (그 밖엔 유지).",
+       "src": "PS2 3(d)",
+       "wiki": "RIP",
+       "tags": [
+        "RIP"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13h-34",
+       "type": "sa",
+       "q": "A RIP router R has the forwarding table below (left). It receives the table of its neighbor C (right).\n| Destination | Next router | Cost |\n|---|---|---|\n| N1 | − | 1 |\n| N2 | C | 3 |\n| N3 | B | 4 |\n| N4 | C | 5 |\nReceived from C:\n| Destination | Cost |\n|---|---|\n| N1 | 2 |\n| N2 | 4 |\n| N3 | 1 |\n| N4 | 15 |\n| N5 | 6 |\n(d) Find the updated row for N3 in R's table. (next router, cost 로 입력. 예: C, 5 / 직접 연결이면 direct, 1)",
+       "answer": "C, 2",
+       "alts": [
+        "C, 2",
+        "C 2",
+        "C/2",
+        "C; 2",
+        "(C, 2)",
+        "2, C",
+        "2 C"
+       ],
+       "explain": "RIP: 받은 cost + 1, next router = 보낸 이웃 C. C 경유 1 + 1 = 2 < 4 → 규칙 ② 더 낮은 cost 로 교체: N3 C 2.",
+       "src": "PS2 3(d)",
+       "wiki": "RIP",
+       "tags": [
+        "RIP"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13h-35",
+       "type": "num",
+       "q": "A RIP router R has the forwarding table below (left). It receives the table of its neighbor C (right).\n| Destination | Next router | Cost |\n|---|---|---|\n| N1 | − | 1 |\n| N2 | C | 3 |\n| N3 | B | 4 |\n| N4 | C | 5 |\nReceived from C:\n| Destination | Cost |\n|---|---|\n| N1 | 2 |\n| N2 | 4 |\n| N3 | 1 |\n| N4 | 15 |\n| N5 | 6 |\n(d) After R updates its table, which update rule did you apply to the row for N3? (1 = new destination 추가, 2 = 더 낮은 cost 로 교체, 3 = 같은 next router 라 교체, 0 = 바꾸지 않음 — 숫자로 입력)",
+       "answer": 2,
+       "tol": 0,
+       "explain": "C 경유 1 + 1 = 2 < 4 → 규칙 ② 더 낮은 cost 로 교체: N3 C 2. 규칙: ① 새 목적지 → 추가 ② 새 cost 가 더 낮음 → 교체 ③ 더 높아도 같은 next router 에서 옴 → 교체 (그 밖엔 유지).",
+       "src": "PS2 3(d)",
+       "wiki": "RIP",
+       "tags": [
+        "RIP"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13h-36",
+       "type": "sa",
+       "q": "A RIP router R has the forwarding table below (left). It receives the table of its neighbor C (right).\n| Destination | Next router | Cost |\n|---|---|---|\n| N1 | − | 1 |\n| N2 | C | 3 |\n| N3 | B | 4 |\n| N4 | C | 5 |\nReceived from C:\n| Destination | Cost |\n|---|---|\n| N1 | 2 |\n| N2 | 4 |\n| N3 | 1 |\n| N4 | 15 |\n| N5 | 6 |\n(d) Find the updated row for N4 in R's table. (next router, cost 로 입력. 예: C, 5 / 직접 연결이면 direct, 1)",
+       "answer": "C, 16",
+       "alts": [
+        "C, 16",
+        "C 16",
+        "C/16",
+        "C; 16",
+        "(C, 16)",
+        "16, C",
+        "16 C",
+        "C, ∞",
+        "C ∞",
+        "C/∞",
+        "C; ∞",
+        "(C, ∞)",
+        "∞, C",
+        "∞ C",
+        "C, infinity",
+        "C infinity",
+        "C/infinity",
+        "C; infinity",
+        "(C, infinity)",
+        "infinity, C",
+        "infinity C"
+       ],
+       "explain": "RIP: 받은 cost + 1, next router = 보낸 이웃 C. C 경유 15 + 1 = 16 = ∞. 더 비싸지만 **같은 next router C** → 규칙 ③ 교체: N4 C 16 (unreachable).",
+       "src": "PS2 3(d)",
+       "wiki": "RIP",
+       "tags": [
+        "RIP"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13h-37",
+       "type": "num",
+       "q": "A RIP router R has the forwarding table below (left). It receives the table of its neighbor C (right).\n| Destination | Next router | Cost |\n|---|---|---|\n| N1 | − | 1 |\n| N2 | C | 3 |\n| N3 | B | 4 |\n| N4 | C | 5 |\nReceived from C:\n| Destination | Cost |\n|---|---|\n| N1 | 2 |\n| N2 | 4 |\n| N3 | 1 |\n| N4 | 15 |\n| N5 | 6 |\n(d) After R updates its table, which update rule did you apply to the row for N4? (1 = new destination 추가, 2 = 더 낮은 cost 로 교체, 3 = 같은 next router 라 교체, 0 = 바꾸지 않음 — 숫자로 입력)",
+       "answer": 3,
+       "tol": 0,
+       "explain": "C 경유 15 + 1 = 16 = ∞. 더 비싸지만 **같은 next router C** → 규칙 ③ 교체: N4 C 16 (unreachable). 규칙: ① 새 목적지 → 추가 ② 새 cost 가 더 낮음 → 교체 ③ 더 높아도 같은 next router 에서 옴 → 교체 (그 밖엔 유지).",
+       "src": "PS2 3(d)",
+       "wiki": "RIP",
+       "tags": [
+        "RIP"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13h-38",
+       "type": "sa",
+       "q": "A RIP router R has the forwarding table below (left). It receives the table of its neighbor C (right).\n| Destination | Next router | Cost |\n|---|---|---|\n| N1 | − | 1 |\n| N2 | C | 3 |\n| N3 | B | 4 |\n| N4 | C | 5 |\nReceived from C:\n| Destination | Cost |\n|---|---|\n| N1 | 2 |\n| N2 | 4 |\n| N3 | 1 |\n| N4 | 15 |\n| N5 | 6 |\n(d) Find the updated row for N5 in R's table. (next router, cost 로 입력. 예: C, 5 / 직접 연결이면 direct, 1)",
+       "answer": "C, 7",
+       "alts": [
+        "C, 7",
+        "C 7",
+        "C/7",
+        "C; 7",
+        "(C, 7)",
+        "7, C",
+        "7 C"
+       ],
+       "explain": "RIP: 받은 cost + 1, next router = 보낸 이웃 C. 새 목적지 → 규칙 ① 추가: N5 C 6 + 1 = 7.",
+       "src": "PS2 3(d)",
+       "wiki": "RIP",
+       "tags": [
+        "RIP"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13h-39",
+       "type": "num",
+       "q": "A RIP router R has the forwarding table below (left). It receives the table of its neighbor C (right).\n| Destination | Next router | Cost |\n|---|---|---|\n| N1 | − | 1 |\n| N2 | C | 3 |\n| N3 | B | 4 |\n| N4 | C | 5 |\nReceived from C:\n| Destination | Cost |\n|---|---|\n| N1 | 2 |\n| N2 | 4 |\n| N3 | 1 |\n| N4 | 15 |\n| N5 | 6 |\n(d) After R updates its table, which update rule did you apply to the row for N5? (1 = new destination 추가, 2 = 더 낮은 cost 로 교체, 3 = 같은 next router 라 교체, 0 = 바꾸지 않음 — 숫자로 입력)",
+       "answer": 1,
+       "tol": 0,
+       "explain": "새 목적지 → 규칙 ① 추가: N5 C 6 + 1 = 7. 규칙: ① 새 목적지 → 추가 ② 새 cost 가 더 낮음 → 교체 ③ 더 높아도 같은 next router 에서 옴 → 교체 (그 밖엔 유지).",
+       "src": "PS2 3(d)",
+       "wiki": "RIP",
+       "tags": [
+        "RIP"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13h-40",
+       "type": "sa",
+       "q": "(e) Choose the most suitable protocol among RIP, OSPF, and BGP: (i) a small campus network with a few routers.",
+       "answer": "RIP",
+       "explain": "**RIP** — 작은 network. 단순하고 hop count (최대 15) 를 쓰니 router 몇 개면 충분하다.",
+       "src": "PS2 3(e)(i)",
+       "wiki": "RIP",
+       "tags": [
+        "RIP"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13h-41",
+       "type": "sa",
+       "q": "(e) Choose the most suitable protocol among RIP, OSPF, and BGP: (ii) a large AS in which each link has a cost based on its delay and throughput.",
+       "answer": "OSPF",
+       "explain": "**OSPF** — link-state routing 이라 link 마다 weight (delay, throughput …) 를 줄 수 있고, 큰 AS 는 area 로 나눌 수 있다.",
+       "src": "PS2 3(e)(ii)",
+       "wiki": "OSPF",
+       "tags": [
+        "OSPF"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13h-42",
+       "type": "sa",
+       "q": "(e) Choose the most suitable protocol among RIP, OSPF, and BGP: (iii) routing between two ISPs, where traffic must avoid an untrusted AS even if that path is cheaper.",
+       "answer": "BGP",
+       "alts": [
+        "BGP4",
+        "BGP-4",
+        "eBGP"
+       ],
+       "explain": "**BGP (BGP4)** — AS 사이 interdomain routing. path-vector (policy 기반) 라 경로에 지나는 AS 목록이 있어, 더 싸더라도 믿지 못할 AS 를 피할 수 있다.",
+       "src": "PS2 3(e)(iii)",
+       "wiki": "BGP4",
+       "tags": [
+        "BGP4"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      }
+     ],
+     "intro": [
+      {
+       "title": "Dijkstra 와 Bellman-Ford",
+       "body": "Dijkstra: tree 밖에서 cost 가장 작은 node 를 추가 → 그 node 를 거쳐 싸지는 이웃만 갱신, 칸 = cost (previous). next hop = tree 에서 A 바로 다음 node. Bellman-Ford: $D_A(y) = \\min_v \\{c_{Av} + D_v(y)\\}$ — 이웃마다 link cost + 이웃 vector 를 더해 최소.",
+       "src": "PS2 3(a)(b) · CH08"
+      },
+      {
+       "title": "loop 와 RIP 갱신",
+       "body": "끊긴 뒤 옛 vector 를 믿으면 link cost 씩 올라 16 (∞) 까지 = count to infinity. **split horizon** = 배운 이웃에게 안 알림, **poison reverse** = ∞ 로 알림. RIP: 받은 cost + 1, ① 새 목적지 추가 ② 더 싸면 교체 ③ 같은 next router 면 더 비싸도 교체. RIP = 작은 망, OSPF = link weight·큰 AS, BGP = AS 사이 policy.",
+       "src": "PS2 3(c)–(e) · CH08"
+      }
+     ]
+    },
+    {
+     "id": "u13i",
+     "title": "PS2 4. UDP · TCP 기초",
+     "items": [
+      {
+       "id": "u13i-01",
+       "type": "num",
+       "q": "The contents of a UDP header (in hexadecimal) are 0035 E1A2 0034 7F3A.\n(a)(i) Find the source port. (10진수)",
+       "answer": 53,
+       "tol": 0,
+       "explain": "첫 4 자리 0x0035 = 3 × 16 + 5 = **53**.",
+       "src": "PS2 4(a)(i)",
+       "wiki": "Example UDP header 읽기",
+       "tags": [
+        "Example UDP header 읽기"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13i-02",
+       "type": "num",
+       "q": "The contents of a UDP header (in hexadecimal) are 0035 E1A2 0034 7F3A.\n(a)(ii) Find the destination port. (10진수)",
+       "answer": 57762,
+       "tol": 0,
+       "explain": "둘째 4 자리 0xE1A2 = 14 × 4096 + 1 × 256 + 10 × 16 + 2 = 57,344 + 256 + 160 + 2 = **57,762**.",
+       "src": "PS2 4(a)(ii)",
+       "wiki": "Example UDP header 읽기",
+       "tags": [
+        "Example UDP header 읽기"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13i-03",
+       "type": "num",
+       "q": "The contents of a UDP header (in hexadecimal) are 0035 E1A2 0034 7F3A.\n(a)(iii) Find the total length. (bytes)",
+       "answer": 52,
+       "unit": "bytes",
+       "tol": 0,
+       "explain": "셋째 4 자리 0x0034 = 3 × 16 + 4 = **52 bytes** (header 포함).",
+       "src": "PS2 4(a)(iii)",
+       "wiki": "UDP header",
+       "tags": [
+        "UDP header"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13i-04",
+       "type": "num",
+       "q": "The contents of a UDP header (in hexadecimal) are 0035 E1A2 0034 7F3A.\n(a)(iv) Find the length of the data. (bytes)",
+       "answer": 44,
+       "unit": "bytes",
+       "tol": 0,
+       "explain": "UDP header 는 8 bytes 고정 → data = 52 − 8 = **44 bytes**. (넷째 7F3A 는 checksum)",
+       "src": "PS2 4(a)(iv)",
+       "wiki": "UDP header",
+       "tags": [
+        "UDP header"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13i-05",
+       "type": "sa",
+       "q": "The contents of a UDP header (in hexadecimal) are 0035 E1A2 0034 7F3A. (source port 53, destination port 57,762)\n(a)(v) To which range (well-known, registered, or dynamic) does the source port belong?",
+       "answer": "well-known",
+       "alts": [
+        "well known",
+        "well-known port",
+        "well-known (0–1023)",
+        "0–1023"
+       ],
+       "explain": "53 ∈ 0–1,023 → **well-known** (DNS server). registered 1,024–49,151, dynamic/private 49,152–65,535.",
+       "src": "PS2 4(a)(v)",
+       "wiki": "port number 범위",
+       "tags": [
+        "port number 범위"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13i-06",
+       "type": "sa",
+       "q": "The contents of a UDP header (in hexadecimal) are 0035 E1A2 0034 7F3A. (source port 53, destination port 57,762)\n(a)(v) To which range (well-known, registered, or dynamic) does the destination port belong?",
+       "answer": "dynamic",
+       "alts": [
+        "dynamic/private",
+        "dynamic (private)",
+        "private",
+        "dynamic or private",
+        "dynamic port",
+        "ephemeral",
+        "dynamic/private (ephemeral)"
+       ],
+       "explain": "57,762 ∈ 49,152–65,535 → **dynamic (private)** — client 의 ephemeral port.",
+       "src": "PS2 4(a)(v)",
+       "wiki": "port number 범위",
+       "tags": [
+        "port number 범위"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13i-07",
+       "type": "sa",
+       "q": "The contents of a UDP header (in hexadecimal) are 0035 E1A2 0034 7F3A. (source port 53 = well-known, destination port 57,762 = dynamic)\n(a)(v) Is the datagram sent from a client to a server, or from a server to a client?",
+       "answer": "server to client",
+       "alts": [
+        "server → client",
+        "server->client",
+        "server→client",
+        "from a server to a client",
+        "from server to client",
+        "s → c",
+        "서버 → 클라이언트",
+        "server에서 client로"
+       ],
+       "explain": "source 가 well-known (server) port 53, destination 이 ephemeral port → **server → client** (DNS 응답).",
+       "src": "PS2 4(a)(v)",
+       "wiki": "ephemeral port와 well-known port",
+       "tags": [
+        "ephemeral port와 well-known port"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13i-08",
+       "type": "essay",
+       "q": "(b) Give two reasons why UDP is often preferred over TCP for real-time voice or video calls.",
+       "answer": "① **connectionless** — three-way handshake 같은 연결 setup 이 없어 **setup delay 가 없다**.\n② **재전송으로 error control 을 하지 않는다** — 다시 보낸 조각을 기다리지 않음. 실시간 통화에서 늦게 온 packet 은 쓸모없고, 기다리면 끊김(stall)이 생긴다.\n(보충: congestion control 로 송신 속도가 줄지 않음, header 8 bytes 로 작음)",
+       "explain": "\"Good for: short, delay-sensitive\". 두 개만 쓰면 되지만 각각 \"왜 실시간에 좋은지\" 를 한 구절 붙인다.",
+       "src": "PS2 4(b)",
+       "wiki": "UDP를 쓰는 경우",
+       "tags": [
+        "UDP를 쓰는 경우"
+       ],
+       "prof": true
+      },
+      {
+       "id": "u13i-09",
+       "type": "num",
+       "q": "A client opens a TCP connection to a server. The client chooses the initial sequence number 14,000, and the server chooses 70,000.\n(c)(i) Three-way handshake, segment ① SYN (client): what is its sequence number?",
+       "answer": 14000,
+       "tol": 0,
+       "explain": "① SYN 은 client ISN 을 그대로: seq **14,000**, ack 없음. SYN 은 번호 1 개를 쓴다.",
+       "src": "PS2 4(c)(i)",
+       "wiki": "three-way handshake",
+       "tags": [
+        "three-way handshake"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13i-10",
+       "type": "num",
+       "q": "A client opens a TCP connection to a server. The client chooses the initial sequence number 14,000, and the server chooses 70,000.\n(c)(i) Three-way handshake, segment ② SYN + ACK (server): what is its sequence number?",
+       "answer": 70000,
+       "tol": 0,
+       "explain": "② SYN + ACK 는 server ISN: seq **70,000**.",
+       "src": "PS2 4(c)(i)",
+       "wiki": "three-way handshake",
+       "tags": [
+        "three-way handshake"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13i-11",
+       "type": "num",
+       "q": "A client opens a TCP connection to a server. The client chooses the initial sequence number 14,000, and the server chooses 70,000.\n(c)(i) Three-way handshake, segment ② SYN + ACK (server): what is its acknowledgment number?",
+       "answer": 14001,
+       "tol": 0,
+       "explain": "client SYN 이 번호 14,000 하나를 썼으니 다음 기대 = **14,001**.",
+       "src": "PS2 4(c)(i)",
+       "wiki": "three-way handshake",
+       "tags": [
+        "three-way handshake"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13i-12",
+       "type": "num",
+       "q": "A client opens a TCP connection to a server. The client chooses the initial sequence number 14,000, and the server chooses 70,000.\n(c)(i) Three-way handshake, segment ③ ACK (client): what is its sequence number?",
+       "answer": 14001,
+       "tol": 0,
+       "explain": "③ ACK 의 seq = **14,001**. 이 ACK 는 data 가 없으면 번호를 쓰지 않으니 첫 data byte 도 14,001.",
+       "src": "PS2 4(c)(i)",
+       "wiki": "TCP sequence number와 ISN",
+       "tags": [
+        "TCP sequence number와 ISN"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13i-13",
+       "type": "num",
+       "q": "A client opens a TCP connection to a server. The client chooses the initial sequence number 14,000, and the server chooses 70,000.\n(c)(i) Three-way handshake, segment ③ ACK (client): what is its acknowledgment number?",
+       "answer": 70001,
+       "tol": 0,
+       "explain": "server SYN + ACK 가 번호 70,000 하나를 썼으니 **70,001**.",
+       "src": "PS2 4(c)(i)",
+       "wiki": "acknowledgment number",
+       "tags": [
+        "acknowledgment number"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13i-14",
+       "type": "num",
+       "q": "A client opens a TCP connection to a server. The client chooses the initial sequence number 14,000, and the server chooses 70,000. After the connection is established, the client sends 4,500 bytes of data in three segments of 2,000, 1,500, and 1,000 bytes.\n(c)(ii) Find the sequence number of data segment 1.",
+       "answer": 14001,
+       "tol": 0,
+       "explain": "첫 data byte = ISN + 1 = **14,001** (③ ACK 는 번호를 안 씀). bytes 14,001–16,000.",
+       "src": "PS2 4(c)(ii)",
+       "wiki": "TCP sequence number와 ISN",
+       "tags": [
+        "TCP sequence number와 ISN"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13i-15",
+       "type": "num",
+       "q": "A client opens a TCP connection to a server. The client chooses the initial sequence number 14,000, and the server chooses 70,000. After the connection is established, the client sends 4,500 bytes of data in three segments of 2,000, 1,500, and 1,000 bytes.\n(c)(ii) Find the sequence number of data segment 2.",
+       "answer": 16001,
+       "tol": 0,
+       "explain": "14,001 + 2,000 = **16,001**. bytes 16,001–17,500.",
+       "src": "PS2 4(c)(ii)",
+       "wiki": "TCP sequence number와 ISN",
+       "tags": [
+        "TCP sequence number와 ISN"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13i-16",
+       "type": "num",
+       "q": "A client opens a TCP connection to a server. The client chooses the initial sequence number 14,000, and the server chooses 70,000. After the connection is established, the client sends 4,500 bytes of data in three segments of 2,000, 1,500, and 1,000 bytes.\n(c)(ii) Find the sequence number of data segment 3.",
+       "answer": 17501,
+       "tol": 0,
+       "explain": "16,001 + 1,500 = **17,501**. bytes 17,501–18,500.",
+       "src": "PS2 4(c)(ii)",
+       "wiki": "TCP sequence number와 ISN",
+       "tags": [
+        "TCP sequence number와 ISN"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13i-17",
+       "type": "num",
+       "q": "A client opens a TCP connection to a server. The client chooses the initial sequence number 14,000, and the server chooses 70,000. After the connection is established, the client sends 4,500 bytes of data in three segments of 2,000, 1,500, and 1,000 bytes.\n(c)(ii) Find the number of the last data byte.",
+       "answer": 18500,
+       "tol": 0,
+       "explain": "17,501 + 1,000 − 1 = **18,500** (= 14,000 + 4,500).",
+       "src": "PS2 4(c)(ii)",
+       "wiki": "TCP sequence number와 ISN",
+       "tags": [
+        "TCP sequence number와 ISN"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13i-18",
+       "type": "num",
+       "q": "A client opens a TCP connection to a server. The client chooses the initial sequence number 14,000, and the server chooses 70,000. After the connection is established, the client sends 4,500 bytes of data in three segments of 2,000, 1,500, and 1,000 bytes. The data segments have sequence numbers 14,001 (2,000 bytes), 16,001 (1,500 bytes), and 17,501 (1,000 bytes). The second data segment is lost, but the first and third arrive.\n(c)(iii) What acknowledgment number does the server send after receiving the third segment?",
+       "answer": 16001,
+       "tol": 0,
+       "explain": "ACK number 는 **cumulative** — 빠짐없이 받은 마지막 byte + 1. 16,001–17,500 이 비어 있으니 셋째(out of order 로 저장)를 받아도 **16,001** (duplicate ACK).",
+       "src": "PS2 4(c)(iii)",
+       "wiki": "acknowledgment number",
+       "tags": [
+        "acknowledgment number"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13i-19",
+       "type": "essay",
+       "q": "A client opens a TCP connection to a server. The client chooses the initial sequence number 14,000, and the server chooses 70,000. After the connection is established, the client sends 4,500 bytes of data in three segments of 2,000, 1,500, and 1,000 bytes. The data segments have sequence numbers 14,001 (2,000 bytes), 16,001 (1,500 bytes), and 17,501 (1,000 bytes). The second data segment is lost, but the first and third arrive. After the third segment, the server sends ACK 16,001.\n(c)(iii) Explain why the acknowledgment number is 16,001 and not 18,501.",
+       "answer": "TCP ACK number 는 **cumulative**: \"다음에 받기를 기대하는 byte 번호\" = 빠짐없이 받은 마지막 byte + 1. bytes **16,001–17,500 이 빠져 있어서** 셋째 segment (17,501–18,500) 를 받아 **out of order 로 저장**해도 16,000 까지만 확인할 수 있다 → 16,001 을 다시 보낸다 (**duplicate ACK**).",
+       "explain": "빠진 구멍 뒤의 byte 는 ACK 하지 않는다. 구멍이 메워지면 그때 18,501 을 한 번에 보낸다.",
+       "src": "PS2 4(c)(iii)",
+       "wiki": "cumulative ACK와 SACK",
+       "tags": [
+        "cumulative ACK와 SACK"
+       ],
+       "prof": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13i-20",
+       "type": "essay",
+       "q": "(d) Explain how a SYN flooding attack prevents real clients from connecting to a server.",
+       "answer": "공격자가 **가짜 source IP** 로 SYN segment 를 대량으로 보낸다. server 는 SYN 마다 **자원(TCB table 항목, timer)을 할당**하고 SYN + ACK 를 보내지만, 그것은 가짜 client 로 가서 답이 오지 않아 연결이 **half-open** 으로 남는다. server 자원이 바닥나면 진짜 client 의 SYN 을 받지 못한다 → **denial-of-service (DoS)**.",
+       "explain": "교수 11/24: three-way handshake 의 \"crucial drawback\".",
+       "src": "PS2 4(d)",
+       "wiki": "SYN flooding attack",
+       "tags": [
+        "SYN flooding attack"
+       ],
+       "prof": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13i-21",
+       "type": "sa",
+       "q": "(d) In a SYN flooding attack, which step of the three-way handshake never completes? (①·②·③ 중 번호와 이름, 예: ② SYN + ACK)",
+       "answer": "③ ACK",
+       "alts": [
+        "3",
+        "③",
+        "step 3",
+        "step ③",
+        "3 ACK",
+        "the third step",
+        "third",
+        "the final ACK",
+        "the client's final ACK",
+        "final ACK",
+        "ACK",
+        "③ the final ACK",
+        "3, ACK",
+        "③, ACK",
+        "step 3 (ACK)",
+        "3rd step"
+       ],
+       "explain": "가짜 source 라 SYN + ACK 에 아무도 답하지 않는다 → **③ client 의 마지막 ACK** 가 오지 않는다.",
+       "src": "PS2 4(d)",
+       "wiki": "SYN flooding attack",
+       "tags": [
+        "SYN flooding attack"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      }
+     ],
+     "intro": [
+      {
+       "title": "UDP header 읽기",
+       "body": "4 자리씩 끊어 10진: src port · dst port · total length · checksum. data = total − 8. port 범위 0–1,023 well-known · 1,024–49,151 registered · 49,152–65,535 dynamic. well-known 쪽이 server → 방향 판정.",
+       "src": "PS2 4(a) · CH09"
+      },
+      {
+       "title": "TCP 번호 세기",
+       "body": "SYN seq = ISN, SYN + ACK seq = 상대 ISN, ack = ISN + 1. ③ ACK 는 번호를 쓰지 않음 → 첫 data byte = ISN + 1, 다음 seq = 앞 seq + bytes. ACK number 는 **cumulative** (빠짐없이 받은 마지막 byte + 1). SYN flooding = 가짜 SYN 으로 half-open 이 쌓여 자원 고갈, ③ ACK 가 안 온다.",
+       "src": "PS2 4(c)(d) · CH09"
+      }
+     ]
+    },
+    {
+     "id": "u13j",
+     "title": "PS2 5. TCP flow · error · congestion",
+     "items": [
+      {
+       "id": "u13j-01",
+       "type": "num",
+       "q": "A TCP receiver has a buffer of 5,000 bytes. It has received and acknowledged 3,000 bytes in order, and the receiving process has pulled 1,200 of them.\n(a) Find rwnd. (bytes)",
+       "answer": 3200,
+       "unit": "bytes",
+       "tol": 0,
+       "explain": "아직 process 가 안 가져간 byte = 3,000 − 1,200 = 1,800. rwnd = buffer − 기다리는 byte = 5,000 − 1,800 = **3,200 bytes**.",
+       "src": "PS2 5(a)",
+       "wiki": "receive window와 rwnd",
+       "tags": [
+        "receive window와 rwnd"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13j-02",
+       "type": "num",
+       "q": "A TCP receiver advertises rwnd = 3,200 bytes (buffer 5,000 bytes, 1,800 bytes still waiting to be pulled). The sender's cwnd is 2,000 bytes.\n(a) What is the actual size of the send window? (bytes)",
+       "answer": 2000,
+       "unit": "bytes",
+       "tol": 0,
+       "explain": "실제 send window = **min(rwnd, cwnd)** = min(3,200, 2,000) = **2,000 bytes**.",
+       "src": "PS2 5(a)",
+       "wiki": "cwnd",
+       "tags": [
+        "cwnd"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13j-03",
+       "type": "sa",
+       "q": "(b) A sender received an ACK with ackNo = 2,001 and rwnd = 3,000. The next ACK has ackNo = 3,001 and rwnd = 1,500. Does the send window shrink? (yes / no)",
+       "answer": "yes",
+       "alts": [
+        "yes",
+        "예",
+        "네",
+        "o",
+        "true",
+        "yes, it shrinks",
+        "it shrinks",
+        "shrinks",
+        "shrink"
+       ],
+       "explain": "오른쪽 벽 = ackNo + rwnd. 처음 2,001 + 3,000 = 5,001, 다음 3,001 + 1,500 = **4,501 < 5,001** → 오른쪽 벽이 왼쪽으로 → **shrink 한다**.",
+       "src": "PS2 5(b)",
+       "wiki": "send window",
+       "tags": [
+        "send window"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13j-04",
+       "type": "num",
+       "q": "(b) A sender received an ACK with ackNo = 2,001 and rwnd = 3,000. The next ACK has ackNo = 3,001. If the implementation forbids shrinking, what is the minimum rwnd the receiver can advertise in the second ACK? (bytes)",
+       "answer": 2000,
+       "unit": "bytes",
+       "tol": 0,
+       "explain": "no-shrink 규칙: new ackNo + new rwnd ≥ last ackNo + last rwnd → 3,001 + rwnd ≥ 2,001 + 3,000 = 5,001 → rwnd ≥ **2,000 bytes**.",
+       "src": "PS2 5(b)",
+       "wiki": "send window",
+       "tags": [
+        "send window"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 0
+      },
+      {
+       "id": "u13j-05",
+       "type": "sa",
+       "q": "A sender sends six segments of 500 bytes each, with sequence numbers 1,001, 1,501, 2,001, 2,501, 3,001, and 3,501. The segment with sequence number 1,501 is lost; all others arrive in order. The receiver sends an ACK for every segment it receives and stores out-of-order segments.\n(c)(i) Write the acknowledgment number of each ACK the receiver sends, in order. (공백으로 구분, 예: 1001 1001)",
+       "answer": "1501 1501 1501 1501 1501",
+       "alts": [
+        "1501, 1501, 1501, 1501, 1501",
+        "1501 1501 1501 1501 1501",
+        "1501,1501,1501,1501,1501",
+        "1501 → 1501 → 1501 → 1501 → 1501",
+        "1501→1501→1501→1501→1501",
+        "1501 -> 1501 -> 1501 -> 1501 -> 1501",
+        "1501/1501/1501/1501/1501",
+        "1,501, 1,501, 1,501, 1,501, 1,501",
+        "1,501 1,501 1,501 1,501 1,501",
+        "1,501,1,501,1,501,1,501,1,501",
+        "1,501 → 1,501 → 1,501 → 1,501 → 1,501",
+        "1,501→1,501→1,501→1,501→1,501",
+        "1,501 -> 1,501 -> 1,501 -> 1,501 -> 1,501",
+        "1,501/1,501/1,501/1,501/1,501",
+        "1501 × 5",
+        "1501 x 5",
+        "1501*5"
+       ],
+       "explain": "segment 5 개가 도착(1,501 손실) → ACK 5 개:\n1,001 도착 → 1,001–1,500 → ACK **1,501** (원래 ACK)\n2,001 → 구멍, 저장 → 1,501 (dup 1)\n2,501 → 1,501 (dup 2)\n3,001 → 1,501 (dup 3)\n3,501 → 1,501 (dup 4)\n→ **1,501 × 5**.",
+       "src": "PS2 5(c)(i)",
+       "wiki": "RTO와 fast retransmission",
+       "tags": [
+        "RTO와 fast retransmission"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13j-06",
+       "type": "num",
+       "q": "A sender sends six segments of 500 bytes each, with sequence numbers 1,001, 1,501, 2,001, 2,501, 3,001, and 3,501. The segment with sequence number 1,501 is lost; all others arrive in order. The receiver sends an ACK for every segment it receives and stores out-of-order segments. The receiver sends ACK 1,501 for each of the five segments it receives (1,001, 2,001, 2,501, 3,001, 3,501).\n(c)(ii) The sender retransmits right after receiving the ACK triggered by which segment? (그 segment 의 sequence number)",
+       "answer": 3001,
+       "tol": 0,
+       "explain": "ACK 1,501: 원래(1,001 이 부른 것) → dup 1 (2,001) → dup 2 (2,501) → **dup 3 (3,001)**. 원래 ACK + 같은 ACK 3 개 = **세 번째 duplicate ACK** 에서 바로 재전송 → segment **3,001** 이 부른 ACK.",
+       "src": "PS2 5(c)(ii)",
+       "wiki": "RTO와 fast retransmission",
+       "tags": [
+        "RTO와 fast retransmission"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13j-07",
+       "type": "num",
+       "q": "A sender sends six segments of 500 bytes each, with sequence numbers 1,001, 1,501, 2,001, 2,501, 3,001, and 3,501. The segment with sequence number 1,501 is lost; all others arrive in order. The receiver sends an ACK for every segment it receives and stores out-of-order segments. The receiver sends ACK 1,501 for each of the five segments it receives.\n(c)(ii) Which segment does the sender retransmit? (sequence number)",
+       "answer": 1501,
+       "tol": 0,
+       "explain": "ACK number 1,501 = \"1,501 번 byte 부터 기다린다\" → 빠진 segment **1,501** 을 재전송 (fast retransmission).",
+       "src": "PS2 5(c)(ii)",
+       "wiki": "RTO와 fast retransmission",
+       "tags": [
+        "RTO와 fast retransmission"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13j-08",
+       "type": "essay",
+       "q": "A sender sends six segments of 500 bytes each, with sequence numbers 1,001, 1,501, 2,001, 2,501, 3,001, and 3,501. The segment with sequence number 1,501 is lost; all others arrive in order. The receiver sends an ACK for every segment it receives and stores out-of-order segments. After the third duplicate ACK 1,501, the sender immediately retransmits segment 1,501.\n(c)(ii) Why does the sender not wait for the time-out?",
+       "answer": "duplicate ACK 가 계속 온다는 것은 **뒤 segment 들은 receiver 에 도착하고 있다**는 뜻 → network 가 막힌 게 아니라 **그 segment 하나만 사라졌다**. 그래서 RTO 를 기다리지 않고 바로 다시 보낸다 (**fast retransmission**) — 기다리면 그만큼 지연만 늘어난다.",
+       "explain": "\"3\" 은 이론값이 아니라 설계 선택(교수 11/26 \"hyperparameter, design choice\").",
+       "src": "PS2 5(c)(ii)",
+       "wiki": "RTO와 fast retransmission",
+       "tags": [
+        "RTO와 fast retransmission"
+       ],
+       "prof": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13j-09",
+       "type": "num",
+       "q": "A sender sends six segments of 500 bytes each, with sequence numbers 1,001, 1,501, 2,001, 2,501, 3,001, and 3,501. The segment with sequence number 1,501 is lost; all others arrive in order. The receiver sends an ACK for every segment it receives and stores out-of-order segments. The sender retransmits segment 1,501 after the third duplicate ACK. Segment 3,501 has already arrived before the retransmission.\n(c)(iii) What acknowledgment number does the receiver send after the retransmitted segment arrives?",
+       "answer": 4001,
+       "tol": 0,
+       "explain": "재전송 1,501 이 구멍을 메우면 저장해 둔 2,001–4,000 까지 연속 → cumulative 로 한 번에 **4,001**.",
+       "src": "PS2 5(c)(iii)",
+       "wiki": "cumulative ACK와 SACK",
+       "tags": [
+        "cumulative ACK와 SACK"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13j-10",
+       "type": "sa",
+       "q": "A TCP connection starts with cwnd = 1 MSS and ssthresh = 16 MSS. Assume that in slow start, cwnd doubles every RTT but never exceeds ssthresh, and that congestion avoidance starts once cwnd = ssthresh, adding 1 MSS per RTT. (RTT 1 의 cwnd = 1 로 센다.)\n(d)(i) Write cwnd (in MSS) for RTTs 1 to 9, assuming no loss. (공백으로 구분)",
+       "answer": "1 2 4 8 16 17 18 19 20",
+       "alts": [
+        "1, 2, 4, 8, 16, 17, 18, 19, 20",
+        "1 2 4 8 16 17 18 19 20",
+        "1,2,4,8,16,17,18,19,20",
+        "1 → 2 → 4 → 8 → 16 → 17 → 18 → 19 → 20",
+        "1→2→4→8→16→17→18→19→20",
+        "1 -> 2 -> 4 -> 8 -> 16 -> 17 -> 18 -> 19 -> 20",
+        "1/2/4/8/16/17/18/19/20"
+       ],
+       "explain": "slow start: 1, 2, 4, 8, **16** (= ssthresh, 넘지 않음) → congestion avoidance +1: 17, 18, 19, **20**. ⚠️ \"RTT k 의 cwnd\" = 그 RTT 동안 쓰는 window 로 읽었다 (RTT 끝 값으로 읽으면 한 칸 밀림 — 답안에 가정 한 줄).",
+       "src": "PS2 5(d)(i)",
+       "wiki": "slow start",
+       "tags": [
+        "slow start"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13j-11",
+       "type": "num",
+       "q": "A TCP connection starts with cwnd = 1 MSS and ssthresh = 16 MSS. Assume that in slow start, cwnd doubles every RTT but never exceeds ssthresh, and that congestion avoidance starts once cwnd = ssthresh, adding 1 MSS per RTT. (RTT 1 의 cwnd = 1 로 센다.)\n(d)(i) Assuming no loss, at which RTT does slow start end (cwnd reaches ssthresh)?",
+       "answer": 5,
+       "tol": 0,
+       "explain": "cwnd 1, 2, 4, 8, **16** → RTT **5** 에서 cwnd = ssthresh = 16 → slow start 끝, 다음 RTT 부터 congestion avoidance.",
+       "src": "PS2 5(d)(i)",
+       "wiki": "congestion avoidance",
+       "tags": [
+        "congestion avoidance"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13j-12",
+       "type": "num",
+       "q": "A TCP connection with initial ssthresh = 16 MSS has grown, without loss, to cwnd = 20 MSS at RTT 9 (slow start 1, 2, 4, 8, 16, then congestion avoidance 17, 18, 19, 20). At the end of RTT 9, three duplicate ACKs arrive.\n(d)(ii) For Tahoe TCP, find ssthresh right after this event. (MSS)",
+       "answer": 10,
+       "unit": "MSS",
+       "tol": 0,
+       "explain": "ssthresh = cwnd / 2 = 20 / 2 = **10**.",
+       "src": "PS2 5(d)(ii)",
+       "wiki": "Tahoe와 Reno",
+       "tags": [
+        "Tahoe와 Reno"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13j-13",
+       "type": "num",
+       "q": "A TCP connection with initial ssthresh = 16 MSS has grown, without loss, to cwnd = 20 MSS at RTT 9 (slow start 1, 2, 4, 8, 16, then congestion avoidance 17, 18, 19, 20). At the end of RTT 9, three duplicate ACKs arrive.\n(d)(ii) For Tahoe TCP, find cwnd right after this event. (MSS)",
+       "answer": 1,
+       "unit": "MSS",
+       "tol": 0,
+       "explain": "Tahoe 는 3 duplicate ACKs 도 time-out 과 똑같이 → cwnd = **1**.",
+       "src": "PS2 5(d)(ii)",
+       "wiki": "Tahoe와 Reno",
+       "tags": [
+        "Tahoe와 Reno"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13j-14",
+       "type": "sa",
+       "q": "A TCP connection with initial ssthresh = 16 MSS has grown, without loss, to cwnd = 20 MSS at RTT 9 (slow start 1, 2, 4, 8, 16, then congestion avoidance 17, 18, 19, 20). At the end of RTT 9, three duplicate ACKs arrive.\n(d)(ii) Which state does Tahoe TCP enter right after this event?",
+       "answer": "slow start",
+       "alts": [
+        "slow-start",
+        "SS",
+        "slow start state",
+        "slow start phase"
+       ],
+       "explain": "Tahoe: ssthresh 10, cwnd 1 → **slow start**.",
+       "src": "PS2 5(d)(ii)",
+       "wiki": "Tahoe와 Reno",
+       "tags": [
+        "Tahoe와 Reno"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13j-15",
+       "type": "num",
+       "q": "A TCP connection with initial ssthresh = 16 MSS has grown, without loss, to cwnd = 20 MSS at RTT 9 (slow start 1, 2, 4, 8, 16, then congestion avoidance 17, 18, 19, 20). At the end of RTT 9, three duplicate ACKs arrive.\n(d)(ii) For Reno TCP, find ssthresh right after this event. (MSS)",
+       "answer": 10,
+       "unit": "MSS",
+       "tol": 0,
+       "explain": "ssthresh = 20 / 2 = **10** (Tahoe 와 같다).",
+       "src": "PS2 5(d)(ii)",
+       "wiki": "Tahoe와 Reno",
+       "tags": [
+        "Tahoe와 Reno"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13j-16",
+       "type": "num",
+       "q": "A TCP connection with initial ssthresh = 16 MSS has grown, without loss, to cwnd = 20 MSS at RTT 9 (slow start 1, 2, 4, 8, 16, then congestion avoidance 17, 18, 19, 20). At the end of RTT 9, three duplicate ACKs arrive.\n(d)(ii) For Reno TCP, find cwnd right after this event. (MSS)",
+       "answer": 13,
+       "unit": "MSS",
+       "tol": 0,
+       "explain": "Reno 는 3 dupACKs 에 cwnd = ssthresh + 3 = 10 + 3 = **13**.",
+       "src": "PS2 5(d)(ii)",
+       "wiki": "fast recovery",
+       "tags": [
+        "fast recovery"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13j-17",
+       "type": "sa",
+       "q": "A TCP connection with initial ssthresh = 16 MSS has grown, without loss, to cwnd = 20 MSS at RTT 9 (slow start 1, 2, 4, 8, 16, then congestion avoidance 17, 18, 19, 20). At the end of RTT 9, three duplicate ACKs arrive.\n(d)(ii) Which state does Reno TCP enter right after this event?",
+       "answer": "fast recovery",
+       "alts": [
+        "fast-recovery",
+        "FR",
+        "fast recovery state",
+        "fast recovery phase"
+       ],
+       "explain": "Reno: ssthresh 10, cwnd 13 → **fast recovery**. (time-out 이었다면 Reno 도 cwnd 1 → slow start)",
+       "src": "PS2 5(d)(ii)",
+       "wiki": "fast recovery",
+       "tags": [
+        "fast recovery"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13j-18",
+       "type": "sa",
+       "q": "A TCP connection with initial ssthresh = 16 MSS has grown, without loss, to cwnd = 20 MSS at RTT 9 (slow start 1, 2, 4, 8, 16, then congestion avoidance 17, 18, 19, 20). At the end of RTT 9, three duplicate ACKs arrive. In Tahoe TCP this sets ssthresh = 10 MSS and cwnd = 1 MSS (slow start; cwnd never exceeds ssthresh in slow start, then +1 MSS per RTT).\n(d)(iii) Write cwnd for the next 6 RTTs after the event, assuming no more loss. (공백으로 구분)",
+       "answer": "1 2 4 8 10 11",
+       "alts": [
+        "1, 2, 4, 8, 10, 11",
+        "1 2 4 8 10 11",
+        "1,2,4,8,10,11",
+        "1 → 2 → 4 → 8 → 10 → 11",
+        "1→2→4→8→10→11",
+        "1 -> 2 -> 4 -> 8 -> 10 -> 11",
+        "1/2/4/8/10/11"
+       ],
+       "explain": "slow start 1, 2, 4, 8, 다음은 16 이지만 ssthresh 10 을 넘지 않으니 **10** 에서 멈춤 → congestion avoidance +1 → **11**. → 1, 2, 4, 8, 10, 11.",
+       "src": "PS2 5(d)(iii)",
+       "wiki": "slow start",
+       "tags": [
+        "slow start"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13j-19",
+       "type": "num",
+       "q": "(d)(iv) In Reno TCP, a time-out occurs when cwnd = 12 MSS. Find ssthresh right after the time-out. (MSS)",
+       "answer": 6,
+       "unit": "MSS",
+       "tol": 0,
+       "explain": "time-out 반응은 Tahoe 와 같다: ssthresh = 12 / 2 = **6**.",
+       "src": "PS2 5(d)(iv)",
+       "wiki": "Tahoe와 Reno",
+       "tags": [
+        "Tahoe와 Reno"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      },
+      {
+       "id": "u13j-20",
+       "type": "num",
+       "q": "(d)(iv) In Reno TCP, a time-out occurs when cwnd = 12 MSS. Find cwnd right after the time-out. (MSS)",
+       "answer": 1,
+       "unit": "MSS",
+       "tol": 0,
+       "explain": "time-out → cwnd = **1**, slow start (Reno 의 fast recovery 는 3 dupACKs 일 때만).",
+       "src": "PS2 5(d)(iv)",
+       "wiki": "Tahoe와 Reno",
+       "tags": [
+        "Tahoe와 Reno"
+       ],
+       "prof": true,
+       "keyOnly": true,
+       "introCard": 1
+      }
+     ],
+     "intro": [
+      {
+       "title": "window 계산",
+       "body": "rwnd = buffer − (받았지만 process 가 안 가져간 byte). 실제 send window = **min(rwnd, cwnd)**. 오른쪽 벽 = ackNo + rwnd 가 왼쪽으로 가면 shrink, 금지면 new ackNo + new rwnd ≥ last ackNo + last rwnd.",
+       "src": "PS2 5(a)(b) · CH09"
+      },
+      {
+       "title": "재전송과 cwnd",
+       "body": "원래 ACK + 같은 ACK 3 개 (세 번째 duplicate) → 빠진 segment 를 바로 재전송 (fast retransmission). slow start 두 배 (ssthresh 를 넘지 않음) → CA +1. 3 dupACKs: ssthresh = cwnd/2, Tahoe cwnd 1 → SS, Reno cwnd = ssthresh + 3 → fast recovery. time-out: 둘 다 cwnd 1.",
+       "src": "PS2 5(c)(d) · CH09"
+      }
+     ]
+    }
+   ],
+   "focus": true
   }
  ]
 }
